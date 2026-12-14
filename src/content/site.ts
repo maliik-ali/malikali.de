@@ -1,4 +1,4 @@
-import { framer } from "@/lib/utils";
+import { ASSETS, framer } from "@/lib/utils";
 
 export const site = {
   name: "Malik Ali",
@@ -27,7 +27,7 @@ export const site = {
   ],
 };
 
-export const heroVideo = "https://framerusercontent.com/assets/IZvIX5B57EIO6pFbqxDXK6hYoXs.mp4";
+export const heroVideo = `${ASSETS}/assets/IZvIX5B57EIO6pFbqxDXK6hYoXs.mp4`;
 export const aboutImage = framer("IxZBufqSlRqdrHIxGxZ0X7vps.jpeg");
 
 export const stats = [
