@@ -29,3 +29,4 @@ create trigger case_studies_updated_at before update on public.case_studies for 
 alter table public.case_studies enable row level security;
 drop policy if exists "read published case studies" on public.case_studies;
 create policy "read published case studies" on public.case_studies for select to anon, authenticated using (published);
+grant select on public.case_studies to anon, authenticated;
