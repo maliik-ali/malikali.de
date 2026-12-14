@@ -18,6 +18,7 @@ type Row = {
   slug: string;
   card_title: string;
   cover_url: string;
+  banner_url: string | null;
   eyebrow: string;
   title_line1: string;
   title_line2: string | null;
@@ -32,6 +33,7 @@ const toProject = (r: Row): Project => ({
   slug: r.slug,
   card: r.card_title,
   cover: r.cover_url,
+  banner: r.banner_url ?? r.cover_url,
   eyebrow: r.eyebrow,
   title: [r.title_line1, r.title_line2 ?? ""],
   summary: r.summary,

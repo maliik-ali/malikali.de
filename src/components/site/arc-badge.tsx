@@ -13,8 +13,11 @@ export function ArcBadge({ href, className }: { href: string; className?: string
     >
       <svg viewBox="0 0 100 100" className="absolute inset-[6%] animate-[spin_14s_linear_infinite] overflow-visible" aria-hidden>
         <path id="arc-path" d="M 0 50 A 50 50 0 1 1 100 50 A 50 50 0 1 1 0 50" fill="none" />
-        <text className="fill-soft font-display text-[10.5px] font-bold uppercase tracking-[0.4em]">
-          <textPath href="#arc-path" startOffset="0">View portfolio in webflow ·</textPath>
+        <text className="fill-soft font-display text-[10.5px] font-bold uppercase">
+          {/* textLength spreads the letters over the whole circle, so there is no gap where the text meets itself */}
+          <textPath href="#arc-path" startOffset="0" textLength="306" lengthAdjust="spacing">
+            View portfolio in webflow 
+          </textPath>
         </text>
       </svg>
       <span className="grid size-[70px] place-items-center rounded-full transition-colors duration-300 group-hover:bg-primary md:size-[93px]">

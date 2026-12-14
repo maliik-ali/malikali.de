@@ -35,7 +35,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
 
       <Reveal className="relative">
         <div aria-hidden className="glow -left-[70px] -top-[145px] size-[192px]" />
-        <img src={p.cover} alt={p.card} className="max-h-[1227px] w-full object-cover" />
+        <img src={p.banner} alt={p.card} className="aspect-[1920/1227] w-full object-cover" />
       </Reveal>
 
       <section className="py-16 md:py-20">

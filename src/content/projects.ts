@@ -4,6 +4,7 @@ export type Project = {
   slug: string;
   card: string; // title on the lime label
   cover: string;
+  banner: string; // wide image under the case-study header
   eyebrow: string;
   title: [string, string];
   summary: string;
@@ -18,6 +19,7 @@ export const projects: Project[] = [
     slug: "aip",
     card: "AI-SaaS Platform",
     cover: framer("OaHXqp7XgnMy3p8x2AKR1r78zQ.png"),
+    banner: framer("g9c2gtOieqPd5XEghHVNsLPTaog.png"),
     eyebrow: "AI-Based",
     title: ["SaaS", "Platform"],
     summary: "Led product design for a responsive web and mobile app, covering user flows, UX strategy, and UI systems.",
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     slug: "b2b",
     card: "B2B Home Renovation Platform",
     cover: framer("DoI2PBhiOlOy6TmtkWZlXXOUZQ.png"),
+    banner: framer("o4KfFjoCvI06UNfzSDt93PsljM.png"),
     eyebrow: "Home Renovation",
     title: ["B2B", "Platform"],
     summary: "Designed end to end web and mobile experiences, structuring the platform into clear, scalable user flows.",
@@ -59,6 +62,7 @@ export const projects: Project[] = [
     slug: "sag",
     card: "SaaS Design Agency Rebranded",
     cover: framer("1awGVfn2lW2BYezaROfAkTbkIKw.png"),
+    banner: framer("1CjzmLVcFkv3x4SWN4YOOorkHJM.png"),
     eyebrow: "SaaS",
     title: ["Agency", "Redesign"],
     summary: "Redesigned the SaaS Agency website to enhance user experience and boost conversion rates.",
@@ -75,6 +79,7 @@ export const projects: Project[] = [
     slug: "mtb",
     card: "ED Tech Platform Redesign",
     cover: framer("ribx5IjEpELa7snA0ZeG0FOY.png"),
+    banner: framer("PrV1Ji1m3GhywS7Z1DZk5g556g.png"),
     eyebrow: "ED Tech",
     title: ["Platform", "Redesign"],
     summary: "Awwward-winning Mathematics learning platform, helping over 1 million students worldwide.",

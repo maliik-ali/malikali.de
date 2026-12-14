@@ -13,7 +13,6 @@ export const site = {
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
     { href: "/project", label: "Projects" },
-    { href: "/products", label: "Products" },
   ],
   footerNav: [
     { href: "/", label: "Home" },
