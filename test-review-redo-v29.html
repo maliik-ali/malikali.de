@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Review Redo v29</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/wdth.css">
+<style>
+/* Single light theme on purpose: mirrors the product's test review screen. */
+:root{
+  color-scheme: light;
+  --bg:#fff; --ink:#22263a; --text:#2b2e40; --lav:#6f7398; --lav2:#9ea2bf; --line:#e3e5ee; --card:#eef0f6; --card2:#f4f5f9;
+  --red:#b8372d; --red-l:#e2847d; --purple:#6236b0; --blue:#2f5bd3; --yellow:#f5d02f; --green:#4cbf7a;
+  --tip:#22263a; --font:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg{display:block}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* ---------- top bar ---------- */
+.top{height:64px;flex:none;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid var(--line)}
+.top .ttl{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.top .vr{width:1px;height:30px;background:var(--line)}
+.top .mode{color:var(--blue);font-weight:600;font-size:18px}
+.top .prog{color:var(--lav);font-size:15px;font-weight:500}
+.top .sp{flex:1}
+.top .ib{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;color:var(--ink)}
+.top .ib:hover{background:var(--card)}
+.top .ib.off{color:#b7bad0}
+.top .ib.on{background:var(--card)}
+
+/* ---------- three columns ---------- */
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.col{min-height:0;overflow:auto;padding:22px 28px 24px}
+.col.pass{position:relative;padding-bottom:0;display:flex;flex-direction:column}
+.col.pass .scroll{flex:1;overflow:auto;padding-bottom:16px}
+.col.expl{border-left:1px solid var(--line);padding:0;display:flex;flex-direction:column}
+.lab{display:flex;align-items:center;gap:12px;color:var(--lav);font-weight:600;font-size:17px;margin-bottom:12px}
+.lab .ico{color:var(--lav2)}
+.lab .ico.dark{color:var(--ink)}
+.pass h4{margin:0 0 6px;font-size:17px;font-weight:700;color:var(--ink)}
+.pass p{margin:0 0 12px;text-indent:1.3em;font-size:16px;line-height:1.75}
+
+/* score card under the passage */
+.score{flex:none;margin:0 0 14px;background:var(--card2);border-radius:8px;overflow:hidden}
+.score .hd{display:flex;align-items:center;gap:20px;padding:12px 18px}
+.score .hd small{display:block;font-size:13px;color:var(--ink);font-weight:500}
+.score .hd .sc small{color:var(--lav)}
+.score .hd b{font-weight:600;font-size:17px}
+.score .hd .pct{color:var(--red)}
+.score .hd .sc b{color:var(--lav)}
+.score .hd .div{width:1px;height:34px;background:#dcdfea}
+.score .hd .sp{flex:1}
+.score .tm{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.mini-tg{width:30px;height:18px;border-radius:999px;background:var(--ink);position:relative}
+.mini-tg::after{content:"";position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#fff}
+.score .ud{display:flex;flex-direction:column;gap:2px;color:var(--lav)}
+.score .list{border-top:1px solid #dcdfea;max-height:260px;overflow:auto}
+.score .row{display:flex;align-items:center;gap:16px;padding:7px 18px;width:100%;text-align:left;font-size:15px;color:var(--lav)}
+.score .row:hover{background:#e8eaf2}
+.score .row .t{flex:1}
+.score .row .tm2{font-variant-numeric:tabular-nums}
+.score .grp{padding:14px 18px 6px;border-top:1px solid #dcdfea}
+.score .grp b{display:block;color:var(--ink);font-size:16px}
+.score .grp span{font-size:13px}
+
+/* difficulty bars */
+.diff{display:inline-flex;gap:2px}
+.diff i{display:block;width:9px;height:6px;background:#d8dbe7}
+.diff i:first-child{border-radius:3px 0 0 3px}.diff i:last-child{border-radius:0 3px 3px 0}
+.diff i.on{background:#6c7193}
+
+/* ---------- question ---------- */
+.stem{font-size:16.5px;line-height:1.6;margin:0 0 22px;color:var(--text)}
+.choice{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border-radius:12px;margin:0 0 6px;border:2px solid transparent;position:relative}
+.choice:hover{background:var(--card2)}
+.choice.correct{border-color:var(--green)}
+.choice.locked{cursor:default}.choice.locked:hover{background:none}
+.letter{width:34px;height:28px;flex:none;border-radius:5px;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--ink);position:relative}
+.letter.red{background:var(--red);color:#fff}
+.letter.yellow{background:var(--yellow);color:var(--ink)}
+.letter.black{background:var(--ink);color:#fff}
+.letter.uy::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;border-radius:2px;background:var(--yellow)}
+.choice .tx{flex:1;font-size:16px;line-height:1.55;padding-top:1px}
+.choice .strike{color:#b7bad0;margin-top:4px}
+.hint{font-size:14.5px;color:var(--lav);margin:14px 0 0 12px;display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:7px;background:var(--card);color:var(--lav);font-weight:600;font-size:14.5px}
+.pill:hover{background:#e3e6f0;color:var(--ink)}
+.pill.blind{background:#e7ecfb;color:var(--blue);cursor:default}
+.pill.lockd{background:var(--card);color:var(--lav);cursor:default}
+
+/* locked (guessed) question */
+.lockcard{margin-top:6px;border:1.5px dashed #cfd2e2;border-radius:14px;background:var(--card2);padding:34px 28px;text-align:center}
+.lockcard .lk{width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 14px;color:var(--ink)}
+.lockcard h3{margin:0 0 6px;font-size:22px;font-weight:700;color:var(--ink)}
+.lockcard p{margin:0 auto 22px;max-width:380px;color:var(--text);font-size:16px}
+.lockcard .acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn{height:44px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;background:var(--card);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.link{color:var(--lav);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+
+/* passage-only view */
+.ponly{color:var(--lav);font-size:15px;padding-top:40px;text-align:center}
+
+/* ---------- explanations ---------- */
+.ehd{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.ehd b{flex:1;font-size:17px;color:var(--ink);font-weight:600}
+.ehd .ep{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px;color:var(--ink)}
+.ehd .ex{color:var(--blue);margin-left:4px}
+.ebody{flex:1;overflow:auto;padding:0 22px}
+.entry{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.entry .eh{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--lav);font-weight:500;margin-bottom:10px}
+.entry .eh .sp{flex:1}
+.entry .eh a{color:var(--lav);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.vote{background:var(--purple);color:#fff;border-radius:4px;font-size:12px;font-weight:700;padding:1px 7px}
+.entry .eh .n{color:var(--ink);font-weight:600}
+.entry .eh .ud{display:flex;gap:4px;color:var(--lav)}
+.entry .et{font-size:16px;line-height:1.6;color:var(--text)}
+.entry .et p{margin:0 0 8px}
+.entry .et ol{list-style:none;margin:0;padding:0}
+.entry .et li{display:flex;gap:12px;margin-bottom:6px}
+.entry .et li b{font-weight:500;color:var(--lav);width:12px;flex:none}
+.fade{position:relative;max-height:250px;overflow:hidden}
+.fade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fff)}
+.fade.open{max-height:none}.fade.open::after{display:none}
+.more{display:block;margin:6px auto 0;color:var(--blue)}
+.vid{aspect-ratio:16/10;border-radius:4px;background:#1c1f2b;position:relative;overflow:hidden;display:grid;place-items:center;color:#8a8fb5}
+.vid .bar{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(0,0,0,.55);display:flex;align-items:center;gap:10px;padding:0 10px;color:#fff;font-size:12px}
+.vid .bar i{flex:1;height:3px;background:#555a70;border-radius:2px;position:relative}
+.vid .bar i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:22%;background:#fff;border-radius:2px}
+.eempty{flex:1;display:grid;place-items:center;text-align:center;color:var(--lav);padding:30px}
+
+/* ---------- bottom bar ---------- */
+.bot{height:76px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:0;padding:0 0 0 22px}
+.chips{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;padding:14px 10px 10px 0}
+.chip{min-width:30px;height:28px;padding:0 5px;border-radius:5px;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;display:grid;place-items:center;position:relative;flex:none}
+.chip.p{background:var(--purple);color:#fff}
+.chip.black{background:var(--ink);color:#fff}
+.chip.red{background:var(--red);color:#fff}
+/* skipped (guessed): right or wrong, greyed out */
+.chip.sr{background:#efc3bf;color:#fff}
+.chip.sb{background:#b9bcd0;color:#fff}
+.chip .mk{position:absolute;top:-15px;left:50%;transform:translateX(-50%);color:var(--lav2)}
+.chip .mk.ink{color:var(--ink)}
+.chip.cur::after{content:"";position:absolute;left:6px;right:6px;bottom:-9px;height:4px;border-radius:2px;background:#c5c8d8}
+.chips .sep{width:1px;height:26px;background:var(--line);margin:0 4px;flex:none}
+.br{display:flex;align-items:center;gap:14px;height:100%;padding:0 22px;border-left:1px solid var(--line)}
+.br .pg{font-size:15px;color:var(--lav);font-weight:500;white-space:nowrap}
+.br .pg b{color:var(--ink)}
+.arrow{width:52px;height:40px;border-radius:6px;background:var(--card);display:grid;place-items:center;color:var(--ink)}
+.arrow:disabled{color:#c3c6d6;cursor:default}
+.br .btn{height:40px;min-width:140px}
+.br{gap:10px}
+
+/* ---------- modal + toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,22,32,.5);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;width:min(440px,100%);overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+.modal .mh{display:flex;align-items:center;justify-content:center;position:relative;padding:22px 24px 18px;border-bottom:1px solid var(--line)}
+.modal .mh h3{margin:0;font-size:26px;font-weight:700;color:var(--ink)}
+.modal .mh button{position:absolute;right:20px;top:22px;color:var(--lav)}
+.modal .mb{padding:22px 32px 6px}
+.modal .mb p{margin:0 0 16px;font-size:17px;font-weight:500;color:var(--text)}
+.modal ul{list-style:none;margin:0 0 18px;padding:0}
+.modal li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px;color:var(--lav)}
+.modal li:last-child{border-bottom:0}
+.modal li .chip{flex:none}
+.modal li span.d{line-height:1.35}
+.modal li span.d b{color:var(--ink);font-weight:600;display:block}
+.modal .mf{display:flex;gap:14px;padding:16px 32px 24px;border-top:1px solid var(--line)}
+.modal .mf .btn{flex:1;height:48px}
+.modal .mf .btn.ghost{background:#fff;border:1.5px solid #b7bad0;color:var(--lav)}
+.modal.center .mb{text-align:center;padding-top:28px}
+.modal.center .mb ul{text-align:left}
+.lockcard .flagnote{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--red);font-weight:600;font-size:15px;margin-top:-8px}
+.lockcard .flagnote svg{flex:none}
+.hidpass{margin-top:30px;border:1.5px dashed #cfd2e2;border-radius:14px;background:var(--card2);padding:46px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--lav);text-align:center}
+.banner{background:#fbf0d9;color:#7a5200;border-radius:8px;padding:10px 14px;font-weight:600;font-size:15px;margin:-4px 0 16px}
+.letter.tried{background:#fff6cf;color:#b9a24a}
+.nextrow{margin:20px 0 0 12px}
+.donebtn{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:8px;color:var(--lav);font-weight:500;font-size:17px;white-space:nowrap}
+.donebtn:hover{background:var(--card2)}
+.donebtn .dc{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.donebtn.on{color:var(--ink);font-weight:600}
+.donebtn.on .dc{background:var(--green);border-color:var(--green)}
+.lockcard button.lk{cursor:pointer}.lockcard button.lk:hover{background:var(--card)}
+.bhint{position:fixed;right:24px;bottom:90px;margin:0;font-size:15px;color:var(--lav);z-index:5}
+/* Reveal / Hide Results: same width in both states; secondary style when hiding */
+.top .resbtn{width:156px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.top .resbtn:not(.dark){background:var(--card);color:var(--ink)}
+.lockcard .btnrow{display:flex;gap:12px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tip);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;z-index:60;max-width:calc(100vw - 32px)}
+
+
+/* ---------- v5 additions ---------- */
+.chip.n{background:var(--card);color:var(--ink)}
+.chip.gx{background:#e6e8ef;color:#b3b7cc}   /* skipped, greyed out */
+.chip .mk.flg,.ico.flg{color:var(--red)}
+.chip .mk.two{display:flex;gap:3px;align-items:center}.chip .mk.two .flg{color:var(--red);display:flex}
+.btn.sm{height:36px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.hidden-sc{display:flex;align-items:center;gap:8px;color:var(--lav);font-weight:600;font-size:15px}
+.note{background:var(--card2);border-radius:8px;padding:9px 13px;font-size:15px;color:var(--ink);margin:-2px 0 16px;display:flex;gap:8px;align-items:center}
+.lockcard .btn{display:inline-flex;align-items:center;gap:4px}
+.lockcard .sub{font-size:13.5px;color:var(--lav);margin-top:-6px}
+.hidpass span{font-size:15px;line-height:1.5}
+.stim{font-size:16.5px;line-height:1.75;margin:0;color:var(--text)}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:flex;gap:10px}
+.steps li{flex:1;background:var(--card2);border-radius:10px;padding:10px;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3}
+.steps li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;margin:0 auto 6px}
+.modal p.sm{font-size:15px;color:var(--lav);font-weight:500}
+.modal{width:min(480px,100%)}
+.modal .mb{max-height:calc(100vh - 220px);overflow:auto}
+.modal li .chip .mk{top:-13px}
+.modal ul{margin-top:6px}
+.letter.ink{background:var(--ink);color:#fff}
+.proto .secs{display:flex;gap:6px;margin:0 0 8px}
+.proto .demo{flex-wrap:wrap}
+.proto .secs button.on{background:#4a3d70;color:#fff;border-color:#4a3d70}
+.proto ul{margin:0 0 8px;padding-left:16px;color:#6a5f8c;line-height:1.4}
+.proto li{margin-bottom:3px}
+
+/* ---------- v14: Review summary page ---------- */
+.sumwrap{flex:1;min-height:0;overflow:auto}
+.sum{max-width:640px;margin:0 auto;padding:40px 16px 64px}
+.sum .eyebrow{color:var(--lav);font-weight:600;font-size:16px;margin:0 0 20px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.secb{display:inline-grid;place-items:center;height:20px;padding:0 5px;border-radius:5px;background:var(--purple);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.sum h1{margin:0 0 4px;font-size:46px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:30px}
+.stat{background:var(--card);border-radius:10px;padding:12px 8px 10px;text-align:center;line-height:1.3}
+.stat b{display:block;font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat small{font-size:13px;color:var(--lav)}
+.stat .lo{color:var(--red)}.stat .hi{color:var(--blue)}
+.shd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.shd h2{margin:0;font-size:21px;font-weight:700;color:var(--ink)}
+.shd span{font-size:15px;font-weight:600;color:var(--ink)}
+.coach{margin:30px 0 0}
+.coach .big{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.coach .big b{font-size:22px;color:var(--ink);white-space:nowrap}
+.coach .cnt{font-size:14px;color:var(--lav);font-weight:600;white-space:nowrap}
+.pbar{flex:1 1 120px;height:6px;background:var(--card);border-radius:3px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .3s}
+.coach p{margin:10px 0 0;font-size:16px;color:var(--text)}
+.qstrip{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;margin-top:14px}
+.coach .msg{margin:0 0 4px;font-size:15px;color:var(--lav)}
+.qstrip .sep{width:1px;height:22px;background:var(--line);margin:0 6px}
+.qstrip .lbl{font-size:13px;font-weight:600;color:var(--lav);margin-right:6px}
+.qstrip .chip{cursor:pointer}
+.qstrip .chip.cur::after{bottom:-7px}
+.chip.dn{background:#e4f6ec;color:#1d6b3e}
+.upnext{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:14px;font-size:15px;color:var(--lav)}
+.upnext b{color:var(--ink);font-weight:600}
+.fb{display:flex;align-items:center;gap:12px;border:1px solid #dcdfe8;border-radius:10px;padding:11px 16px;margin-bottom:8px}
+.fb div{flex:1;line-height:1.35;min-width:0}
+.fb b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+.fb span{font-size:14px;color:var(--lav)}
+.fb span.bad{color:var(--red)}
+.tag{flex:none;background:var(--card);border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.tag:hover{background:#e3e6f0}
+.sacts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.sacts .btn{height:46px}
+.top .prog b{color:var(--ink)}
+@media (max-width:560px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .stats .stat:first-child{grid-column:1/-1} .sum h1{font-size:38px} .sacts{grid-template-columns:1fr} .sacts .btn.dark{order:-1} }
+
+/* v15: single-question blind review */
+.gcols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.gbot .chips .lbl{font-size:14px;font-weight:600;color:var(--lav);margin-right:8px;white-space:nowrap}
+.gbot .br .btn{min-width:170px}
+@media (max-width:1000px){ .gcols{grid-template-columns:1fr 1fr} .gcols .col.expl{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)} }
+@media (max-width:700px){ .gcols{grid-template-columns:1fr} }
+
+.col.expl.empty{border-left-color:transparent}
+
+.gbot .chips .gq{font-size:15px;color:var(--ink);font-weight:500;margin-left:8px}.gbot .chips .gq.t{color:var(--lav);margin-left:14px;margin-right:6px;font-variant-numeric:tabular-nums}
+
+/* ---------- v23 ---------- */
+/* accuracy card: where you are, the target, and how many to attempt next time */
+.fb b span{font-size:inherit}
+.fb.acc{display:block;padding:14px 16px 16px}
+.fb .meter{position:relative;margin:14px 0 0;padding-top:26px}
+.fb .meter .you{position:absolute;top:0;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1}
+.fb .meter .track{position:relative;height:10px;border-radius:5px;background:var(--card)}
+.fb .meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.fb .meter .band{position:absolute;left:95%;right:0;top:-4px;bottom:-4px;border:2px solid #2e9e5b;border-radius:4px;background:rgba(76,191,122,.2)}
+.fb .meter .dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%)}
+.fb .meter .scale{display:flex;justify-content:space-between;margin-top:9px}
+.fb .meter .scale span{font-size:13px;font-weight:600;color:var(--lav)}
+.fb .meter .scale .tg{color:#1d6b3e}
+.fb .nextq{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.fb .nextq .num{flex:none;font-size:36px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+/* skipped: send to drills or add to the review */
+.skips{margin:30px 0 0}
+.skips .msg{margin:0 0 10px;font-size:15px;color:var(--lav)}
+.fb.sk{flex-wrap:wrap}
+.fb .sbtns{flex:none;display:flex;gap:8px;align-items:center}
+.fb .sbtns .st{font-size:14.5px;font-weight:600;color:var(--ink)}
+.always{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text);margin-top:10px;cursor:pointer;width:fit-content}
+.always input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.qstrip{gap:20px 4px}
+/* locked skip: three choices, one line each */
+.lockcard .opts{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:0 auto}
+.opt{display:block;width:100%;text-align:left;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid #dcdfe8;line-height:1.35}
+.opt:hover{background:var(--card)}
+.opt b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.opt span{font-size:14px;color:var(--lav)}
+.opt.rec,.opt.rec:hover{background:var(--ink);border-color:var(--ink)}
+.opt.rec:hover{filter:brightness(1.12)}
+.opt.rec b{color:#fff}.opt.rec span{color:#c9ccdf}
+/* guided bottom bar: questions answered right on the test, shown by the toggle */
+.chip.dim{background:#7f839c;color:#fff}
+.gbot .chips .tog{margin-left:14px;flex:none}
+.pill.tog[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* light buttons darken on hover instead of fading into the page */
+.btn:not(.dark):not(.ghost):hover{filter:none;background:#e3e6f0}
+
+/* ---------- v24: review summary cleanup ---------- */
+.sum{padding-bottom:40px}
+.sum .eyebrow{margin-bottom:28px}
+.fb.acc{padding-top:10px}
+.fb.acc .meter{margin-top:0}
+.fb .nextl{margin:14px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
+/* jumps: one square per question */
+.fb.jmp,.fb.clk{display:block;padding:14px 16px}
+.fb .jstrip{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 10px}
+.fb .jstrip em{display:flex;flex-wrap:wrap;gap:4px}
+.jstrip i,.jleg i{display:block;flex:none;width:14px;height:14px;border-radius:3px}
+.fb i.ok{background:#c5c8d8}
+.fb i.lf{background:#fff;border:2.5px solid var(--ink)}
+.fb i.na{background:radial-gradient(circle,#c5c8d8 0 2.5px,transparent 3px)}
+.fb .jleg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+.fb .jleg span{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.fb .adv{display:block}
+/* clock: where the timer sits on the test screen */
+.fb .clkbar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2)}
+.clkbar em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink)}
+.clkbar .sp{flex:1}
+.clkbar .tm{font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:6px;background:#fff;box-shadow:0 0 0 2px var(--blue)}
+.clkbar .how{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--blue)}
+.clkbar .how svg{width:14px;height:14px}
+
+/* ---------- v25: the review leads, feedback collapses ---------- */
+.sum.v25{padding-top:56px}
+.sum.v25 .eyebrow{margin:0 0 10px;font-size:15px}
+.sum.v25 h1{margin:0 0 26px}
+.sum.v25 .lead{margin:-14px 0 26px;font-size:17px;color:var(--lav)}
+.qstrip.hero{margin-top:0;gap:22px 6px}
+.qstrip.hero .chip{min-width:40px;height:38px;padding:0 8px;border-radius:8px;font-size:16px}
+.qstrip.hero .sep{height:28px;margin:0 8px}
+.sum.v25 .skips{margin-top:36px}
+/* feedback list: bottom line per row, detail on demand */
+.flist{margin-top:44px;border-radius:14px;background:var(--card2);overflow:hidden}
+.frow+.frow{border-top:1px solid #e3e5ee}
+.fhd{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 18px}
+.fhd:hover{background:#eceef5}
+.fhd:focus-visible{outline-offset:-2px}
+.fhd .ft{flex:1;min-width:0;line-height:1.35}
+.fhd .ft b{display:block;font-size:16.5px;font-weight:600;color:var(--ink)}
+.fhd .ft span{font-size:14.5px;color:var(--lav)}
+.fhd .chv{flex:none;color:var(--lav2);transition:transform .15s}
+.frow.open .chv{transform:rotate(180deg)}
+.fb.plain{display:block;border:0;border-radius:0;margin:0;padding:2px 18px 18px}
+.fb.plain .meter{margin-top:0}
+.fb.plain .track{background:#e3e5ee}
+.fb.plain .jstrip{margin-top:4px}
+.fb.plain .jleg{margin-bottom:0}
+.fb.plain .clkbar{margin-top:2px;background:#fff}
+@media (max-width:560px){ .sum.v25{padding-top:32px} }
+
+/* ---------- v26: matches the test page, section review and Review Inbox ---------- */
+/* Archivo stands in for the product's display face. */
+:root{--display:"Archivo Variable","Archivo","Arial Black","Source Sans 3",sans-serif}
+.top .sec{color:var(--lav);font-weight:600;font-size:18px}
+.sum.v25{text-align:center;padding-top:64px;padding-bottom:64px}
+.sum.v25 h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:44px;letter-spacing:-.015em;margin:0 0 32px}
+.sum.v25 h1 .hn{color:var(--lav2);margin-left:.12em}
+.sum.v25 .lead{margin:-18px 0 32px}
+.qstrip.hero{justify-content:center}
+/* one action, inline */
+.hact{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:34px}
+.hact .btn{height:48px;min-width:220px;padding:0 34px;font-size:17px}
+.sum.v25 .skips,.sum.v25 .flist{text-align:left}
+.sum.v25 .skips{margin-top:40px}
+.sum.v25 .flist{margin-top:52px}
+@media (max-width:560px){ .sum.v25 h1{font-size:30px} }
+
+/* ---------- v27 ---------- */
+.top{position:relative}
+.top .ctr{position:absolute;left:50%;transform:translateX(-50%);font-size:20px;font-weight:700;color:var(--ink);pointer-events:none}
+.chip.p.lockp{background:#c4b4e6;cursor:default}
+.qstrip .chip.lockp{cursor:default}
+/* section legend, replaces the intro pop-up */
+.legend{position:fixed;right:22px;bottom:88px;z-index:30;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px;box-shadow:0 4px 14px rgba(30,34,60,.08);font-size:14px;font-weight:500;color:var(--lav)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .chip{min-width:22px;height:20px;font-size:12px;font-style:normal;border-radius:4px}
+.legend button{color:var(--lav2);padding:4px}.legend button svg{width:16px;height:16px}
+.legend button:hover{color:var(--ink)}
+/* locked question: one word per choice */
+.lockcard .opt{text-align:center}
+/* accuracy detail: you vs. the goal */
+.cmp{display:flex;flex-direction:column;gap:10px;padding-top:2px}
+.cmp .cr{display:flex;align-items:center;gap:12px}
+.cmp .cl{width:40px;flex:none;font-size:14px;font-weight:600;color:var(--lav)}
+.cmp .ct{flex:1;height:6px;border-radius:3px;background:#e3e5ee;overflow:hidden}
+.cmp .ct i{display:block;height:100%;border-radius:3px}
+.cmp .cv{width:44px;flex:none;text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+/* clock as it looks on the test screen */
+.clkbar .clk{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px;box-shadow:0 0 0 2px var(--blue)}
+.clkbar .clk svg{width:20px;height:20px}
+@media (max-width:700px){ .top:has(.ctr) .sec,.top:has(.ctr) .vr{display:none} .top .ttl{white-space:nowrap;font-size:20px} }
+/* ---------- v28 ---------- */
+.qstrip.hero{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;padding:18px 4px 12px;margin-top:-18px}
+.qstrip.hero .chip{flex:none}
+.cmp .cr{padding:4px 0 22px}
+.cmp .ct{position:relative;overflow:visible}
+.cmp .ct i{position:absolute;left:0;top:0;bottom:0}
+.cmp .gm{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:#2e9e5b}
+.cmp .gl{position:absolute;top:12px;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:600;color:#1d6b3e;white-space:nowrap}
+.skips .shd h2 small{margin-left:10px;font-size:14px;font-weight:500;color:var(--lav)}
+.fb.sk{padding:16px 16px 16px 20px;gap:20px;border-radius:12px}
+.fb.sk b{font-weight:600}
+.fb.sk .sbtns{gap:10px}
+.fb.sk > div{flex:1 1 200px}
+.fb.sk .btn.sm{height:40px;padding:0 20px}
+/* ---------- v29: jumps, you vs. goal ---------- */
+.jcmp{margin:2px 0 14px}
+.jr{display:flex;align-items:center;gap:12px}
+.jr+.jr{margin-top:10px}
+.jl{width:40px;flex:none;font-size:14px;font-weight:600;color:var(--lav)}
+.jl.g{color:#1d6b3e}
+.fb .jr .jstrip,.fb.plain .jr .jstrip{margin:0}
+.fb .jr .jstrip{flex-wrap:nowrap;gap:8px;min-width:0}.fb .jr .jstrip em{flex-wrap:nowrap;gap:3px}
+.fb .jr i{width:12px;height:12px}
+/* Show All / Show Less */
+.btn.sm.tog{height:32px;margin-left:14px;flex:none}
+
+/* prototype chrome */
+.proto{position:fixed;right:14px;top:76px;z-index:40;background:#fff;border:1px dashed #b9a6e6;border-radius:10px;padding:10px 12px;font-size:13px;color:#4a3d70;width:280px;box-shadow:0 6px 18px rgba(60,40,120,.12)}
+.proto b{display:block;font-size:13.5px;margin-bottom:4px;color:#2f2450}
+.proto p{margin:0 0 8px;line-height:1.4;color:#6a5f8c}
+.proto button{border:1px solid #cbbcf0;border-radius:6px;padding:4px 9px;font-size:12.5px;color:#4a3d70;background:#f7f4ff}
+.proto .min{position:absolute;top:6px;right:9px;border:0;background:none;padding:0;font-size:16px}
+.proto.mini{width:auto}.proto.mini > :not(b):not(.min){display:none}.proto.mini b{margin:0 22px 0 0}
+
+@media (max-width:1000px){ .cols{grid-template-columns:1fr 1fr} .col.expl{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)} body{overflow:auto} .app{height:auto;min-height:100vh} }
+@media (max-width:700px){ .cols{grid-template-columns:1fr} .br .pg{display:none} .proto{display:none} }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="layer"></div>
+<div class="proto" id="proto"><button class="min" id="pmin" aria-label="Minimize">–</button><b>Test Review Redo v29</b>
+<div class="secs"><button data-sec="RC">RC section</button><button data-sec="LR">LR section</button><button data-sec="NA">Not attempted</button></div>
+<p style="margin:4px 0">Feedback states (demo):</p><div class="secs demo"><button data-demo="acc"></button><button data-demo="jumps"></button><button data-demo="clock"></button></div><button id="restart">Restart</button></div>
+
+<script>
+/* ---------- icons ---------- */
+const I = {
+  x:`<svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  list:`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 5.5l1.6 1.6L7.5 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12l1.6 1.6L7.5 10.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><path d="M10.5 6h10.5M10.5 12.5h10.5M10.5 19h10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  eye:`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg>`,
+  eyeS:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg>`,
+  board:`<svg width="26" height="24" viewBox="0 0 26 24"><circle cx="7" cy="8" r="3.4" fill="currentColor"/><path d="M1 21c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z" fill="currentColor"/><rect x="11" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 13l-2 4" stroke="currentColor" stroke-width="2"/></svg>`,
+  dots:`<svg width="26" height="8" viewBox="0 0 26 8"><circle cx="4" cy="4" r="3" fill="currentColor"/><circle cx="13" cy="4" r="3" fill="currentColor"/><circle cx="22" cy="4" r="3" fill="currentColor"/></svg>`,
+  inbox:`<svg width="18" height="16" viewBox="0 0 18 16"><path d="M2 8.5l2.2-6.2h9.6L16 8.5V13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M2 8.5h4l1 2h4l1-2h4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>`,
+  inboxF:`<svg width="18" height="16" viewBox="0 0 18 16"><path d="M2 8.5l2.2-6.2h9.6L16 8.5V13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13z" fill="currentColor"/><path d="M3.5 8.5h3l1 2h3l1-2h3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>`,
+  inboxXS:`<svg width="14" height="12" viewBox="0 0 18 16"><path d="M2 8.5l2.2-6.2h9.6L16 8.5V13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M2 8.5h4l1 2h4l1-2h4" stroke="currentColor" stroke-width="2" fill="none"/></svg>`,
+  search:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="11.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7.2 12.8L2.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  bm:`<svg width="16" height="20" viewBox="0 0 16 20"><path d="M2.5 1.5h11v17L8 14.2 2.5 18.5z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>`,
+  bmF:`<svg width="16" height="20" viewBox="0 0 16 20"><path d="M2.5 1.5h11v17L8 14.2 2.5 18.5z" fill="currentColor"/></svg>`,
+  notime:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4.3 4.3l11.4 11.4" stroke="currentColor" stroke-width="1.8"/></svg>`,
+  strike:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M6 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  lock:`<svg width="11" height="12" viewBox="0 0 12 13"><rect x="1" y="5.5" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M3.3 5.5V4a2.7 2.7 0 0 1 5.4 0v1.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>`,
+  lockL:`<svg width="22" height="24" viewBox="0 0 12 13"><rect x="1" y="5.5" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M3.3 5.5V4a2.7 2.7 0 0 1 5.4 0v1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>`,
+  al:`<svg width="20" height="20" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ar:`<svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  up:`<svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 10L8 1l7 9z" fill="currentColor"/></svg>`,
+  dn:`<svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 1l7 9 7-9z" fill="currentColor"/></svg>`,
+  ask:`<svg width="18" height="16" viewBox="0 0 18 16"><path d="M9 1.5c4.3 0 7.5 2.6 7.5 5.9S13.3 13.3 9 13.3c-.9 0-1.8-.1-2.6-.4L2.5 14.5l1.1-3.1C2.3 10.3 1.5 9 1.5 7.4 1.5 4.1 4.7 1.5 9 1.5z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>`,
+  notes:`<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v8l-4 4H2z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M10 14v-4h4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>`,
+  expand:`<svg width="20" height="20" viewBox="0 0 20 20"><path d="M12 2h6v6M8 18H2v-6M18 2l-7 7M2 18l7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  doc:`<svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1h8l4 4v12H2z" fill="#4c5070"/><path d="M5 9h6M5 12h6" stroke="#fff" stroke-width="1.5"/></svg>`,
+  upc:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 14.5V6M6.5 9.5L10 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>`,
+  dnc:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 5.5V14M6.5 10.5L10 14l3.5-3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>`,
+  chev:`<svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 2l7 7 7-7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  inboxFXS:`<svg width="14" height="12" viewBox="0 0 18 16"><path d="M2 8.5l2.2-6.2h9.6L16 8.5V13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13z" fill="currentColor"/><path d="M3.5 8.5h3l1 2h3l1-2h3" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`,
+  tick:`<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.4l2.6 2.6L11 4.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  play:`<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="rgba(255,255,255,.15)"/><path d="M17 13l14 9-14 9z" fill="#fff"/></svg>`
+};
+
+/* ---------- content: placeholder text, not real LSAT questions ---------- */
+I.clock = `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M11 6v5.2l3.4 2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+I.flag = `<svg width="12" height="13" viewBox="0 0 12 13"><path d="M2 1v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.6 1.4h8l-1.8 2.9 1.8 2.9h-8z" fill="currentColor"/></svg>`;
+I.bolt = `<svg width="11" height="13" viewBox="0 0 11 13"><path d="M6.5 0L0.8 7.4h4L3.8 13l6.4-8H6.1z" fill="currentColor"/></svg>`;
+I.boltL = `<svg width="18" height="20" viewBox="0 0 11 13"><path d="M6.5 0L0.8 7.4h4L3.8 13l6.4-8H6.1z" fill="currentColor"/></svg>`;
+
+const PASS_A = [
+  "Museums in former colonial capitals hold thousands of objects that were removed from their places of origin under conditions that would now be considered coercive. Advocates of repatriation argue that the passage of time does not convert possession into ownership. An object taken from a community that had no power to refuse it, they maintain, remains that community's property no matter how long it has sat in a display case.",
+  "Repatriation, on this view, is not an act of generosity but of correction. Museums that delay returns while they study the matter only extend the original wrong. Where a community can show a continuous connection to an object, the burden should fall on the museum to justify keeping it, not on the community to justify its return."
+];
+const PASS_B = [
+  "Calls to empty museum collections often overlook what those institutions do well. A major museum can conserve fragile materials, make them available to scholars from many countries, and present them to millions of visitors who would otherwise never see them.",
+  "None of this settles the question of ownership, and some returns are plainly warranted. But a blanket rule favoring return treats every object as if its history were identical. A better approach would weigh each claim on its own record, and would treat stewardship, the long work of keeping an object intact and accessible, as one consideration among several."
+];
+const RCQ = [
+  {type:"Main Point", diff:1, time:"1:42", stem:"Which one of the following most accurately expresses the main point of passage A?",
+   ch:["Museums have done little to conserve the objects in their collections.","Objects taken under coercive conditions remain the property of the communities they were taken from.","The passage of time gradually transfers ownership of an object to whoever holds it.","Communities seeking the return of objects should bear the burden of proving ownership.","Museums should study each repatriation claim before deciding whether to return an object."],
+   ans:1, ex:["Passage A argues that time doesn't turn possession into ownership, so coerced objects still belong to their communities.",["No, the passage doesn't evaluate conservation.","Yes, this is the claim everything else supports.","No, the author explicitly rejects this.","No, it says the burden should fall on the museum.","No, the author criticizes delays for study."]]},
+  {type:"Disagree", diff:2, time:"2:05", stem:"The authors of the two passages would be most likely to disagree over whether",
+   ch:["some museum objects were removed under coercive conditions","museums can make objects available to large numbers of people","some repatriation claims are justified","the length of time an object has been held matters to its ownership","repatriation claims should be decided by a general rule rather than case by case"],
+   ans:4, ex:["Passage A wants a general presumption in favor of return. Passage B rejects a blanket rule and wants each claim weighed on its own record.",["No, both would accept this.","No, only B discusses it, and A doesn't deny it.","No, B concedes some returns are plainly warranted.","No, B never says time affects ownership.","Yes, this is the core of their disagreement."]]},
+  {type:"Analogy", diff:3, time:"2:31", stem:"Which one of the following pairs of titles best describes the relationship between passage A and passage B?",
+   ch:["“Why Museums Matter” / “The Case Against Museums”","“Returning What Was Taken” / “Weighing Each Claim”","“The History of Collecting” / “The Future of Collecting”","“Ownership and Time” / “Ownership and Law”","“A Debt Repaid” / “A Debt Forgiven”"],
+   ans:1, ex:["A argues for correction through return. B accepts some returns but wants a case-by-case approach.",["No, B isn't against museums; A doesn't praise them.","Yes, one argues for return, the other for weighing claims individually.","No, neither passage is mainly historical or predictive.","No, neither discusses law.","No, B doesn't argue for forgiving anything."]]},
+  {type:"Attitude", diff:2, time:"1:15", stem:"The author of passage B would most likely regard the position taken in passage A as",
+   ch:["correct but impractical","persuasive in some cases but too sweeping","entirely without merit","based on a factual error","irrelevant to the work museums do"],
+   ans:1, ex:["B concedes some returns are warranted but rejects a blanket rule.",["No, B doesn't fully agree.","Yes.","No, B concedes some returns.","No, B doesn't dispute A's facts.","No, B links the debate directly to museum work."]]},
+  {type:"Meaning", diff:2, time:"1:58", stem:"As used in passage B, “stewardship” most nearly refers to",
+   ch:["the legal right to own an object","the act of acquiring objects for a collection","the decision to return an object","the presentation of objects to scholars only","the ongoing care that keeps an object intact and accessible"],
+   ans:4, ex:["The sentence defines it: the long work of keeping an object intact and accessible.",["No, B separates stewardship from ownership.","No, acquisition isn't care.","No, that's repatriation.","No, B mentions scholars and visitors.","Yes, it matches the definition in the passage."]]},
+  {type:"Strengthen", diff:3, time:"2:12", stem:"Which one of the following, if true, would most strengthen the argument in passage A?",
+   ch:["Many museums have improved their conservation methods in recent decades.","Communities that received returned objects have generally preserved them well.","Some objects in museum collections were purchased in fair transactions.","Visitors to major museums come from many different countries.","Scholars rarely need direct access to objects to study them."],
+   ans:1, ex:["This answers B's worry about care and supports returning objects.",["No, this helps B.","Yes, it removes a practical reason to keep objects.","No, this limits A's claim.","No, this helps B.","Partly helps, but it's weaker than B."]]}
+];
+const LRQ = [
+  {type:"Weaken", diff:2, time:"1:24", stim:"City council member: Since the downtown bike lanes opened last spring, the number of cycling accidents downtown has dropped by a third. Clearly, the bike lanes have made cycling downtown safer.",
+   stem:"Which one of the following, if true, most seriously weakens the council member's argument?",
+   ch:["Some cyclists downtown still ride outside the bike lanes.","Since last spring, the number of people cycling downtown has fallen by half.","Other cities that added bike lanes also saw fewer accidents.","The bike lanes cost more to build than the city expected.","Most cycling accidents downtown happen at night."],
+   ans:1, ex:["If ridership fell by half and accidents fell by only a third, the accident rate per rider went up.",["No, this doesn't touch the accident numbers.","Yes, fewer riders explains the drop without the lanes making anything safer.","No, this would strengthen the argument.","No, cost is irrelevant to safety.","No, timing of accidents doesn't affect the comparison."]]},
+  {type:"Flaw", diff:2, time:"1:05", stim:"Every member of the chess club also belongs to the debate team. Priya belongs to the debate team, so she must be a member of the chess club.",
+   stem:"The reasoning in the argument is flawed because the argument",
+   ch:["relies on the opinion of an unnamed authority","confuses a claim about a group with a claim about each of its members","takes for granted that a condition required for something is enough to guarantee it","draws a conclusion about the future from evidence about the past","assumes that what is true of most cases is true of all"],
+   ans:2, ex:["Being on the debate team is required for chess club, but it doesn't guarantee chess club membership.",["No, no authority is cited.","No, the argument is about one person and a rule.","Yes, it reverses the conditional.","No, nothing here is about the future.","No, the premise is about every member, not most."]]},
+  {type:"Necessary Assumption", diff:3, time:"1:51", stim:"The bakery's new sourdough sold out every day this week. So the bakery should double its sourdough production next week.",
+   stem:"The argument depends on assuming which one of the following?",
+   ch:["Sourdough is the bakery's most profitable bread.","Other bakeries in town do not sell sourdough.","The bakery's customers prefer sourdough to every other bread.","Demand for sourdough next week will be greater than the bakery's current production.","The bakery can double production without hiring more staff."],
+   ans:3, ex:["If demand next week won't exceed current output, doubling production makes no sense.",["No, profitability isn't required.","No, competition isn't required.","No, too strong.","Yes, the argument fails without this.","No, it could hire staff and still be right."]]},
+  {type:"Main Point", diff:1, time:"0:58", stim:"Some say remote work hurts collaboration because colleagues no longer share a hallway. But collaboration depends mainly on clear goals and regular contact, and remote teams can maintain both. So remote work need not hurt collaboration.",
+   stem:"Which one of the following most accurately expresses the conclusion drawn in the argument?",
+   ch:["Remote work need not hurt collaboration.","Colleagues who share a hallway collaborate better.","Clear goals are the most important part of collaboration.","Remote teams can maintain regular contact.","Some people are mistaken about the effects of remote work."],
+   ans:0, ex:["The last sentence is the conclusion; everything else supports it.",["Yes, this is the conclusion.","No, this is the view the author argues against.","No, too strong and only a premise.","No, this is a premise.","No, too vague."]]},
+  {type:"Must Be True", diff:3, time:"2:09", stim:"All the trails in Pine Park are open to hikers. Some trails in Pine Park are closed to horses. Every trail open to horses is also open to cyclists.",
+   stem:"If the statements above are true, which one of the following must also be true?",
+   ch:["Every trail open to cyclists is open to horses.","Some trails in Pine Park are closed to cyclists.","Some trails open to hikers are closed to horses.","No trail in Pine Park is open to all three groups.","Every trail open to hikers is open to cyclists."],
+   ans:2, ex:["Trails closed to horses are still Pine Park trails, so they're open to hikers.",["No, reverses the conditional.","No, closed-to-horses trails could still allow cyclists.","Yes, combine the first two statements.","No, nothing rules this out.","No, not supported."]]},
+  {type:"Principle", diff:2, time:"1:33", stim:"A library should lend an item only if lending it will not keep other patrons from using it when they need it. The library's only copy of the bar exam guide is in heavy demand during exam season.",
+   stem:"Which one of the following judgments best conforms to the principle above?",
+   ch:["The guide should never be lent out.","The guide should be lent to anyone who asks.","The library should buy more copies of every book.","During exam season, the guide should not be lent out.","Patrons who need the guide should study elsewhere."],
+   ans:3, ex:["Lending the only copy in peak season would keep others from it when they need it.",["No, too strong; off-season lending may be fine.","No, contradicts the principle.","No, the principle says nothing about buying.","Yes, this applies the principle directly.","No, not what the principle addresses."]]}
+];
+
+/* Results per question. b = right, r = wrong (attempted).
+   sb / sr = skipped: answered in under 10 seconds, right / wrong. f = flagged during the test. */
+const RC_STATUS = "b b,f r sr r sr | b b,f sr b b r b sb | sr sb sr,f sr sb sr sb sr | b r b,f b b";
+const LR_STATUS = "b r,f b sr b b r b b,f sb b r b b sr,f b,f b b r b sb b b r,f b";
+const SECTIONS = {
+  RC:{title:"Test 132", sub:"Section 4 · Reading Comprehension", status:RC_STATUS, bank:RCQ},
+  LR:{title:"Test 132", sub:"Section 1 · Logical Reasoning", status:LR_STATUS, bank:LRQ},
+  /* a section with nothing attempted */
+  NA:{title:"Test 132", sub:"Section 3 · Logical Reasoning", status:Array(25).fill("sr").join(" "), bank:LRQ}
+};
+const TOPICS=["Museum repatriation","Museum repatriation (repeat)","Museum repatriation (repeat)","Museum repatriation (repeat)"];
+
+const tsec = t => { const [m,s]=t.split(":").map(Number); return m*60+s; };
+let SEC="RC", ALL=[], GROUPS=[], N=0, FLAT=[], PERFECT=false;
+function load(sec){
+  SEC=sec;
+  const parts = SECTIONS[sec].status.split("|").map(s=>s.trim().split(/\s+/));
+  GROUPS=[]; let k=0; parts.forEach(p=>{ GROUPS.push([k,k+p.length]); k+=p.length; });
+  const flat=parts.flat(); N=flat.length;
+  const bank=SECTIONS[sec].bank;
+  ALL = flat.map((tok,i)=>{
+    const [c,fl]=tok.split(","), b=bank[i%bank.length], skip=c.startsWith("s"), right=c==="b"||c==="sb"||(DEMO.acc===2&&!skip);
+    return {...b, guessed:skip, flagged:fl==="f", pick:right?b.ans:(b.ans+2)%5, time:skip?`0:0${3+(i%6)}`:(right?b.time:fmt(Math.max(40,tsec(b.time)-35)))};
+  });
+  PERFECT = ALL.some(q=>!q.guessed) && ALL.every(q=>q.guessed||q.pick===q.ans);
+  FLAT = sec==="RC" ? GROUPS.flatMap(([a,b],g)=>["p"+g,...Array.from({length:b-a},(_,j)=>a+j)]) : ALL.map((_,i)=>i);
+}
+
+/* ---------- state ---------- */
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const pl = (k,w) => `${k} ${w}${k===1?"":"s"}`;
+const range = (a,b) => Array.from({length:b-a},(_,k)=>a+k);
+let S, ALWAYS=false, LEGEND=true;   /* LEGEND: the section's color key, until dismissed */      /* ALWAYS: "Always send skipped questions to drills". Survives Restart. */
+const arr = v => Array(N).fill(v);
+/* dest: what the student chose for a locked skip. null = undecided, "review", or "drill". */
+function fresh(){ return {cur:0, pg:0, stage:"blind", blind:arr(null), retry:arr(null), checked:arr(false), unlocked:arr(false),
+  dest:arr(null), bm:arr(false), inbox:arr(false), struck:ALL.map(()=>[]), expl:false, open:false, score:false, modal:null, done:false,
+  page:"summary", showAll:false, fb:{}, skipped:arr(false)}; }
+const isRC = () => SEC==="RC";
+const isQ = i => typeof i==="number";
+const groupOf = i => GROUPS.findIndex(([a,b])=>i>=a&&i<b);
+const passSkipped = g => isRC() && ALL.slice(...GROUPS[g]).every(q=>q.guessed);
+const blind = () => S.stage==="blind";
+const isMiss = i => !ALL[i].guessed && ALL[i].pick!==ALL[i].ans;
+const isRightQ = i => !ALL[i].guessed && ALL[i].pick===ALL[i].ans;
+/* RC: a skip in a passage the student started. It joins the review automatically. */
+const isPartSkip = i => isRC() && ALL[i].guessed && !passSkipped(groupOf(i)) && !PERFECT;   /* 100%: nothing to review, every skip is a choice */
+/* Skips the student decides about: every LR skip, and RC passages where every question was skipped. */
+const isChoice = i => ALL[i].guessed && !isPartSkip(i);
+const isItem = i => isMiss(i) || isPartSkip(i) || (isChoice(i) && S.dest[i]==="review");
+const skipItem = i => ALL[i].guessed && isItem(i);
+const locked = i => isQ(i) && isChoice(i) && !S.unlocked[i] && S.dest[i]!=="review";
+/* The review: wrong answers, RC skips in started passages, and skips added by the student. Question order. */
+const queue = () => ALL.map((q,i)=>i).filter(isItem);
+const qDone = () => queue().filter(i=>S.checked[i]).length;
+const second = i => S.retry[i]!==null ? S.retry[i] : S.blind[i];        /* the answer picked in review */
+/* Review chips: neutral until reviewed, then black or red by the second attempt. */
+const revChip = i => S.checked[i] ? (second(i)===ALL[i].ans?"black":"red") : "n";
+/* A question not attempted still needs a decision until it is sent, added, or shown and checked. */
+const undecided = i => ALL.some(q=>!q.guessed) && isChoice(i) && S.dest[i]===null && !S.checked[i];
+/* Reviewed = every question in the review is done and nothing is left undecided. */
+const canFinish = () => queue().every(i=>S.checked[i]) && !ALL.some((q,i)=>undecided(i));
+const unit = i => isRC()&&passSkipped(groupOf(i)) ? range(...GROUPS[groupOf(i)]) : [i];          /* RC decides by passage, LR by question */
+function setDest(ids,d){ ids.forEach(k=>{ if(!S.checked[k]) S.dest[k]=d; }); }
+const syncRetry = () => queue().forEach(i=>{ if(S.retry[i]===null && S.blind[i]!==null) S.retry[i]=S.blind[i]; });
+const nextItem = () => {
+  const Q=queue();
+  if(S.page==="guided"){
+    /* a skipped question is passed over for good; the summary shows the review as incomplete */
+    const open = k => !S.checked[k] && !S.skipped[k] && k!==S.cur;
+    let p=Q.indexOf(S.cur);
+    if(p<0){ const t=S.target; if(t!==undefined && Q.includes(t) && open(t)) return t; p=Q.indexOf(t); }  /* browsing: go back to the review */
+    const a=Q.slice(p+1).find(open); return a!==undefined?a:Q.find(open); }
+  const a=Q.find(i=>isQ(S.cur)&&i>S.cur&&!S.checked[i]); return a!==undefined?a:Q.find(i=>!S.checked[i]&&i!==S.cur); };
+const nextOpen = () => { const p=FLAT.indexOf(S.cur); return FLAT.slice(p+1).find(x=>isQ(x)&&!locked(x)); };
+/* Check Answer: results stage only; on a question to review it needs a new pick first */
+const canCheck = i => !blind() && isQ(i) && !locked(i) && !S.checked[i] && S.retry[i]!==null;
+/* Type and difficulty stay hidden until the question is settled. */
+const metaOK = i => S.checked[i] || (!blind() && isRightQ(i));
+const tickMk = `<span class="mk" style="color:#2e8a55">${I.tick.replace('stroke="#fff"','stroke="currentColor"')}</span>`;
+
+/* ---------- section view pieces ---------- */
+function chipClass(i){
+  if(blind()) return "n";
+  const q=ALL[i], right=q.pick===q.ans;
+  if(skipItem(i)) return revChip(i);              /* don't spoil a skip the student still has to answer */
+  return q.guessed?(right?"sb":"sr"):(right?"black":"red");
+}
+function chipMark(i){
+  if(S.inbox[i]) return `<span class="mk ink">${I.inboxFXS}</span>`;
+  /* RC: a locked passage shows its mark on the P chip. A question's own mark shows only while you're on it.
+     LR: every skip is locked on its own, so its mark always shows. Bolt = sent to drills. */
+  if(locked(i) && (!isRC() || !passSkipped(groupOf(i)) || S.cur===i)) return `<span class="mk">${S.dest[i]==="drill"?I.bolt:I.lock}</span>`;
+  return "";
+}
+function chips(){
+  let h="";
+  GROUPS.forEach(([a,b],g)=>{
+    if(g) h+=`<span class="sep"></span>`;
+    const pLocked = isRC() && passSkipped(g) && range(a,b).some(locked);
+    if(isRC()) h+=`<button class="chip p ${S.cur==="p"+g?"cur":""}" data-go="p${g}" aria-label="Passage ${g+1}${pLocked?", locked":""}">${pLocked?`<span class="mk">${S.dest[a]==="drill"?I.bolt:I.lock}</span>`:""}P</button>`;
+    for(let i=a;i<b;i++)
+      h+=`<button class="chip ${chipClass(i)} ${S.cur===i?"cur":""}" data-go="${i}" aria-label="Question ${i+1}${locked(i)?", not attempted, locked":""}${ALL[i].flagged?", flagged":""}">${chipMark(i)}${i+1}</button>`;
+  });
+  return h;
+}
+function topBar(){
+  const i=S.cur, canExpl=isQ(i)&&S.checked[i];
+  return `<header class="top"><button class="ib" data-act="tosummary" aria-label="Back to review summary">${I.x}</button><span class="ttl">${SECTIONS[SEC].title}</span><span class="vr"></span>
+    <span class="sp"></span><button class="btn sm resbtn ${blind()?"dark":""}" data-act="${blind()?"reveal":"hideres"}" aria-pressed="${!blind()}">${blind()?"Reveal Results":"Hide Results"}</button><span class="vr"></span>
+    <button class="ib ${S.score?"on":""}" data-act="score" title="Your Score" aria-label="Your Score">${I.list}</button>
+    <button class="ib ${canCheck(i)?"":"off"}" data-act="check" title="Check Answer" aria-label="Check Answer">${I.eye}</button>
+    <button class="ib ${canExpl?(S.expl?"on":""):"off"}" data-act="expl" title="Explanations" aria-label="Explanations">${I.board}</button>
+    <span class="vr"></span><button class="ib" aria-label="More">${I.dots}</button></header>`;
+}
+function diff(n){ return `<span class="diff">${[1,2,3,4].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`; }
+function scoreCard(a,b,label,sub){
+  const att=ALL.filter(q=>!q.guessed), right=att.filter(q=>q.pick===q.ans).length, allRight=ALL.filter(q=>q.pick===q.ans).length;
+  const nums = blind()
+    ? `<div class="hidden-sc">${I.lock} Score hidden until you reveal results</div>`
+    : `<div><small>Accuracy</small><b>${right}/${att.length} <span class="pct" style="color:${right/att.length>=.6?"var(--ink)":"var(--red)"}">${att.length?Math.round(100*right/att.length):0}%</span></b></div><span class="div"></span>
+       <div class="sc"><small>Score</small><b>${allRight}/${N} ${Math.round(100*allRight/N)}%</b></div>`;
+  const list = S.score ? `<div class="list"><div class="grp"><b>${label}</b><span>${sub}</span></div>${ALL.slice(a,b).map((q,k)=>{ const ok=metaOK(a+k);
+      return `<button class="row" data-go="${a+k}"><span class="chip ${chipClass(a+k)}">${a+k+1}</span><span class="t" ${ok?"":`aria-label="Type hidden until answered"`}>${ok?q.type:"–"}</span><span class="tm2">${blind()?"–":q.time}</span><span style="${ok?"":"visibility:hidden"}">${diff(q.diff)}</span></button>`; }).join("")}</div>` : "";
+  return `<div class="score"><div class="hd">${nums}<span class="sp"></span><span class="tm">Time <span class="mini-tg"></span></span>
+    <button class="ud" data-act="score" aria-label="${S.score?"Collapse":"Expand"} score">${I.up}${I.dn}</button></div>${list}</div>`;
+}
+function passCol(){
+  if(!isRC()){
+    const i=isQ(S.cur)?S.cur:0, q=ALL[i];
+    const body = locked(i) ? `<div class="hidpass" aria-label="Stimulus hidden while this question is locked">${I.lockL}</div>` : `<p class="stim">${q.stim}</p>`;
+    return `<section class="col pass"><div class="scroll"><div class="lab">Question ${i+1}</div>${body}</div>${scoreCard(0,N,"Logical Reasoning",`${SECTIONS[SEC].sub.split(" · ")[0]} · ${N} questions`)}</section>`;
+  }
+  const g = isQ(S.cur)?groupOf(S.cur):S.pg, [a,b]=GROUPS[g];
+  const hid = passSkipped(g) && range(a,b).every(locked);
+  const body = hid
+    ? `<div class="hidpass" aria-label="Passage hidden while it is locked">${I.lockL}<span>Hidden. You didn't attempt this passage.</span></div>`
+    : `<h4>Passage A</h4>${PASS_A.map(p=>`<p>${p}</p>`).join("")}<h4>Passage B</h4>${PASS_B.map(p=>`<p>${p}</p>`).join("")}`;
+  return `<section class="col pass"><div class="scroll"><div class="lab">Passage ${g+1} <span class="ico">${I.search}</span></div>${body}</div>${scoreCard(a,b,TOPICS[g],`Passage ${g+1} · Comparative`)}</section>`;
+}
+/* Locked skip: three choices, one line each. */
+function lockCard(i){
+  const what=isRC()&&passSkipped(groupOf(i))?"passage":"question";
+  if(S.dest[i]==="drill") return `<div class="lockcard"><div class="lk">${I.boltL}</div><h3>Sent to drills</h3>
+    <p>This ${what} will come up in a timed drill.</p><button class="link" data-act="undest">Change</button></div>`;
+  return `<div class="lockcard"><div class="lk">${I.lockL}</div><h3>You didn't attempt this ${what}</h3>
+    <p>It's hidden so it isn't spoiled.</p>
+    <div class="opts">
+      <button class="opt rec" data-act="todrill"><b>Send to Drill</b></button>
+      <button class="opt" data-act="toreview"><b>Add to Review</b></button>
+      <button class="opt" data-act="show"><b>See Now</b></button></div></div>`;
+}
+function qCol(){
+  const i=S.cur, lockPill=`<span class="pill lockd">${I.lock} Locked</span>`;
+  if(!isQ(i)){
+    const g=S.pg, [a,b]=GROUPS[g];
+    if(isRC() && passSkipped(g) && range(a,b).some(locked)) return `<section class="col"><div class="lab">Passage ${g+1}${lockPill}</div>${lockCard(a)}</section>`;
+    return `<section class="col"><p class="ponly">Pick a question below to review it.</p></section>`;
+  }
+  if(locked(i)) return `<section class="col"><div class="lab">Question ${i+1}${lockPill}</div>${lockCard(i)}</section>`;
+  const inboxBtn = `<button class="ico ${S.inbox[i]?"dark":""}" data-act="inbox" title="${S.inbox[i]?"Remove from":"Add to"} Review Inbox" aria-label="${S.inbox[i]?"Remove from":"Add to"} Review Inbox" aria-pressed="${S.inbox[i]}">${S.inbox[i]?I.inboxF:I.inbox}</button>`;
+  const q=ALL[i], item=isItem(i), chk=S.checked[i], sk=skipItem(i), sec=second(i);
+  const pill = !blind() && sk && !chk ? `<span class="pill lockd">Not attempted</span>` : "";
+  const head = `<div class="lab">Question ${i+1}<button class="ico" data-act="bm" aria-label="Bookmark">${S.bm[i]?I.bmF:I.bm}</button>${q.guessed?`<span class="ico dark" title="Not attempted: under 10 seconds">${I.notime}</span>`:""}${inboxBtn}
+    ${canCheck(i)?`<button class="pill" data-act="check">${I.eyeS} Check Answer</button>`:""}${pill}</div>`;
+  const ch = q.ch.map((t,k)=>{
+    let L="", cls="";
+    if(blind() && !chk){                           /* pure blind: original answer and results hidden */
+      if(S.blind[i]===k) L="yellow";
+    } else if(blind()){                            /* Show Answer pressed: this question's answer only */
+      if(k===sec) L = sec===q.ans?"black":"red";
+      if(k===q.ans) cls="correct";
+    } else if(chk){
+      const mine = sk ? sec : q.pick;
+      if(k===mine) L = mine===q.ans?"black":"red";
+      if(!sk && S.retry[i]!==null && S.retry[i]===k && k!==q.pick) L+=" uy";
+      if(k===q.ans) cls="correct";
+    } else {
+      if(S.retry[i]===k) L="yellow";
+    }
+    const st=S.struck[i].includes(k);
+    return `<button class="choice ${cls}" data-pick="${k}"><span class="letter ${L}">${"ABCDE"[k]}</span><span class="tx" style="${st?"text-decoration:line-through;color:#a6abc4":""}">${t}</span><span class="strike" data-strike="${k}" role="button" aria-label="Cross out ${"ABCDE"[k]}">${I.strike}</span></button>`;
+  }).join("");
+  let note="", foot="";
+  if(blind()){
+    if(S.blind[i]!==null && !chk) foot=`<div class="nextrow"><button class="btn dark" data-act="showans">Show Answer</button></div>`;
+    else if(chk){ const n=nextOpen(); foot = n!==undefined?`<div class="nextrow"><button class="btn dark" data-act="nextopen">Next</button></div>`:""; }
+  } else {
+    if(sk&&!chk) note=`<div class="note">${isPartSkip(i)?"You didn't attempt this one. You've read the passage, so answer it now.":"You didn't attempt this one. Answer it now."}</div>`;
+    else if(!item && S.blind[i]!==null && S.blind[i]!==q.pick) note=`<div class="note">In blind review you picked ${"ABCDE"[S.blind[i]]}.</div>`;
+    else if(item && !chk && S.blind[i]!==null && S.retry[i]===S.blind[i]) note=`<div class="note">Your blind review answer is selected. Change it or check it.</div>`;
+    if(chk && nextItem()!==undefined) foot=`<div class="nextrow"><button class="btn dark" data-act="nextitem">Next</button></div>`;
+  }
+  return `<section class="col">${head}${note}<p class="stem">${q.stem}</p>${ch}${foot}</section>`;
+}
+function explCol(){
+  const i=S.cur;
+  if(!(S.expl && isQ(i) && (S.checked[i] || (S.page==="guided" && isRightQ(i))))) return `<section class="col expl empty"><div class="eempty"></div></section>`;
+  const q=ALL[i];
+  return `<section class="col expl"><div class="ehd"><b>Explanations</b><span class="ep">${I.ask} Ask</span><span class="ep">${I.notes} Notes</span><span class="ex">${I.expand}</span></div>
+    <div class="ebody"><div class="entry"><div class="eh">${I.doc}<span>Explanation</span><span class="sp"></span><a>Edit</a><span class="vote">1</span><span class="n">27</span><span class="ud">${I.upc}${I.dnc}</span></div>
+      <div class="et fade ${S.open?"open":""}"><p>${q.ex[0]}</p><ol>${q.ex[1].map((t,k)=>`<li><b>${"ABCDE"[k]}</b><span>${t}</span></li>`).join("")}</ol></div>
+      <button class="more" data-act="more" aria-label="${S.open?"Show less":"Show more"}" style="${S.open?"transform:rotate(180deg)":""}">${I.chev}</button></div>
+    <div class="entry"><div class="eh"><span class="vote" style="background:#4c5070">N</span><span>Sep 30, 2021</span><span class="sp"></span><a>Edit</a><span class="vote">2</span><span class="n">21</span><span class="ud">${I.upc}${I.dnc}</span></div>
+      <div class="vid">${I.play}<div class="bar"><span>&#9654;</span><i></i><span>01:55</span></div></div></div></div></section>`;
+}
+function bot(){
+  const pos=FLAT.indexOf(S.cur);
+  return `<footer class="bot"><div class="chips" role="navigation" aria-label="Questions">${chips()}</div>
+    <div class="br"><button class="donebtn ${S.done?"on":""}" data-act="done" role="checkbox" aria-checked="${S.done}" title="Done Reviewing"><span class="dc">${S.done?I.tick:""}</span>Done</button>
+    <button class="arrow" data-act="prev" ${pos<=0?"disabled":""} aria-label="Previous">${I.al}</button><button class="arrow" data-act="next" ${pos>=FLAT.length-1?"disabled":""} aria-label="Next">${I.ar}</button></div></footer>`;
+}
+function modal(){
+  if(LEGEND) return `<div class="legend" role="note" aria-label="Legend"><span><i class="chip black">1</i>Right</span><span><i class="chip red">2</i>Wrong</span><span><i class="chip sb">3</i><i class="chip sr">4</i>Not attempted</span><button data-act="legx" aria-label="Dismiss legend">${I.x}</button></div>`;
+  if(S.modal==="intro") return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h3 id="mt">Blind Review</h3><button data-act="close" aria-label="Close">${I.x}</button></div>
+    <div class="mb"><ul>
+      <li><span class="chip red">12</span><span class="d"><b>Wrong Answers</b>Redo these questions and review explanations.</span></li>
+      <li><span class="chip gx">12</span><span class="d"><b>Not Attempted</b>Locked. Send them to drills or add them to your review.</span></li>
+      <li><span class="chip black">12</span><span class="d"><b>Right Answers</b>Good job!</span></li></ul></div>
+    <div class="mf"><button class="btn dark" data-act="startblind">Start</button></div></div></div>`;
+  return "";
+}
+
+const accColor = p => p>=95?"var(--blue)":p>=90?"#2e9e5b":p>=80?"#d9a400":p>=70?"#e0761a":"var(--red)";
+/* ---------- review summary (first page after Submit) ---------- */
+/* Not attempted (under 10 seconds), grouped the way the student decides about them: RC by passage, LR all together. */
+function skipGroups(){
+  if(isRC()) return GROUPS.map(([a,b],g)=>({g, ids:range(a,b).filter(isChoice)})).filter(u=>u.ids.length);
+  const ids=ALL.map((q,i)=>i).filter(isChoice);
+  return ids.length ? [{ids}] : [];
+}
+const lockedP = (g,a) => `<span class="chip p lockp" title="Locked. You didn't attempt this passage." aria-label="Passage ${g+1}, locked"><span class="mk">${S.dest[a]==="drill"?I.bolt:I.lock}</span>P${g+1}</span>`;
+function summaryPage(){
+  const sec=SECTIONS[SEC], att=ALL.map((q,i)=>i).filter(i=>!ALL[i].guessed);
+  const rightIdx=att.filter(i=>ALL[i].pick===ALL[i].ans);
+  const rightN = DEMO.acc===2 ? att.length : DEMO.acc===1 ? Math.max(rightIdx.length, Math.ceil(.9*att.length)) : rightIdx.length;
+  const [secNo]=sec.sub.split(" · ");
+  /* The top bar names the test and the section, as the section review does. */
+  const bar=`<header class="top"><button class="ib" data-act="leave" aria-label="Close">${I.x}</button><span class="ttl">${sec.title}</span><span class="vr"></span><span class="sec">${secNo}</span><span class="ctr">Review</span><span class="sp"></span><span class="vr"></span><button class="ib" aria-label="More">${I.dots}</button></header>`;
+  /* Nothing attempted: no feedback and no decision to make. */
+  if(!att.length) return `${bar}<div class="sumwrap"><main class="sum v25"><h1>Nothing to review</h1><p class="lead">You didn't attempt this section.</p>
+    <div class="hact"><button class="btn dark" data-act="gosection">See Section</button></div></main></div>`;
+  const pct=Math.round(100*rightN/att.length);
+  const Q=queue(), done=qDone(), n=Q.length, nextQ=Q.find(i=>!S.checked[i]&&!S.skipped[i]);
+  const left=Q.filter(i=>!S.checked[i]&&!S.skipped[i]).length, skippedN=Q.filter(i=>!S.checked[i]&&S.skipped[i]).length;
+  const und=ALL.map((q,i)=>i).filter(undecided);
+
+  /* The headline is the point of the page: what is left to review. The decision about questions
+     not attempted comes only after the review is finished. */
+  let head, lead="";
+  if(left) head = `Review Questions <span class="hn" aria-label="${left} left">${left}</span>`;      /* as on Review Inbox: title, then the count */
+  else if(skippedN){ head="Review incomplete"; lead=`You skipped ${pl(skippedN,"question")}.`; }
+  else if(!n && PERFECT){ head="Nothing to review"; lead = und.length ? "You got every question you attempted right. Decide what to do with the ones you didn't attempt." : "You got every question you attempted right."; }
+  else if(und.length){ head="Almost done"; lead="Decide what to do with the questions you didn't attempt."; }
+  else head = n ? "Review complete" : "Nothing to review";
+  const chipBtn = i => `<button class="chip ${revChip(i)} ${i===nextQ?"cur":""}" data-start="${i}" aria-label="Question ${i+1}${S.checked[i]?", reviewed":""}">${i+1}</button>`;
+  let strip="";
+  if(n && isRC()){
+    const parts=[];
+    GROUPS.forEach(([a,b],g)=>{ const qs=Q.filter(k=>groupOf(k)===g); if(!qs.length) return;
+      const fin=qs.every(k=>S.checked[k]), first=qs.find(k=>!S.checked[k]) ?? qs[0];
+      parts.push(`<button class="chip p" data-start="${first}" aria-label="Passage ${g+1}${fin?", reviewed":""}">${fin?tickMk:""}P${g+1}</button>${qs.map(chipBtn).join("")}`); });
+    strip=`<div class="qstrip hero">${parts.join(`<span class="sep"></span>`)}</div>`;
+  } else if(n) strip=`<div class="qstrip hero">${Q.map(chipBtn).join("")}</div>`;
+
+  /* Not attempted: shown once nothing is left to review. Undecided questions block Done. */
+  const groups=left?[]:skipGroups();
+  const qlist = ids => `Question${ids.length===1?"":"s"} ${ids.map(i=>i+1).join(", ")}`;
+  const skipSec = groups.length ? `<div class="skips"><div class="shd"><h2>Not attempted <small>Guessed &middot; less than 10 seconds</small></h2></div>
+    ${groups.map((u,k)=>{ const open=u.ids.filter(undecided), nR=u.ids.filter(i=>S.dest[i]==="review").length, nD=u.ids.filter(i=>S.dest[i]==="drill").length, nS=u.ids.length-nR-nD-open.length;
+      const label = isRC() ? `Passage ${u.g+1} &middot; ${pl(u.ids.length,"question")}` : qlist(open.length?open:u.ids);
+      const ctl = open.length ? `<button class="btn sm" data-skip="review" data-u="${k}">Add to Review</button><button class="btn sm dark" data-skip="drill" data-u="${k}">Send to Drill</button>`
+        : `<span class="st">${nD===u.ids.length?"Sent to drills":nR===u.ids.length?"Added to review":[nR&&`${nR} in review`,nD&&`${nD} in drills`,nS&&`${nS} shown`].filter(Boolean).join(", ")}</span><button class="link" data-skip="reset" data-u="${k}">Change</button>`;
+      return `<div class="fb sk"><div><b>${label}</b></div><div class="sbtns">${ctl}</div></div>`; }).join("")}
+    <label class="always"><input type="checkbox" data-always ${ALWAYS?"checked":""}>Always send to drills</label></div>` : "";
+
+  /* Feedback: one bottom line per row. Each row opens to show its detail. */
+  /* Next-time range (placeholder rule, data team to confirm). No minimum.
+     High end: the number answered right, plus one at 95% or higher, capped at the section length.
+     Low end: the number right x accuracy, so the range widens as accuracy falls. */
+  const hit=rightN/att.length>=.95, hi=Math.min(N, rightN+(hit?1:0)), lo=Math.min(hi, Math.round(rightN*rightN/att.length));
+  const accBody=`<div class="cmp" role="img" aria-label="You got ${pct}% right. The goal is 95% or higher.">
+      <div class="cr"><span class="ct"><i style="width:${pct}%;background:${accColor(pct)}"></i><b class="gm" style="left:95%"></b><em class="gl" style="left:95%">Goal 95%</em></span><span class="cv" style="color:${accColor(pct)}">${pct}%</span></div></div>`;
+  /* Jumps: questions the student left unanswered to attempt a later one. Placeholder data.
+     One square per question, in test order. Not attempted (under 10 seconds) is a third state and never a jump. */
+  const j=JUMPS[DEMO.jumps], jumped=new Set(Array.from({length:j},(_,k)=>att[Math.floor((k+.5)*att.length/j)]));
+  const JST={ok:"solved before moving on", lf:"left for later", na:"not attempted"};
+  const sq = i => { const st=ALL[i].guessed?"na":jumped.has(i)?"lf":"ok"; return `<i class="${st}" title="Question ${i+1}: ${JST[st]}"></i>`; };
+  /* You vs. goal: the goal is the next-time number (top of the accuracy range), each solved in order, then nothing. */
+  const goalN=hi, sqG = i => `<i class="${i<goalN?"ok":"na"}" title="Question ${i+1}: ${i<goalN?"solve it before moving on":"leave it"}"></i>`;
+  const sqRow = f => GROUPS.map(([a,b])=>`<em>${range(a,b).map(f).join("")}</em>`).join("");
+  const jumpBody=`<div class="jcmp" role="img" aria-label="You: ${j===1?"1 jump":j+" jumps"}. Goal: about ${goalN} questions, each solved before moving on.">
+      <div class="jr"><span class="jl">You</span><div class="jstrip">${sqRow(sq)}</div></div>
+      <div class="jr"><span class="jl g">Goal</span><div class="jstrip">${sqRow(sqG)}</div></div></div>
+    <div class="jleg"><span><i class="ok"></i>Solved before moving on</span><span><i class="lf"></i>Left for later</span><span><i class="na"></i>Not attempted</span></div>`;
+  /* Clock: shown only when the timer was visible. The picture shows where the timer sits on the test screen. */
+  const clockBody=`<div class="clkbar" role="img" aria-label="The timer is at the top right of the test screen. Select it to hide it."><em>${sec.title}</em><em class="sp"></em><em class="clk">${I.clock}32:59</em><em class="how">${I.al}Select to hide</em></div>`;
+  const rows=[
+    {k:"acc", t:`${pct}% accuracy`, s:`Next time, attempt about ${lo===hi?hi:`${lo}–${hi}`} question${hi===1?"":"s"}.`, body:accBody},
+    {k:"jmp", t:j===0?"No jumps":pl(j,"jump"), s:j===0?"Great. You solved each question before moving on.":j===1?"Probably okay. Stay with each question until it's solved.":"Slow down. Solve each question before moving on.", body:jumpBody},
+    DEMO.clock ? {k:"clk", t:"Hide the clock", s:"It distracts you.", body:clockBody} : null
+  ].filter(Boolean);
+  const flist=`<div class="flist">${rows.map(r=>{ const o=!!S.fb[r.k];
+    return `<div class="frow ${o?"open":""}"><button class="fhd" data-fb="${r.k}" aria-expanded="${o}" aria-controls="fb-${r.k}"><span class="ft"><b>${r.t}</b><span>${r.s}</span></span><span class="chv">${I.chev}</span></button>${o?`<div class="fb plain" id="fb-${r.k}">${r.body}</div>`:""}</div>`; }).join("")}</div>`;
+
+  const primary = left ? `<button class="btn dark" data-act="startguided">${done||skippedN?"Continue":"Start Review"}</button>`
+    : `<button class="btn dark" data-act="leave" ${und.length?"disabled":""}>Done</button>`;
+
+  /* One action, inline. See section is a quiet link. */
+  const acts=`<div class="hact">${primary}<button class="link" data-act="gosection">See section</button></div>`;
+  return `${bar}<div class="sumwrap"><main class="sum v25">
+    <h1>${head}</h1>${lead?`<p class="lead">${lead}</p>`:""}
+    ${strip}${skipSec}${acts}${flist}
+  </main></div>`;
+}
+
+/* ---------- guided review: one question at a time, in blind review ---------- */
+/* Bottom bar = progress. LR: every question to review. RC: the passages to review; the open passage shows
+   its wrong and skipped questions, and Show All adds the ones answered right on the test (dimmed). */
+function guidedNav(){
+  const i=S.cur, Q=queue();
+  const chip = (k,inQ) => `<button class="chip ${inQ?revChip(k):"dim"} ${k===i?"cur":""}" data-start="${k}" aria-label="Question ${k+1}${inQ?(S.checked[k]?", reviewed":""):", right on the test"}">${k+1}</button>`;
+  if(!isRC()) return Q.map(k=>chip(k,true)).join("");
+  const gi=groupOf(i); let h="";
+  GROUPS.forEach(([a,b],g)=>{
+    const qs=Q.filter(k=>groupOf(k)===g);
+    if(!qs.length) return;
+    const fin=qs.every(k=>S.checked[k]), first=qs.find(k=>!S.checked[k]) ?? qs[0];
+    if(h) h+=`<span class="sep"></span>`;
+    h+=`<button class="chip p" data-start="${first}" aria-expanded="${g===gi}" aria-label="Passage ${g+1}${fin?", reviewed":""}">${fin?tickMk:""}P${g+1}</button>`;
+    if(g===gi) for(let k=a;k<b;k++){ const inQ=qs.includes(k); if(inQ||S.showAll) h+=chip(k,inQ); }
+  });
+  return h;
+}
+function guidedPage(){
+  const i=S.cur, q=ALL[i], Q=queue(), inQ=Q.includes(i), right=isRightQ(i), picked=S.blind[i], shown=S.checked[i], sec=second(i);
+  const pass = q.stim
+    ? `<div class="lab">Question ${i+1}</div><p class="stim">${q.stim}</p>`
+    : `<div class="lab">Passage ${groupOf(i)+1} <span class="ico">${I.search}</span></div><h4>Passage A</h4>${PASS_A.map(p=>`<p>${p}</p>`).join("")}<h4>Passage B</h4>${PASS_B.map(p=>`<p>${p}</p>`).join("")}`;
+  const ch=q.ch.map((t,k)=>{
+    let L="", cls="";
+    if(right){ if(k===q.pick) L="black"; if(k===q.ans) cls="correct"; }   /* got it on the test: nothing to redo */
+    else if(!shown){ if(picked===k) L="yellow"; }
+    else if(q.guessed){ if(k===sec) L = sec===q.ans?"black":"red"; if(k===q.ans) cls="correct"; }   /* skipped: only the review answer counts */
+    else {
+      if(k===q.pick) L="red";                                           /* answer on the test */
+      if(k===sec) L+=" uy";                                             /* answer in blind review */
+      if(k===q.ans) cls="correct";
+    }
+    const st=S.struck[i].includes(k);
+    return `<button class="choice ${cls}" data-pick="${k}"><span class="letter ${L}">${"ABCDE"[k]}</span><span class="tx" style="${st?"text-decoration:line-through;color:#a6abc4":""}">${t}</span><span class="strike" data-strike="${k}" role="button" aria-label="Cross out ${"ABCDE"[k]}">${I.strike}</span></button>`;
+  }).join("");
+  /* One button. Before an answer: Skip. With an answer: Show Answer. After that: Continue. */
+  const last=nextItem()===undefined;
+  const btn = !inQ||shown ? `<button class="btn dark" data-act="gnext">${last?"Finish":"Continue"}</button>`
+    : picked!==null ? `<button class="btn dark" data-act="gshow">Show Answer</button>`
+    : `<button class="btn" data-act="gnext">Skip</button>`;
+  let tog="";
+  if(isRC() && range(...GROUPS[groupOf(i)]).some(k=>!Q.includes(k)))
+    tog=`<button class="btn sm tog" data-act="showall" aria-pressed="${S.showAll}" title="${S.showAll?"Hide the questions you got right":"Also show the questions you got right"}">${S.showAll?"Show Less":"Show All"}</button>`;
+  return `<header class="top"><button class="ib" data-act="tosummary" aria-label="Back to review summary">${I.x}</button><span class="ttl">${SECTIONS[SEC].title}</span><span class="vr"></span>
+      <span class="mode">Blind Review</span><span class="sp"></span>
+      <button class="ib ${inQ&&picked!==null&&!shown?"":"off"}" data-act="gshow" title="Show Answer" aria-label="Show Answer">${I.eye}</button>
+      <button class="ib ${shown||right?(S.expl?"on":""):"off"}" data-act="expl" title="Explanations" aria-label="Explanations">${I.board}</button>
+      <span class="vr"></span><button class="ib" aria-label="More">${I.dots}</button></header>
+    <div class="gcols"><section class="col pass"><div class="scroll">${pass}</div></section>
+      <section class="col"><div class="lab">Question ${i+1}<button class="ico" data-act="bm" aria-label="Bookmark">${S.bm[i]?I.bmF:I.bm}</button>${q.guessed&&!shown?`<span class="pill lockd">Not attempted</span>`:""}</div><p class="stem">${q.stem}</p>${ch}</section>
+      ${explCol()}</div>
+    <footer class="bot gbot"><div class="chips" role="navigation" aria-label="Review progress: ${qDone()} of ${Q.length} reviewed">${guidedNav()}${tog}</div><div class="br">${btn}</div></footer>`;
+}
+function startGuided(i){
+  S.page="guided"; S.modal=null; S.cur=i; S.pg=groupOf(i); S.open=false;
+  if(queue().includes(i)) S.target=i;
+  S.expl=S.checked[i]||isRightQ(i); render();
+}
+function toSummary(){ document.querySelectorAll(".toast").forEach(t=>t.remove()); S.page="summary"; S.modal=null; render(); }
+
+/* ---------- render ---------- */
+const app=document.getElementById("app"), layer=document.getElementById("layer");
+function render(){
+  if(S.page==="summary"){ const sw=app.querySelector(".sumwrap"), y=sw?sw.scrollTop:0; app.innerHTML=summaryPage(); app.querySelector(".sumwrap").scrollTop=y; layer.innerHTML=""; syncProto(); return; }
+  if(S.page==="guided"){ app.innerHTML=guidedPage(); layer.innerHTML=""; syncProto(); return; }
+  app.innerHTML = topBar()+`<div class="cols">${passCol()}${qCol()}${explCol()}</div>`+bot(); layer.innerHTML=modal(); syncProto();
+}
+function toast(m){ document.querySelectorAll(".toast").forEach(t=>t.remove()); const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),3400); }
+function go(i){ if(typeof i==="string") S.pg=+i.slice(1); S.cur=i; S.open=false; S.expl=(isQ(i)&&S.checked[i]); render(); }
+function reveal(i,msg){
+  S.checked[i]=true; S.expl=true; render();
+  if(isItem(i) && canFinish() && !S.done){ S.done=true; render(); toast("All done. Section marked as reviewed."); }
+  else if(msg) toast(msg);
+}
+/* One blind try: right shows "You got it"; wrong shows the answer and adds it to the Review Inbox. */
+function check(){
+  const i=S.cur; if(!canCheck(i)) return;
+  const q=ALL[i];
+  if(!isItem(i)) return reveal(i);
+  if(S.retry[i]===q.ans) return reveal(i,"You got it. Read the explanation, then go to your next question.");
+  S.inbox[i]=true;
+  reveal(i,"Added to your Review Inbox. Read the explanation, then go to your next question.");
+}
+function startResults(){
+  S.stage="results"; S.modal=null; syncRetry();
+  const first=queue().find(i=>!S.checked[i]); go(first!==undefined?first:FLAT.find(isQ));
+}
+function reset(sec){ document.querySelectorAll('.toast').forEach(t=>t.remove()); load(sec); S=fresh();
+  if(ALWAYS) ALL.forEach((q,i)=>{ if(isChoice(i)) S.dest[i]="drill"; });
+  render(); }
+
+document.addEventListener("click",e=>{
+  if(e.target.closest(".proto")) return;
+  const s=e.target.closest("[data-strike]"); if(s){ e.stopPropagation(); const i=S.cur,k=+s.dataset.strike, a=S.struck[i]; a.includes(k)?a.splice(a.indexOf(k),1):a.push(k); render(); return; }
+  const sk=e.target.closest("[data-skip]");
+  if(sk){ const u=skipGroups()[+sk.dataset.u], d=sk.dataset.skip;
+    if(d==="reset"){ ALWAYS=false; setDest(u.ids,null); } else setDest(u.ids.filter(undecided), d);
+    render(); return; }
+  const fbr=e.target.closest("[data-fb]");
+  if(fbr){ const k=fbr.dataset.fb; S.fb[k]=!S.fb[k]; render(); const el=document.querySelector(`[data-fb="${k}"]`); if(el) el.focus(); return; }
+  const st=e.target.closest("[data-start]"); if(st && !st.disabled){ startGuided(+st.dataset.start); return; }
+  const t=e.target.closest("[data-go],[data-act],[data-pick]"); if(!t) return;
+  if(t.dataset.go!==undefined){ const g=t.dataset.go; go(g.startsWith("p")?g:+g); return; }
+  if(t.dataset.pick!==undefined){
+    const i=S.cur; if(!isQ(i)||locked(i)) return; const k=+t.dataset.pick;
+    if(S.page==="guided" && isRightQ(i)) return;
+    if(blind()||S.page==="guided"){ if(S.checked[i]) return; S.blind[i]=S.blind[i]===k?null:k; render(); return; }
+    if(S.checked[i]) return;
+    S.retry[i]=S.retry[i]===k?null:k; render(); return; }
+  const a=t.dataset.act;
+  if(a==="check") check();
+  else if(a==="showans"){ const i=S.cur; if(isQ(i)&&S.blind[i]!==null){ S.checked[i]=true; S.expl=true; render(); } }
+  else if(a==="expl"){ if(isQ(S.cur)&&(S.checked[S.cur]||(S.page==="guided"&&isRightQ(S.cur)))){ S.expl=!S.expl; render(); } }
+  else if(a==="score"){ S.score=!S.score; render(); }
+  else if(a==="more"){ S.open=!S.open; render(); }
+  else if(a==="bm"){ S.bm[S.cur]=!S.bm[S.cur]; render(); }
+  else if(a==="inbox"){ const i=S.cur; S.inbox[i]=!S.inbox[i]; render(); toast(S.inbox[i]?"Added to your Review Inbox.":"Removed from your Review Inbox."); }
+  else if(a==="nextitem"){ const n=nextItem(); if(n!==undefined) go(n); }
+  else if(a==="nextopen"){ const n=nextOpen(); if(n!==undefined) go(n); }
+  else if(a==="todrill"||a==="toreview"||a==="show"||a==="undest"){
+    const ids=unit(isQ(S.cur)?S.cur:GROUPS[S.pg][0]);
+    if(a==="show") ids.forEach(k=>{ S.unlocked[k]=true; });
+    else { if(a==="undest") ALWAYS=false; setDest(ids, a==="todrill"?"drill":a==="toreview"?"review":null); if(S.done&&!canFinish()) S.done=false; if(a==="toreview"&&!blind()) syncRetry(); }
+    render();
+    if(a==="todrill") toast("Sent to drills."); else if(a==="toreview") toast("Added to your review."); }
+  else if(a==="done"){
+    if(!S.done && !canFinish()){ toast(queue().some(i=>!S.checked[i]) ? "Review the questions you missed first." : "Decide what to do with the questions you didn't attempt first."); return; }
+    S.done=!S.done; render(); if(S.done) toast("Section marked as reviewed."); }
+  else if(a==="startblind"){ S.modal=null; const f=FLAT.find(x=>isQ(x)&&ALL[x].flagged&&!locked(x)); go(f!==undefined?f:FLAT.find(isQ)); }
+  else if(a==="reveal") startResults();
+  else if(a==="hideres"){ S.stage="blind"; S.expl=false; S.modal=null; render(); }
+  else if(a==="close"){ S.modal=null; render(); }
+  else if(a==="leave"){ toast("In the real product this returns to Section History."); }
+  else if(a==="tosummary") toSummary();
+  else if(a==="gshow"){ const i=S.cur; if(isItem(i)&&S.blind[i]!==null&&!S.checked[i]){ S.checked[i]=true; S.expl=true; render(); } }
+  else if(a==="gnext"){ const i=S.cur; if(queue().includes(i)&&!S.checked[i]) S.skipped[i]=true; const n=nextItem(); if(n!==undefined) startGuided(n); else toSummary(); }
+  else if(a==="showall"){ S.showAll=!S.showAll;
+    if(!S.showAll && !queue().includes(S.cur)){ const Q=queue(), tg=S.target; startGuided(tg!==undefined&&Q.includes(tg) ? tg : (Q.find(k=>groupOf(k)===groupOf(S.cur)) ?? Q[0])); }
+    else render(); }
+  else if(a==="startguided"){ const n=queue().find(i=>!S.checked[i]&&!S.skipped[i]); if(n!==undefined) startGuided(n); }
+  else if(a==="legx"){ LEGEND=false; render(); }
+  else if(a==="gosection"){ S.page="review"; S.modal=null; if(!blind()) syncRetry(); if(!isQ(S.cur)&&!blind()) S.cur=FLAT.find(isQ); render(); }
+  else if(a==="prev"||a==="next"){ const p=FLAT.indexOf(S.cur)+(a==="next"?1:-1); if(p>=0&&p<FLAT.length) go(FLAT[p]); }
+});
+document.addEventListener("change",e=>{
+  const c=e.target.closest("[data-always]"); if(!c) return;
+  ALWAYS=c.checked; if(ALWAYS) ALL.forEach((q,i)=>{ if(isChoice(i)&&S.dest[i]===null&&!S.checked[i]) S.dest[i]="drill"; });
+  render();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&S.modal){ S.modal=null; render(); }});
+/* placeholder behaviour data for the feedback states; real values would come from the session */
+const DEMO={acc:0, jumps:2, clock:true};
+const JUMPS=[0,1,6];
+const ACC_LABELS=["Accuracy: as scored","Accuracy: 90%+","Accuracy: 100%"];
+function syncDemo(){
+  const t={acc:ACC_LABELS[DEMO.acc], jumps:`Jumps: ${JUMPS[DEMO.jumps]}`, clock:DEMO.clock?"Clock visible":"Clock hidden"};
+  document.querySelectorAll("[data-demo]").forEach(b=>{ b.textContent=t[b.dataset.demo]; });
+}
+document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.demo; if(k==="clock") DEMO.clock=!DEMO.clock; else DEMO[k]=(DEMO[k]+1)%3; syncDemo(); if(k==="acc") reset(SEC); else render();
+}));
+function syncProto(){ syncDemo(); document.querySelectorAll("[data-sec]").forEach(b=>b.classList.toggle("on",b.dataset.sec===SEC)); }
+document.getElementById("restart").addEventListener("click",()=>reset(SEC));
+document.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>reset(b.dataset.sec)));
+document.getElementById("pmin").addEventListener("click",e=>{ const p=document.getElementById("proto"); p.classList.toggle("mini"); e.currentTarget.textContent=p.classList.contains("mini")?"+":"–"; });
+reset("RC");
+</script>
+</body>
+</html>
