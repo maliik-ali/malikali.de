@@ -35,7 +35,7 @@ export function SiteNav() {
   const lit = hover ?? current;
 
   return (
-    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md">
+    <header className="relative z-50 bg-background">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         Skip to content
       </a>
@@ -90,8 +90,15 @@ export function SiteNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 bottom-0 top-[80px] z-40 bg-background lg:hidden"
+            className="fixed inset-0 z-[60] overflow-y-auto bg-background lg:hidden"
           >
+            <div className="container-site flex h-[80px] items-center justify-between">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="h-8 w-auto" />
+              <button type="button" className="grid size-11 place-items-center text-white" aria-label="Close menu" onClick={() => setOpen(false)}>
+                <X className="size-7" />
+              </button>
+            </div>
             <ul className="container-site flex flex-col gap-2 pt-6">
               {[...site.nav, { href: "/contact", label: "Contact" }].map((l) => (
                 <li key={l.href} className="border-b border-white/10">

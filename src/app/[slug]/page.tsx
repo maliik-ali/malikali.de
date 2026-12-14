@@ -5,6 +5,7 @@ import { Sparkle } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { PortfolioGrid } from "@/components/sections/portfolio";
+import { StackGallery } from "@/components/sections/stack-gallery";
 import { getProject, projects } from "@/content/projects";
 
 export const dynamicParams = false;
@@ -61,13 +62,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
 
       <section className="relative px-4 pb-10 md:px-[50px]">
         <div aria-hidden className="glow -left-[70px] -top-[200px] size-[150px]" />
-        <div className="space-y-10">
-          {p.gallery.map((src, i) => (
-            <Reveal key={src}>
-              <img src={src} alt={`${p.card} screen ${i + 1}`} loading="lazy" className="w-full rounded-[20px]" />
-            </Reveal>
-          ))}
-        </div>
+        <StackGallery images={p.gallery} title={p.card} />
       </section>
 
       <section className="py-24 md:py-40">
@@ -80,7 +75,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
             <Sparkle className="hidden size-[134px] shrink-0 animate-float md:block" />
           </Reveal>
           <div className="mt-14">
-            <PortfolioGrid slugs={p.related} />
+            <PortfolioGrid list={p.related.map((s) => getProject(s)!).filter(Boolean)} />
           </div>
         </div>
       </section>

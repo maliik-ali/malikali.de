@@ -27,7 +27,7 @@ export function Services({ className }: { className?: string }) {
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="t-h3 flex gap-4 border-b border-white/10 py-6 text-white transition-colors hover:text-primary"
+                className="t-h3 flex gap-4 border-b border-transparent py-6 text-white transition-colors duration-300 hover:border-white/40 focus-visible:border-white/40"
               >
                 <span>{String(i + 1).padStart(2, "0")}.</span>
                 <span>{s.title}</span>
