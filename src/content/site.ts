@@ -114,7 +114,7 @@ export const experience = [
   { title: "Senior Product Designer", org: "Toptal", place: "Germany", time: "2022 - Present", icon: framer("DMrVacWLqFQAp8hzU7hqWxmaA.svg") },
   { title: "Senior UX/UI Designer", org: "Upwork", place: "Remote", time: "2019 - Present", icon: framer("zpIQMbpZRB0a0NvzQfoebs21LSc.svg") },
   { title: "MSc in User Experience Design", org: "Technical University Ingolstadt", place: "Germany", time: "2020 - 2022", icon: framer("fnRU16bKlHAeJLZM6FRIwkH8948.jpeg") },
-  { title: "BS in Computer Science", org: "University Of Wah", place: "Pakistan", time: "2012 - 2016", icon: "/images/university-of-wah.webp" },
+  { title: "BS in Computer Science", org: "University Of Wah", place: "Pakistan", time: "2012 - 2016", icon: "/images/university-of-wah.webp", padded: true },
 ];
 
 export const products = [

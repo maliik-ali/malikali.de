@@ -8,7 +8,7 @@ import { SectionTag } from "@/components/site/section-tag";
 import { Services } from "@/components/sections/services";
 import { TestimonialTicker } from "@/components/sections/testimonials";
 import { aboutImage, experience, process, site, skills, tools } from "@/content/site";
-import { framer } from "@/lib/utils";
+import { cn, framer } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -113,7 +113,7 @@ export default function AboutPage() {
                   <span className="block size-full rounded-full bg-primary" />
                 </span>
                 <Reveal delay={i * 0.06} className="flex flex-col gap-4 bg-card p-6 transition-colors hover:bg-muted/30 sm:flex-row sm:items-center sm:gap-6 md:p-10">
-                  <img src={e.icon} alt="" width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-full bg-white object-cover" />
+                  <img src={e.icon} alt="" width={56} height={56} loading="lazy" className={cn("size-14 shrink-0 rounded-full bg-white", "padded" in e && e.padded ? "object-contain p-1.5" : "object-cover")} />
                   <div className="min-w-0 flex-1">
                     <h3 className="t-h4 text-white">{e.title}</h3>
                     <p className="font-sans text-base text-muted-foreground">{e.org} • {e.place}</p>
