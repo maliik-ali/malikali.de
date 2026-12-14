@@ -14,7 +14,7 @@ Same stack as malik-ali.com: Next.js 16 (App Router) · Tailwind CSS v4 · shadc
 | `/products` | Deutli and WerkUI |
 | `/contact`, `/imprint`, `/privacy` | Contact and legal pages |
 
-Content lives in `src/content/`. Images are served from the Framer CDN (`framerusercontent.com`) via `framer()` in `src/lib/utils.ts`.
+Content lives in `src/content/` (case studies in Supabase table `case_studies`). Images and the hero video are in the public Supabase Storage bucket `site`, built with `framer()` / `ASSETS` in `src/lib/utils.ts` (file names kept from Framer).
 
 ## Develop
 
