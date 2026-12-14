@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
-import { projects, type Project } from "@/content/projects";
+import type { Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
 /** Project card: on hover the lime title slides up and a lime "View" bubble follows the cursor (as on Framer). */
@@ -63,8 +63,8 @@ export function PortfolioCard({ project, className }: { project: Project; classN
 }
 
 /** Two staggered columns of project cards (right column starts 96px lower). */
-export function PortfolioGrid({ list }: { list?: Project[] }) {
-  const items = list ?? projects;
+export function PortfolioGrid({ list }: { list: Project[] }) {
+  const items = list;
   const left = items.filter((_, i) => i % 2 === 0);
   const right = items.filter((_, i) => i % 2 === 1);
   return (

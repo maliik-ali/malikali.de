@@ -60,7 +60,7 @@ export function SiteFooter() {
           </Link>
 
           <div className="flex flex-col gap-4 border-t border-white/10 pt-6 font-sans text-base text-nav sm:flex-row sm:items-center sm:justify-between">
-            <p>♥ Designed by Malik — © {new Date().getFullYear()} All Rights Reserved</p>
+            <p>♥ Designed by Malik — © <Year /> All Rights Reserved</p>
             <div className="flex gap-8 text-muted-foreground">
               <Link href="/imprint" className="hover:text-primary">Imprint</Link>
               <Link href="/privacy" className="hover:text-primary">Data Protection</Link>
@@ -70,4 +70,9 @@ export function SiteFooter() {
       </div>
     </footer>
   );
+}
+
+async function Year() {
+  "use cache";
+  return new Date().getFullYear();
 }

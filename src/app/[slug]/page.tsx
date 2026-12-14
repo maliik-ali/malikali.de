@@ -6,20 +6,23 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { StackGallery } from "@/components/sections/stack-gallery";
-import { getProject, projects } from "@/content/projects";
+import { getProject, getProjects } from "@/lib/content";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
-  const p = getProject((await params).slug);
+  const p = await getProject((await params).slug);
   return p ? { title: p.card, description: p.summary, openGraph: { images: [p.cover] } } : {};
 }
 
 /* eslint-disable @next/next/no-img-element */
 export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
-  const p = getProject((await params).slug);
+  const p = await getProject((await params).slug);
   if (!p) notFound();
+  const all = await getProjects();
+  const related = p.related.map((s) => all.find((x) => x.slug === s)).filter((x) => x !== undefined);
 
   return (
     <>
@@ -75,7 +78,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
             <Sparkle className="hidden size-[134px] shrink-0 animate-float md:block" />
           </Reveal>
           <div className="mt-14">
-            <PortfolioGrid list={p.related.map((s) => getProject(s)!).filter(Boolean)} />
+            <PortfolioGrid list={related} />
           </div>
         </div>
       </section>

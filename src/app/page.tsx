@@ -2,6 +2,7 @@ import { HomeHero } from "@/components/home/hero";
 import { HomeAbout } from "@/components/home/about";
 import { CoreFocus } from "@/components/sections/core-focus";
 import { Services } from "@/components/sections/services";
+import { getProjects } from "@/lib/content";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { FeaturedTestimonial } from "@/components/sections/testimonials";
 import { Awards } from "@/components/sections/awards";
@@ -9,7 +10,8 @@ import { CircleButton } from "@/components/site/buttons";
 import { Sparkle } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getProjects();
   return (
     <>
       <HomeHero />
@@ -23,7 +25,7 @@ export default function HomePage() {
             <Sparkle className="hidden size-[100px] shrink-0 animate-float md:block md:size-[134px]" />
           </Reveal>
           <div className="mt-14 md:mt-20">
-            <PortfolioGrid />
+            <PortfolioGrid list={projects} />
           </div>
           <div className="mt-20 flex justify-center">
             <CircleButton href="/project">All Projects</CircleButton>
