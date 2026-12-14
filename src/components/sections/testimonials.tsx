@@ -64,9 +64,11 @@ export function TestimonialTicker() {
           <h2 className="t-h2 mt-4 text-white">What my clients say</h2>
         </Reveal>
       </div>
-      <div className="group mt-16 flex w-max animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]">
-        {row}
-        <div aria-hidden className="flex">{row}</div>
+      <div className="mt-16 [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]">
+        <div className="flex w-max animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused]">
+          {row}
+          <div aria-hidden className="flex">{row}</div>
+        </div>
       </div>
     </section>
   );

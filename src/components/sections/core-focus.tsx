@@ -21,9 +21,11 @@ export function CoreFocus({ withTag = true }: { withTag?: boolean }) {
       <ul className="sr-only">
         {coreFocus.map((w) => <li key={w}>{w}</li>)}
       </ul>
-      <div aria-hidden className="flex w-max animate-[marquee_40s_linear_infinite] [mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]">
-        {row}
-        {row}
+      <div aria-hidden className="[mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite]">
+          {row}
+          {row}
+        </div>
       </div>
     </section>
   );
