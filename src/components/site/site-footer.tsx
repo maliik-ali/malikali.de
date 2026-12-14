@@ -11,7 +11,7 @@ export function SiteFooter() {
         <div className="mx-auto max-w-[1084px]">
           <Reveal className="flex flex-col items-center text-center">
             <p className="t-giant text-primary">Let’s Talk</p>
-            <a href={`mailto:${site.email}`} className="t-h2 break-all text-white transition-colors hover:text-primary sm:break-normal">
+            <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,80px)] font-semibold leading-[1.1] text-white transition-colors hover:text-primary">
               {site.email}
             </a>
             <CircleButton href={site.contactForm} className="mt-14">Contact</CircleButton>
