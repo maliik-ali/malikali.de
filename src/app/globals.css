@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * malikali.de design tokens — taken from the Framer project "Malik-Design".
+ * shadcn naming, so components from malik-ali.com / shadcn drop in unchanged.
+ */
+:root {
+  --background: #0d0d0d;
+  --foreground: #ffffff;
+  --card: #020202;
+  --card-foreground: #ffffff;
+  --muted: #3d3d3d;
+  --muted-foreground: #d8d8d8;
+  --primary: #c9f31d; /* lime */
+  --primary-foreground: #0d0d0d;
+  --soft: #f3f5f2;
+  --nav: #d7d7d7;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: #c9f31d;
+  --radius: 18px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-soft: var(--soft);
+  --color-nav: var(--nav);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --container-site: 1284px;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+  }
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; background: var(--background); }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+}
+
+@layer components {
+  /* 1284 container with 30px gutters → 1224 content, like the Framer site */
+  .container-site { width: 100%; max-width: var(--container-site); margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 810px) { .container-site { padding-inline: 30px; } }
+
+  /* Typography roles (Framer text styles) */
+  .t-giant { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 10.6vw, 160px); line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase; }
+  .t-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.1; letter-spacing: -0.01em; }
+  .t-h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.375; }
+  .t-h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.42; }
+  .t-h5 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.2; }
+  .t-btn { font-family: var(--font-display); font-weight: 500; font-size: 16px; line-height: 1.5; letter-spacing: 0.02em; text-transform: uppercase; }
+  .t-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.875; color: var(--muted-foreground); }
+  .t-lead { font-family: var(--font-sans); font-size: clamp(18px, 1.7vw, 24px); line-height: 1.66; color: var(--muted-foreground); }
+
+  /* Lime glow blobs ("Linear Effect" in Framer) */
+  .glow { position: absolute; border-radius: 9999px; background: var(--primary); filter: blur(120px); opacity: .55; pointer-events: none; }
+
+  /* Case-study prose */
+  .prose-case { font-family: var(--font-sans); font-size: 16px; line-height: 1.875; color: var(--muted-foreground); }
+  .prose-case > * + * { margin-top: 16px; }
+  .prose-case h4 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.2; color: #fff; margin-top: 32px; }
+  .prose-case strong { font-weight: 700; color: var(--muted-foreground); }
+  .prose-case ul { list-style: disc; padding-left: 22px; }
+  .prose-case li + li { margin-top: 4px; }
+  .prose-case li::marker { color: var(--primary); }
+
+  /* Legal pages */
+  .prose-legal { font-family: var(--font-sans); font-size: 16px; line-height: 1.875; color: var(--muted-foreground); }
+  .prose-legal > * + * { margin-top: 12px; }
+  .prose-legal h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.25; color: #fff; margin-top: 40px; }
+  .prose-legal h4:first-child { margin-top: 0; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,73 @@
+import { QuoteMark } from "@/components/site/icons";
+import { Reveal } from "@/components/site/reveal";
+import { SectionTag } from "@/components/site/section-tag";
+import { featuredTestimonial as t, testimonials } from "@/content/site";
+import { cn } from "@/lib/utils";
+
+/** Single big testimonial with the client photo (home + projects). */
+export function FeaturedTestimonial({ className, tag = "Testimonials" }: { className?: string; tag?: string }) {
+  return (
+    <section className={cn("relative overflow-hidden bg-muted/20 py-24 md:py-40", className)}>
+      <div aria-hidden className="glow -right-[96px] top-[146px] size-[192px]" />
+      <div className="container-site">
+        <Reveal>
+          <SectionTag>{tag}</SectionTag>
+          <h2 className="t-h2 mt-4 text-white">What my clients say</h2>
+        </Reveal>
+        <div className="mt-12 grid items-start gap-10 md:mt-20 lg:grid-cols-[1fr_318px] lg:gap-12">
+          <Reveal>
+            <figure>
+              <QuoteMark className="h-[94px] w-[131px]" />
+              <blockquote className="t-h3 mt-10 text-muted-foreground">{t.quote}</blockquote>
+              <figcaption className="mt-12">
+                <p className="t-h4 text-white">{t.name}</p>
+                <p className="mt-1 font-sans text-base uppercase text-muted-foreground">{t.role}</p>
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={0.1} className="hidden place-items-center lg:grid lg:size-[318px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={t.image}
+              alt={`${t.name}, ${t.role}`}
+              loading="lazy"
+              className="size-[201px] rotate-[8deg] border-[6px] border-white object-cover shadow-2xl transition-transform duration-500 hover:rotate-0"
+            />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Scrolling testimonial ticker (about page). */
+export function TestimonialTicker() {
+  const row = (
+    <div className="flex shrink-0 gap-20 pr-20">
+      {testimonials.map((q, i) => (
+        <figure key={i} className="w-[min(808px,85vw)] shrink-0 text-center">
+          <QuoteMark className="mx-auto h-[99px] w-[129px]" />
+          <blockquote className="t-h4 mt-10 text-muted-foreground">{q.quote}</blockquote>
+          <figcaption className="mt-8">
+            <p className="t-h4 text-soft">{q.name}</p>
+            <p className="font-sans text-base text-muted-foreground">{q.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+  return (
+    <section className="overflow-hidden bg-background py-24 md:py-40">
+      <div className="container-site">
+        <Reveal>
+          <SectionTag>Testimonial</SectionTag>
+          <h2 className="t-h2 mt-4 text-white">What my clients say</h2>
+        </Reveal>
+      </div>
+      <div className="group mt-16 flex w-max animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused]">
+        {row}
+        <div aria-hidden className="flex">{row}</div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { CircleButton } from "./buttons";
+import { ArcBadge } from "./arc-badge";
+import { Reveal } from "./reveal";
+import { site } from "@/content/site";
+
+export function SiteFooter() {
+  return (
+    <footer className="relative overflow-hidden bg-card pt-24 pb-10 md:pt-40">
+      <div className="container-site">
+        <div className="mx-auto max-w-[1084px]">
+          <Reveal className="flex flex-col items-center text-center">
+            <p className="t-giant text-primary">Let’s Talk</p>
+            <a href={`mailto:${site.email}`} className="t-h2 break-all text-white transition-colors hover:text-primary sm:break-normal">
+              {site.email}
+            </a>
+            <CircleButton href={site.contactForm} className="mt-14">Contact</CircleButton>
+          </Reveal>
+
+          <div className="mt-24 grid gap-12 md:grid-cols-[282px_1fr_auto] md:gap-8">
+            <div>
+              <p className="t-h4 text-white">About me</p>
+              <p className="mt-8 font-sans text-base leading-[1.875] text-soft">
+                Digital Product Designer. I help startups &amp; founders turn their ideas into clean, scalable digital products.
+              </p>
+              <ul className="mt-6 flex gap-4">
+                {site.socials.map((s) => (
+                  <li key={s.href}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
+                      className="grid size-10 place-items-center rounded-full bg-background transition-colors hover:bg-primary/20"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.icon} alt="" width={16} height={15} className="h-[15px] w-auto" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <nav aria-label="Footer" className="md:justify-self-center">
+              <p className="t-h4 text-white">Navigation</p>
+              <ul className="mt-8 space-y-3">
+                {site.footerNav.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="font-sans text-base text-muted-foreground/80 transition-colors hover:text-primary">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ArcBadge href={site.webflow} />
+          </div>
+
+          <Link href="/" aria-label="Malik Ali, home" className="mt-10 block select-none text-center font-display text-[clamp(96px,21vw,310px)] font-bold uppercase leading-[1.2] text-white">
+            Malik
+          </Link>
+
+          <div className="flex flex-col gap-4 border-t border-white/10 pt-6 font-sans text-base text-nav sm:flex-row sm:items-center sm:justify-between">
+            <p>♥ Designed by Malik — © {new Date().getFullYear()} All Rights Reserved</p>
+            <div className="flex gap-8 text-muted-foreground">
+              <Link href="/imprint" className="hover:text-primary">Imprint</Link>
+              <Link href="/privacy" className="hover:text-primary">Data Protection</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

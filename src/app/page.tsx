@@ -1,0 +1,37 @@
+import { HomeHero } from "@/components/home/hero";
+import { HomeAbout } from "@/components/home/about";
+import { CoreFocus } from "@/components/sections/core-focus";
+import { Services } from "@/components/sections/services";
+import { PortfolioGrid } from "@/components/sections/portfolio";
+import { FeaturedTestimonial } from "@/components/sections/testimonials";
+import { Awards } from "@/components/sections/awards";
+import { CircleButton } from "@/components/site/buttons";
+import { Sparkle } from "@/components/site/icons";
+import { Reveal } from "@/components/site/reveal";
+
+export default function HomePage() {
+  return (
+    <>
+      <HomeHero />
+      <HomeAbout />
+      <CoreFocus />
+      <Services />
+      <section className="bg-card py-24 md:py-40">
+        <div className="container-site">
+          <Reveal className="flex items-center justify-center gap-6">
+            <h2 className="t-giant text-white">Portfolio</h2>
+            <Sparkle className="hidden size-[100px] shrink-0 animate-float md:block md:size-[134px]" />
+          </Reveal>
+          <div className="mt-14 md:mt-20">
+            <PortfolioGrid />
+          </div>
+          <div className="mt-20 flex justify-center">
+            <CircleButton href="/project">All Projects</CircleButton>
+          </div>
+        </div>
+      </section>
+      <FeaturedTestimonial />
+      <Awards />
+    </>
+  );
+}
