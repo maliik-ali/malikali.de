@@ -32,11 +32,17 @@ export function HomeHero() {
         </Reveal>
         <Reveal delay={0.15}>
           <p className="t-lead mt-10 max-w-[1126px]">
-            I help startups and founders design apps, dashboards, and websites — and turn them into developer-ready products. From complex user flows to full design systems, I make products easier to use, faster to understand, and built to grow.
+            I redesign B2B SaaS products so more trials turn into paying customers. A fixed-price sprint: 14 days, tested with real users, developer-ready, money-back guarantee.
           </p>
         </Reveal>
-        <Reveal delay={0.25} className="mt-14">
+        <Reveal delay={0.25} className="mt-14 flex flex-wrap items-center gap-6">
+          <CircleButton href="/offer">See offer</CircleButton>
           <CircleButton href="/contact">Let’s talk</CircleButton>
+        </Reveal>
+        <Reveal delay={0.3}>
+          <p className="mt-10 font-sans text-base text-white/70">
+            <strong className="text-white">132+</strong> products designed · <strong className="text-white">1M+</strong> users reached · <strong className="text-white">10+ years</strong> senior product design
+          </p>
         </Reveal>
       </div>
     </section>

@@ -1,7 +1,6 @@
 import { HomeHero } from "@/components/home/hero";
 import { HomeAbout } from "@/components/home/about";
-import { CoreFocus } from "@/components/sections/core-focus";
-import { Services } from "@/components/sections/services";
+import { HomeOffer } from "@/components/home/offer";
 import { getProjects } from "@/lib/content";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { FeaturedTestimonial } from "@/components/sections/testimonials";
@@ -16,8 +15,7 @@ export default async function HomePage() {
     <>
       <HomeHero />
       <HomeAbout />
-      <CoreFocus />
-      <Services />
+      <HomeOffer />
       <section className="bg-card py-24 md:py-40">
         <div className="container-site">
           <Reveal className="flex items-center justify-center gap-6">
