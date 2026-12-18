@@ -32,7 +32,11 @@ export function ProductCards({ className }: { className?: string }) {
                   <span className={cn("font-display text-sm font-semibold uppercase tracking-[0.2em]", o.highlight ? "opacity-70" : "text-primary")}>
                     Product {o.number}
                   </span>
-                  {o.highlight && <span className="bg-background px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-primary">Most popular</span>}
+                  {o.badge && (
+                    <span className={cn("px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]", o.highlight ? "bg-background text-primary" : "bg-primary text-primary-foreground")}>
+                      {o.badge}
+                    </span>
+                  )}
                 </div>
                 <h3 className="t-h3 mt-6">{o.name}</h3>
                 <p className={cn("mt-1 font-sans text-sm font-semibold uppercase tracking-[0.08em]", o.highlight ? "opacity-70" : "text-white/50")}>{o.what}</p>
@@ -40,6 +44,7 @@ export function ProductCards({ className }: { className?: string }) {
                 <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
                   <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
                   <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
+                  {o.save && <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
                 </div>
                 <ul className="mt-8 flex-1 space-y-3">
                   {o.bullets.map((b) => (

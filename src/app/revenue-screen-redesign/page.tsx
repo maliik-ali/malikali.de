@@ -48,7 +48,7 @@ const steps = [
 const faq = [
   ["Do I need a call to start?", "No. Everything runs through the intake form and Figma comments. If you want a call, you can book one, but you don’t have to."],
   ["Do you build the screens too?", "No, this is design. Your developers get a clear handoff with specs, states and assets. I can review the build if you like."],
-  ["What if I need more than one module?", "Pick several in the calculator. 2+ modules get 10% off. If you need most of your app, the full Redesign Sprint (up to 8 screens, €4,900) is better value."],
+  ["What if I need more than one module?", "Pick several in the calculator. 2–3 modules get 10% off, all 4 results cost €3,490 instead of €4,460."],
   ["Which numbers should I share?", "Whatever you have: sign-ups, trial-to-paid, upgrade or churn rate. No analytics? No problem, I work from your product and a UX review."],
   ["What does “on time or money back” mean?", "If the designs aren’t delivered within the promised working days after your intake form is complete, you get a full refund."],
   ["Can you sign an NDA?", "Yes. Send it with the intake form."],

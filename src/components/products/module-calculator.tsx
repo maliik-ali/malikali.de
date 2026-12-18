@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
-import { addOn, BUNDLE_DISCOUNT, modules, SPRINT_PRICE } from "@/content/offers";
+import { addOn, ALL_FOUR_PRICE, BUNDLE_DISCOUNT, modules, QUICK_WINS } from "@/content/offers";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -16,17 +16,17 @@ export function ModuleCalculator() {
   const { chosen, subtotal, discount, total, days } = useMemo(() => {
     const chosen = modules.filter((m) => picked.includes(m.id));
     const subtotal = chosen.reduce((s, m) => s + m.price, 0);
-    const discount = chosen.length >= 2 ? Math.round(subtotal * BUNDLE_DISCOUNT) : 0;
+    const discount =
+      chosen.length === modules.length ? subtotal - ALL_FOUR_PRICE : chosen.length >= 2 ? Math.round(subtotal * BUNDLE_DISCOUNT) : 0;
     const total = subtotal - discount + (demo ? addOn.price : 0);
     const days = chosen.length ? Math.max(...chosen.map((m) => m.days)) + (chosen.length - 1) * 3 : 0;
     return { chosen, subtotal, discount, total, days };
   }, [picked, demo]);
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  const sprintIsBetter = total >= SPRINT_PRICE * 0.85;
 
   const mail = `mailto:${site.email}?subject=${encodeURIComponent("Booking: Revenue Screen Redesign")}&body=${encodeURIComponent(
-    `Modules: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}\nTotal: ${eur(total)} (plus VAT)\n\nProduct link:\nCompany:\nWhat should improve:`
+    `Modules: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}${chosen.length >= 2 ? `, bonus ${QUICK_WINS.name}` : ""}\nTotal: ${eur(total)} (plus VAT)\n\nProduct link:\nCompany:\nWhat should improve:`
   )}`;
 
   return (
@@ -83,14 +83,21 @@ export function ModuleCalculator() {
         <p className="mt-3 font-sans text-sm opacity-75">plus VAT · {chosen.length ? `delivered in about ${days} working days` : "choose at least one module"}</p>
         <dl className="mt-6 space-y-2 border-t border-black/15 pt-6 font-sans text-sm">
           <div className="flex justify-between"><dt>Modules ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>
-          {discount > 0 && <div className="flex justify-between font-semibold"><dt>Bundle discount (2+ modules, −10%)</dt><dd>−{eur(discount)}</dd></div>}
+          {discount > 0 && (
+            <div className="flex justify-between font-semibold">
+              <dt>{chosen.length === modules.length ? "All 4 results bundle" : "Bundle discount (−10%)"}</dt>
+              <dd>−{eur(discount)}</dd>
+            </div>
+          )}
+          {chosen.length >= 2 && <div className="flex justify-between"><dt>Bonus: {QUICK_WINS.name}</dt><dd>free (worth {eur(QUICK_WINS.value)})</dd></div>}
           {demo && <div className="flex justify-between"><dt>{addOn.name}</dt><dd>{eur(addOn.price)}</dd></div>}
         </dl>
-        {sprintIsBetter && (
-          <p className="mt-6 bg-background p-4 font-sans text-sm text-white">
-            Need most of your app? The <strong className="text-primary">full Redesign Sprint</strong> covers up to 8 key screens for {eur(SPRINT_PRICE)}.
-          </p>
+        {chosen.length > 0 && chosen.length < modules.length && (
+          <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 bg-background p-4 text-left font-sans text-sm text-white">
+            Want all 4 results? <strong className="text-primary">Get the bundle for {eur(ALL_FOUR_PRICE)}</strong> and save {eur(modules.reduce((a, m) => a + m.price, 0) - ALL_FOUR_PRICE)}.
+          </button>
         )}
+        {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">Add one more result to get the {QUICK_WINS.name} free.</p>}
         <a
           href={chosen.length ? mail : undefined}
           aria-disabled={!chosen.length}

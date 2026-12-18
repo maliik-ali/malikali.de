@@ -12,6 +12,9 @@ export type Offer = {
   href: string;
   cta: string;
   highlight?: boolean;
+  badge?: string;
+  pillar: string;
+  save?: string;
 };
 
 export const offers: Offer[] = [
@@ -28,9 +31,12 @@ export const offers: Offer[] = [
       "More trials that turn into paying customers",
       "More self-serve upgrades, fewer cancellations",
     ],
-    href: "/revenue-screen-redesign",
-    cta: "See details & price",
+    href: "/saas/more-paying-customers",
+    cta: "Get more customers",
     highlight: true,
+    badge: "Most popular",
+    pillar: "Convert more",
+    save: "All 4 results: €3,490, you save €970",
   },
   {
     slug: "ship-faster-design-system",
@@ -47,6 +53,7 @@ export const offers: Offer[] = [
     ],
     href: "/contact",
     cta: "Ask about it",
+    pillar: "Ship faster",
   },
   {
     slug: "bfsg-ready-check",
@@ -63,6 +70,8 @@ export const offers: Offer[] = [
     ],
     href: "/contact",
     cta: "Ask about it",
+    badge: "New",
+    pillar: "Stay compliant",
   },
 ];
 
@@ -116,4 +125,6 @@ export const addOn = {
 } as const;
 
 export const SPRINT_PRICE = 4900;
-export const BUNDLE_DISCOUNT = 0.1; // 2+ modules
+export const BUNDLE_DISCOUNT = 0.1; // 2–3 modules
+export const ALL_FOUR_PRICE = 3490; // all 4 modules, instead of €4,460
+export const QUICK_WINS = { name: "Quick-Wins list", value: 290, text: "10 fixes your team can ship this week" }; // free with 2+ modules
