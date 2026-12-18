@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "ciqudcfzwxfviystcwqj.supabase.co" }],
   },
+  async rewrites() {
+    return {
+      // Static offer landing page (public/offer/index.html), not in the menu
+      beforeFiles: [{ source: "/offer", destination: "/offer/index.html" }],
+    };
+  },
   async redirects() {
     return [
       // Old Framer aliases
