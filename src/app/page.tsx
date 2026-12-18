@@ -1,6 +1,9 @@
 import { HomeHero } from "@/components/home/hero";
 import { HomeAbout } from "@/components/home/about";
-import { HomeOffer } from "@/components/home/offer";
+import { CoreFocus } from "@/components/sections/core-focus";
+import { Services } from "@/components/sections/services";
+// Offer card for /offer, hidden for now (Ali, 2026-12-18). Re-enable by uncommenting here and below.
+// import { HomeOffer } from "@/components/home/offer";
 import { getProjects } from "@/lib/content";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { FeaturedTestimonial } from "@/components/sections/testimonials";
@@ -15,7 +18,9 @@ export default async function HomePage() {
     <>
       <HomeHero />
       <HomeAbout />
-      <HomeOffer />
+      <CoreFocus />
+      <Services />
+      {/* <HomeOffer /> */}
       <section className="bg-card py-24 md:py-40">
         <div className="container-site">
           <Reveal className="flex items-center justify-center gap-6">
