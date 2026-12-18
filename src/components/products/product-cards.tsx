@@ -13,8 +13,8 @@ export function ProductCards({ className }: { className?: string }) {
       <div className="container-site">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionTag>Products for SaaS founders</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[900px] text-white">Fixed scope. Fixed price. No sales calls.</h2>
+            <SectionTag>For SaaS founders</SectionTag>
+            <h2 className="t-h2 mt-4 max-w-[900px] text-white">Pick the result you want. Fixed price. No sales calls.</h2>
           </div>
           <p className="t-body max-w-[380px]">Pick a product, pay online, fill a short form. You get the result in days, not months.</p>
         </Reveal>
@@ -35,7 +35,8 @@ export function ProductCards({ className }: { className?: string }) {
                   {o.highlight && <span className="bg-background px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-primary">Most popular</span>}
                 </div>
                 <h3 className="t-h3 mt-6">{o.name}</h3>
-                <p className={cn("mt-3 font-sans text-lg leading-snug", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
+                <p className={cn("mt-1 font-sans text-sm font-semibold uppercase tracking-[0.08em]", o.highlight ? "opacity-70" : "text-white/50")}>{o.what}</p>
+                <p className={cn("mt-4 font-sans text-lg leading-snug", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
                 <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
                   <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
                   <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>

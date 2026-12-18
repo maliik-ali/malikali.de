@@ -7,7 +7,7 @@ import { SectionTag } from "@/components/site/section-tag";
 import { ModuleCalculator } from "@/components/products/module-calculator";
 
 export const metadata: Metadata = {
-  title: "Revenue Screen Redesign for SaaS",
+  title: "Get More Paying Customers: SaaS screen redesign",
   description: "Fixed-price redesign of the SaaS screens that make you money: landing page, onboarding, pricing & checkout, cancel flow. 5–7 days, no sales calls.",
   robots: { index: false, follow: false }, // hidden until Ali launches it
 };
@@ -57,10 +57,10 @@ const faq = [
 export default function RevenueScreenRedesignPage() {
   return (
     <>
-      <PageBanner tag="Product 01 · For SaaS founders" lines={["Revenue Screen", "Redesign"]} className="md:pb-20">
+      <PageBanner tag="Product 01 · For SaaS founders" lines={["More paying", "customers"]} className="md:pb-20">
         <Reveal delay={0.15}>
           <p className="t-lead mt-10 max-w-[900px]">
-            Turn the traffic you already have into paying customers. Pick the screens that lose you money, and I redesign them in 5–7 days. Fixed price, no sales calls.
+            Turn the visitors and trials you already have into paying customers. Pick the result you want, and I redesign the screens behind it in 5–7 days. Fixed price, no sales calls.
           </p>
         </Reveal>
         <Reveal delay={0.2} className="mt-12 grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
@@ -72,7 +72,7 @@ export default function RevenueScreenRedesignPage() {
           ))}
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <a href="#calculator" className="t-btn inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-white">Choose your screens</a>
+          <a href="#calculator" className="t-btn inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-white">Choose your result</a>
         </Reveal>
       </PageBanner>
 
@@ -97,8 +97,8 @@ export default function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Price calculator</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Choose the screens that cost you customers</h2>
-            <p className="t-body mt-4 max-w-[640px]">Every module solves one problem and comes with its own fixed price. Pick one or combine them.</p>
+            <h2 className="t-h2 mt-4 text-white">Which result do you want first?</h2>
+            <p className="t-body mt-4 max-w-[640px]">Each result is one module with its own screens and fixed price. Pick one or combine them.</p>
           </Reveal>
           <div className="mt-12 md:mt-16"><ModuleCalculator /></div>
         </div>
@@ -183,7 +183,7 @@ export default function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <h2 className="t-h2 mx-auto max-w-[900px] text-white">Fix the screens that cost you customers.</h2>
-            <a href="#calculator" className="t-btn mt-10 inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-white">Choose your screens</a>
+            <a href="#calculator" className="t-btn mt-10 inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-white">Choose your result</a>
           </Reveal>
         </div>
       </section>

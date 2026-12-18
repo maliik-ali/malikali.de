@@ -4,6 +4,7 @@ export type Offer = {
   slug: string;
   number: string;
   name: string;
+  what: string;
   outcome: string;
   price: string;
   time: string;
@@ -17,14 +18,15 @@ export const offers: Offer[] = [
   {
     slug: "revenue-screen-redesign",
     number: "01",
-    name: "Revenue Screen Redesign",
-    outcome: "Turn the traffic you already have into paying customers.",
+    name: "Get More Paying Customers",
+    what: "Redesign of the SaaS screens that make you money",
+    outcome: "Turn the visitors and trials you already have into paying customers.",
     price: "From €690",
     time: "per screen module · 5–7 days",
     bullets: [
-      "Pick the screens that lose you money: landing, onboarding, pricing, cancel flow",
-      "Figma designs for desktop + mobile, with a clickable prototype",
-      "Developer-ready handoff, no calls needed",
+      "More sign-ups from your landing page",
+      "More trials that turn into paying customers",
+      "More self-serve upgrades, fewer cancellations",
     ],
     href: "/revenue-screen-redesign",
     cta: "See details & price",
@@ -33,14 +35,15 @@ export const offers: Offer[] = [
   {
     slug: "ship-faster-design-system",
     number: "02",
-    name: "Ship-Faster Design System",
-    outcome: "Your team ships faster, and every screen looks like one product.",
+    name: "Ship Features Faster",
+    what: "A design system built from your live app",
+    outcome: "Your team builds new features faster, and every screen looks like one product.",
     price: "From €1,990",
     time: "10 days",
     bullets: [
-      "Built from your live app, not from a template",
-      "Figma components, variables and tokens",
-      "Usage docs your developers actually follow",
+      "Developers stop guessing how a screen should look",
+      "No more “why does this button look different?”",
+      "New team members are productive from week one",
     ],
     href: "/contact",
     cta: "Ask about it",
@@ -48,14 +51,15 @@ export const offers: Offer[] = [
   {
     slug: "bfsg-ready-check",
     number: "03",
-    name: "BFSG-Ready Check",
-    outcome: "Make your SaaS accessible and BFSG-ready, before it becomes a problem.",
+    name: "Become BFSG-Ready",
+    what: "Accessibility check (WCAG 2.2 AA) for SaaS and web apps",
+    outcome: "Know exactly what to fix to make your SaaS accessible, before it becomes a legal problem.",
     price: "€390",
     time: "5 days",
     bullets: [
-      "WCAG 2.2 AA test of your key user flows",
-      "Prioritised fix list with design solutions",
-      "Optional: accessible components redesigned in Figma",
+      "Sell to enterprise and public-sector clients that ask for it",
+      "Reach every user, including people with disabilities",
+      "A clear fix list your team can work through",
     ],
     href: "/contact",
     cta: "Ask about it",
@@ -66,7 +70,8 @@ export const offers: Offer[] = [
 export const modules = [
   {
     id: "landing",
-    name: "Landing Page",
+    name: "More Sign-ups",
+    screen: "Landing page",
     outcome: "More visitors sign up or book a demo",
     includes: "Hero, value proposition, features, social proof and CTA sections",
     days: 7,
@@ -74,7 +79,8 @@ export const modules = [
   },
   {
     id: "onboarding",
-    name: "Onboarding",
+    name: "More Trials Become Customers",
+    screen: "Onboarding",
     outcome: "New users reach their “aha” moment faster and stay to pay",
     includes: "Sign-up, welcome, setup and first-value screens (up to 5)",
     days: 7,
@@ -82,7 +88,8 @@ export const modules = [
   },
   {
     id: "pricing",
-    name: "Pricing & Checkout",
+    name: "More Self-Serve Upgrades",
+    screen: "Pricing & checkout",
     outcome: "Users upgrade on their own, without a sales call",
     includes: "Pricing page, in-app upgrade modal and checkout",
     days: 5,
@@ -90,8 +97,9 @@ export const modules = [
   },
   {
     id: "cancel",
-    name: "Cancel Flow",
-    outcome: "Fewer customers cancel",
+    name: "Fewer Cancellations",
+    screen: "Cancel flow",
+    outcome: "Customers who want to cancel stay, pause or downgrade instead",
     includes: "Cancel reasons, pause option, save offer and confirmation",
     days: 5,
     price: 690,
@@ -100,8 +108,9 @@ export const modules = [
 
 export const addOn = {
   id: "demo",
-  name: "Investor Demo Kit",
-  outcome: "Your product looks impressive to investors and big clients",
+  name: "Impress Investors",
+  screen: "Investor demo kit",
+  outcome: "Your product looks impressive in your deck, demo and website",
   includes: "Your redesigned screens as polished device mockups for your deck and website",
   price: 490,
 } as const;

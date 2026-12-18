@@ -26,7 +26,7 @@ export function ModuleCalculator() {
   const sprintIsBetter = total >= SPRINT_PRICE * 0.85;
 
   const mail = `mailto:${site.email}?subject=${encodeURIComponent("Booking: Revenue Screen Redesign")}&body=${encodeURIComponent(
-    `Modules: ${chosen.map((m) => m.name).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}\nTotal: ${eur(total)} (plus VAT)\n\nProduct link:\nCompany:\nWhat should improve:`
+    `Modules: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}\nTotal: ${eur(total)} (plus VAT)\n\nProduct link:\nCompany:\nWhat should improve:`
   )}`;
 
   return (
@@ -56,7 +56,7 @@ export function ModuleCalculator() {
                   <span className="font-display text-xl font-bold text-white">{eur(m.price)}</span>
                 </span>
                 <span className="mt-1 block font-sans text-base text-primary">{m.outcome}</span>
-                <span className="mt-2 block font-sans text-sm text-white/60">{m.includes} · {m.days} days</span>
+                <span className="mt-2 block font-sans text-sm text-white/60">{m.screen}: {m.includes} · {m.days} days</span>
               </span>
             </label>
           );
@@ -72,7 +72,7 @@ export function ModuleCalculator() {
               <span className="font-display text-xl font-bold text-white">+{eur(addOn.price)}</span>
             </span>
             <span className="mt-1 block font-sans text-base text-primary">{addOn.outcome}</span>
-            <span className="mt-2 block font-sans text-sm text-white/60">{addOn.includes}</span>
+            <span className="mt-2 block font-sans text-sm text-white/60">{addOn.screen}: {addOn.includes}</span>
           </span>
         </label>
       </fieldset>
