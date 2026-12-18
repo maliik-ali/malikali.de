@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
+import { Reveal } from "@/components/site/reveal";
+import { SectionTag } from "@/components/site/section-tag";
+import { offers } from "@/content/offers";
+import { cn } from "@/lib/utils";
+
+/** Three productized services shown like product cards. */
+export function ProductCards({ className }: { className?: string }) {
+  return (
+    <section id="products" className={cn("relative overflow-hidden py-24 md:py-40", className)}>
+      <div aria-hidden className="glow -right-[75px] top-1/3 size-[150px]" />
+      <div className="container-site">
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <SectionTag>Products for SaaS founders</SectionTag>
+            <h2 className="t-h2 mt-4 max-w-[900px] text-white">Fixed scope. Fixed price. No sales calls.</h2>
+          </div>
+          <p className="t-body max-w-[380px]">Pick a product, pay online, fill a short form. You get the result in days, not months.</p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 md:mt-20 lg:grid-cols-3">
+          {offers.map((o, i) => (
+            <Reveal key={o.slug} delay={0.08 * i} className="h-full">
+              <article
+                className={cn(
+                  "flex h-full flex-col border p-8 md:p-10",
+                  o.highlight ? "border-primary bg-primary text-primary-foreground" : "border-white/10 bg-card text-white"
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={cn("font-display text-sm font-semibold uppercase tracking-[0.2em]", o.highlight ? "opacity-70" : "text-primary")}>
+                    Product {o.number}
+                  </span>
+                  {o.highlight && <span className="bg-background px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-primary">Most popular</span>}
+                </div>
+                <h3 className="t-h3 mt-6">{o.name}</h3>
+                <p className={cn("mt-3 font-sans text-lg leading-snug", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
+                <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
+                  <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
+                  <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
+                </div>
+                <ul className="mt-8 flex-1 space-y-3">
+                  {o.bullets.map((b) => (
+                    <li key={b} className={cn("flex gap-3 font-sans text-base", o.highlight ? "" : "text-white/85")}>
+                      <Check className={cn("mt-1 size-4 shrink-0", o.highlight ? "" : "text-primary")} strokeWidth={3} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={o.href}
+                  className={cn(
+                    "t-btn group mt-10 inline-flex h-14 items-center justify-center gap-1 px-6 transition-colors",
+                    o.highlight ? "bg-background text-white hover:bg-black" : "border border-white/20 text-white hover:border-primary hover:text-primary"
+                  )}
+                >
+                  {o.cta}
+                  <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
+                </Link>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
