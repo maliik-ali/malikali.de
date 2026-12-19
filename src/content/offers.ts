@@ -27,7 +27,7 @@ export const offers: Offer[] = [
     number: "03",
     label: "For Clarity",
     name: "Fix What's Holding Your SaaS Back",
-    what: "UX/UI Audit + Accessibility Check (EAA / BFSG)",
+    what: "UX/UI Audit + European Accessibility Act Check",
     outcome: "Know exactly what to fix first. Get a prioritized list of quick wins that lift conversions and make your SaaS accessible, before it becomes a legal problem.",
     price: "€390",
     time: "incl. VAT",
