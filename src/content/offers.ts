@@ -40,6 +40,7 @@ export const offers: Offer[] = [
     cta: "Ask about it",
     badge: "New",
     pillar: "Stay compliant",
+    save: "Fix list in 5 days",
   },
   {
     slug: "revenue-screen-redesign",
@@ -83,6 +84,7 @@ export const offers: Offer[] = [
     href: "/contact",
     cta: "Get my design system",
     pillar: "Ship faster",
+    save: "Figma library + developer docs",
   },
 ];
 
