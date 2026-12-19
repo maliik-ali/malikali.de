@@ -46,14 +46,18 @@ export function ProductCards({ className }: { className?: string }) {
                   <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
                   {o.save && <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
                 </div>
-                <ul className="mt-8 flex-1 space-y-3">
-                  {o.bullets.map((b) => (
-                    <li key={b} className={cn("flex gap-3 font-sans text-base", o.highlight ? "" : "text-white/85")}>
-                      <Check className={cn("mt-1 size-4 shrink-0", o.highlight ? "" : "text-primary")} strokeWidth={3} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-8 flex-1">
+                  {o.listTitle && <p className={cn("mb-3 font-display text-base font-semibold", o.highlight ? "" : "text-white")}>{o.listTitle}</p>}
+                  <ul className="space-y-3">
+                    {o.bullets.map((b, bi) => (
+                      <li key={b} className={cn("flex gap-3 font-sans text-base", o.highlight ? "" : "text-white/85")}>
+                        <Check className={cn("mt-1 size-4 shrink-0", o.highlight ? "" : "text-primary")} strokeWidth={3} />
+                        <span className="flex-1">{b}</span>
+                        {o.bulletPrices && <span className="shrink-0 font-display font-semibold">{o.bulletPrices[bi]}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <Link
                   href={o.href}
                   className={cn(

@@ -10,6 +10,9 @@ export type Offer = {
   price: string;
   time: string;
   bullets: string[];
+  /** Optional price per bullet, shown right-aligned. */
+  bulletPrices?: string[];
+  listTitle?: string;
   href: string;
   cta: string;
   highlight?: boolean;
@@ -26,19 +29,22 @@ export const offers: Offer[] = [
     name: "Get More Paying Customers",
     what: "Product Redesign that wins new customers and keeps existing ones",
     outcome: "Turn more trials into paying customers and keep existing users longer. Redesigned in 5–7 days.",
-    price: "From €690",
-    time: "per screen module · 5–7 days",
+    price: "€3,490",
+    time: "all 4 results · 5–7 days each",
+    listTitle: "Or pick one result:",
     bullets: [
-      "More sign-ups from your landing page",
-      "More trials that turn into paying customers",
-      "More self-serve upgrades, fewer cancellations",
+      "More sign-ups (landing page)",
+      "More trials become customers (onboarding)",
+      "More self-serve upgrades (pricing)",
+      "Fewer cancellations (cancel flow)",
     ],
+    bulletPrices: ["€1,290", "€1,490", "€990", "€690"],
     href: "/saas/more-paying-customers",
-    cta: "Get more customers",
+    cta: "Choose your result",
     highlight: true,
     badge: "Most popular",
     pillar: "Convert more",
-    save: "All 4 results: €3,490, you save €970",
+    save: "All 4 together: you save €970",
   },
   {
     slug: "ship-faster-design-system",
