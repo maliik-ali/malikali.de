@@ -21,7 +21,7 @@ export function HomeHero() {
           <SectionTag>Hey There! I&apos;m Malik</SectionTag>
           <h1 className="t-giant mt-4 text-white">
             <span className="flex items-center gap-6">
-              Your design
+              Your SaaS
               <StarBurst className="hidden size-[80px] shrink-0 animate-[spin_18s_linear_infinite] sm:block md:size-[113px]" />
             </span>
             <span className="flex items-center gap-4 md:gap-5">
@@ -32,7 +32,7 @@ export function HomeHero() {
         </Reveal>
         <Reveal delay={0.15}>
           <p className="t-lead mt-10 max-w-[1126px]">
-            I help startups and founders design apps, dashboards, and websites — and turn them into developer-ready products. From complex user flows to full design systems, I make products easier to use, faster to understand, and built to grow.
+            I redesign the screens of your SaaS so more visitors become paying customers and existing users stay longer. Pick a result, pay online, get it in days. No sales calls, no 3-month projects.
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-14">
