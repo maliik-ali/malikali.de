@@ -30,7 +30,7 @@ export const offers: Offer[] = [
     what: "Product Redesign that wins new customers and keeps existing ones",
     outcome: "Turn more trials into paying customers and keep existing users longer. Redesigned in 5–7 days.",
     price: "€3,490",
-    time: "all 4 results · 5–7 days each",
+    time: "",
     listTitle: "Choose one result, or all four:",
     bullets: [
       "More sign-ups",

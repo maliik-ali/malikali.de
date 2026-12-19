@@ -43,7 +43,9 @@ export function ProductCards({ className }: { className?: string }) {
                 <p className={cn("mt-4 font-sans text-lg leading-snug", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
                 <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
                   <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
-                  <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
+                  {o.time && (
+                    <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
+                  )}
                   {o.save && <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
                 </div>
                 <div className="mt-8 flex-1">
