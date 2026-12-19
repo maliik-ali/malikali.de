@@ -514,6 +514,45 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 .stats strong svg.st{width:.5em;height:.5em;margin-left:4px;transform:translateY(-.35em);fill:currentColor;stroke:none}
 .step.here{outline:2px solid var(--lime);outline-offset:-2px}
 .note-pay{margin-top:14px;font-size:13.5px;color:var(--p-muted)}
+
+/* sample finding */
+.smp{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.smp{grid-template-columns:1fr}}
+.smp-screen{position:sticky;top:110px;border-radius:24px;background:#fff;overflow:visible;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+@media (max-width:900px){.smp-screen{position:relative;top:0}}
+.smp-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:#ECEEEA;border-radius:24px 24px 0 0}
+.smp-bar i{width:9px;height:9px;border-radius:50%;background:#C9CCC6}
+.smp-bar span{margin-left:10px;font-size:11.5px;color:#6B6F68;background:#fff;border-radius:999px;padding:4px 12px}
+.smp-body{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:20px;align-items:center}
+.smp-h{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.smp-h b{display:block;width:55%;height:16px;border-radius:6px;background:#1A1A1A}
+.smp-h s{display:block;width:38%;height:8px;border-radius:4px;background:#D5D8D2}
+.smp-toggle{position:relative;display:flex;gap:4px;padding:4px;border-radius:999px;background:#EEF0EC;outline:2.5px dashed var(--lime);outline-offset:5px}
+.smp-toggle span{width:54px;height:16px;border-radius:999px;background:#fff}
+.smp-toggle span+span{background:transparent}
+.smp-plans{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;outline:2.5px dashed var(--lime);outline-offset:6px;border-radius:14px}
+.pl{border:1px solid #E3E5E0;border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:7px}
+.pl b{width:50%;height:9px;border-radius:4px;background:#1A1A1A}
+.pl s{width:70%;height:18px;border-radius:5px;background:#2A2A2A;margin-bottom:4px}
+.pl u{height:6px;border-radius:3px;background:#E3E5E0}
+.pl u:nth-of-type(2){width:80%}.pl u:nth-of-type(3){width:65%}
+.pl .cta{height:22px;border-radius:999px;background:#C9CCC6;margin-top:8px}
+.smp-foot{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;width:70%;outline:2.5px dashed var(--lime);outline-offset:6px;border-radius:6px;padding:2px}
+.smp-foot u{width:100%;height:6px;border-radius:3px;background:#EDEFEB}.smp-foot u+u{width:70%}
+.pin{position:absolute;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#000;font:600 14px/30px var(--head);text-align:center;font-style:normal;box-shadow:0 0 0 4px rgba(201,243,29,.28)}
+.smp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.smp-list li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:24px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.smp-list .no{width:32px;height:32px;border-radius:50%;background:var(--lime);color:#000;font:600 14px/32px var(--head);text-align:center}
+.smp-list h3{font:500 clamp(18px,1.6vw,21px)/1.25 var(--head);margin:12px 0 10px;letter-spacing:-.01em}
+.smp-list p{margin:0 0 6px;color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.55}
+.smp-list p b{color:#fff;font-weight:600}
+.smp-list .tags{display:flex;gap:6px;flex-wrap:wrap}
+.smp-list .t{font-size:11.5px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:rgba(255,255,255,.75)}
+.smp-list .t.hi{background:var(--lime);color:#000;box-shadow:none}
+.smp-list .t.md{background:rgba(201,243,29,.16);color:var(--lime);box-shadow:none}
+.smp-note{margin:clamp(28px,4vw,44px) auto 0;text-align:center;color:rgba(255,255,255,.7);max-width:560px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.portrait .cap{z-index:2}
 </style>
 </head>
 <body>
@@ -574,7 +613,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
           <div class="top"><span id="offer-t">UX/UI Audit + EAA Check</span><span class="dot">Pay online</span></div>
           <div class="price"><b>€490</b></div>
           <small>Fixed price · 3 days · No VAT charged (§19 UStG)</small>
-          <div class="hstep"><span>After the audit</span><b>Fix it with a Product Redesign</b><small>Your findings become the brief. From €690 per result.</small></div>
+          <div class="hstep"><span>After the audit</span><b>Fix it with a Product Redesign</b><small>Your findings become the brief. The €490 is credited if you book within 30 days.</small></div>
           <a href="#order" class="btn btn-lime btn-sm">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </aside>
       </div>
@@ -710,66 +749,34 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 </section>
 
 <!-- BEFORE / AFTER -->
-<section class="sheet on-dark pad" id="before-after" aria-labelledby="ba-h">
+<section class="sheet on-dark pad" id="sample" aria-labelledby="sm-h">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="label"><span class="idx">04</span> Before &amp; after</span><h2 id="ba-h">Same product. <span class="tone">A completely different first impression.</span></h2></div>
-      <p class="lede">Users judge your product in seconds. Drag each slider to see what a redesign changes.</p>
+      <div><span class="label"><span class="idx">04</span> Sample finding</span><h2 id="sm-h">This is what you get. <span class="tone">On your own screens.</span></h2></div>
+      <p class="lede">Every finding is pinned to the exact spot, ranked by impact and effort, and comes with a concrete fix your team can ship. Example from a pricing page review.</p>
     </div>
-    <div class="ba-list">
-      <article class="ba rv">
-        <div class="ba-media"><div class="ba-frame">
-          <!-- Replace each placeholder div with: <img src="your-before.png" alt="..."> -->
-          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old content page<br>(16:10, e.g. 1600×1000)</div></div>
-          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>Redesigned content page<br>(16:10, e.g. 1600×1000)</div></div>
-          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
-          <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From cluttered pages to focused learning">
-        </div></div>
-        <div class="ba-text">
-          <span class="k"><em>01 / 03</em>EdTech platform · 1M+ users</span>
-          <h3>From cluttered pages to focused learning</h3>
-          <dl><dt>Before</dt><dd>Dense, hard-to-read pages buried under ads and popups. Students gave up within minutes.</dd>
-          <dt>After</dt><dd>A calm, readability-first layout with clear hierarchy, simple navigation and no popups.</dd>
-          <dt class="r">Result</dt><dd class="res">30% lower bounce rate and a 15% higher conversion rate.</dd></dl>
-          <a href="/mtb">Read the case study →</a>
+    <div class="smp">
+      <div class="smp-screen rv" role="img" aria-label="Example: a SaaS pricing page with three numbered findings pinned to it">
+        <div class="smp-bar"><i></i><i></i><i></i><span>app.yoursaas.com/pricing</span></div>
+        <div class="smp-body">
+          <div class="smp-h"><b></b><s></s></div>
+          <div class="smp-toggle"><span></span><span></span><em class="pin" style="left:-14px;top:-14px">1</em></div>
+          <div class="smp-plans">
+            <div class="pl"><b></b><s></s><u></u><u></u><u></u><i class="cta lo"></i></div>
+            <div class="pl"><b></b><s></s><u></u><u></u><u></u><i class="cta lo"></i><em class="pin" style="right:-14px;bottom:24px">2</em></div>
+            <div class="pl"><b></b><s></s><u></u><u></u><u></u><i class="cta lo"></i></div>
+          </div>
+          <div class="smp-foot"><u></u><u></u><em class="pin" style="left:-14px;top:-12px">3</em></div>
         </div>
-      </article>
-      <article class="ba rv">
-        <div class="ba-media"><div class="ba-frame">
-          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old dashboard / tools view<br>(16:10, e.g. 1600×1000)</div></div>
-          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>New guided learning path<br>(16:10, e.g. 1600×1000)</div></div>
-          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
-          <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From scattered tools to one guided journey">
-        </div></div>
-        <div class="ba-text">
-          <span class="k"><em>02 / 03</em>AI learning platform · web + mobile</span>
-          <h3>From scattered tools to one guided journey</h3>
-          <dl><dt>Before</dt><dd>Notes, flashcards and tutoring lived in separate places. Learning felt fragmented and hard to stick with.</dd>
-          <dt>After</dt><dd>One guided learning path with personalised onboarding and clear workflows for every study task.</dd>
-          <dt class="r">Result</dt><dd class="res">5,000 users within 90 days of the MVP launch, and 85% of students satisfied.</dd></dl>
-          <a href="/aip">Read the case study →</a>
-        </div>
-      </article>
-      <article class="ba rv">
-        <div class="ba-media"><div class="ba-frame">
-          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old onboarding screen<br>(16:10, e.g. 1600×1000)</div></div>
-          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>Redesigned onboarding<br>(16:10, e.g. 1600×1000)</div></div>
-          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
-          <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From where do I start to first value in minutes">
-        </div></div>
-        <div class="ba-text">
-          <span class="k"><em>03 / 03</em>B2B SaaS · onboarding</span>
-          <h3>From "Where do I start?" to first value in minutes</h3>
-          <dl><dt>Before</dt><dd>[Placeholder: describe the old onboarding, e.g. an empty dashboard and a 12-field setup form that new trials abandoned.]</dd>
-          <dt>After</dt><dd>[Placeholder: describe the redesign, e.g. a 3-step guided setup with sample data, so users see value on day one.]</dd>
-          <dt class="r">Result</dt><dd class="res">[Placeholder: add the real result, e.g. activation or trial-to-paid change.]</dd></dl>
-        </div>
-      </article>
+      </div>
+      <ol class="smp-list">
+        <li class="rv"><span class="no">1</span><div><div class="tags"><span class="t hi">High impact</span><span class="t">Low effort</span><span class="t">UX</span></div><h3>Monthly prices hide the yearly saving</h3><p><b>Problem:</b> The yearly toggle is grey and off by default, so most visitors never see the discount.</p><p><b>Fix:</b> Default to yearly, show "Save 20%" on the toggle, and keep the monthly price as a crossed-out reference.</p></div></li>
+        <li class="rv"><span class="no">2</span><div><div class="tags"><span class="t hi">High impact</span><span class="t">Low effort</span><span class="t">Conversion</span></div><h3>Three equal buttons, no clear choice</h3><p><b>Problem:</b> All plans look the same, so visitors compare features instead of picking one.</p><p><b>Fix:</b> Highlight the plan most customers should buy, give it the only filled button and a one-line "best for" note.</p></div></li>
+        <li class="rv"><span class="no">3</span><div><div class="tags"><span class="t md">Medium impact</span><span class="t">Low effort</span><span class="t">Accessibility</span></div><h3>Fine print fails contrast (WCAG 1.4.3)</h3><p><b>Problem:</b> Light grey on white at 2.6:1, below the 4.5:1 minimum. Hard to read for many users, and a flag in enterprise accessibility checks.</p><p><b>Fix:</b> Use #5F6368 or darker for body text and links below the plans.</p></div></li>
+      </ol>
     </div>
-    <div class="center-cta rv"><a href="#order" class="btn btn-lime">See what your "after" could look like<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    <p class="smp-note rv">Your report has 25 to 40 findings like these across up to 5 flows, sorted so the top 10 are the ones to ship first.</p>
+    <div class="center-cta rv"><a href="#order" class="btn btn-lime">Get my fix list<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
   </div>
 </section>
 
@@ -782,7 +789,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
       <p class="lede">The whole process runs online. You spend about 10 minutes on a form. I handle the rest.</p>
       <div style="margin-top:32px"><a href="#order" class="btn btn-dark">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
     </div>
-    <ol class="steps rv"><li><i>01</i>Send your order below. You get an invoice and a secure payment link within 24 hours.</li><li><i>02</i>Fill a short intake form: product link, test login and your main concerns. About 10 minutes.</li><li><i>03</i>Get your fix list in 3 working days: annotated screens, quick wins and a video walkthrough.</li><li><i>04</i>Ship the fixes with your team, or turn the findings into a Product Redesign.</li></ol>
+    <ol class="steps rv"><li><i>01</i>Send your order below. You get an invoice and a secure payment link within 24 hours.</li><li><i>02</i>Fill a short intake form: product link, test login and your main concerns. About 10 minutes.</li><li><i>03</i>Get your fix list in 3 working days: annotated screens, quick wins and a video walkthrough.</li><li><i>04</i>Ship the fixes with your team, or turn the findings into a Product Redesign, with the €490 credited.</li></ol>
   </div>
 </section>
 
@@ -808,9 +815,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
     <div class="w-head sec-head rv" style="margin-bottom:clamp(24px,4vw,48px)">
       <div><span class="label"><span class="idx">07</span> Why work with me</span><h2 id="why-h">Senior expertise. <span class="tone">Zero risk.</span></h2></div>
     </div>
-    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-trend"/></svg><h3>Built on data, not taste</h3><p>Every change is tied to a real user problem, not to personal taste.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-trend"/></svg><h3>Reviewed by a human, not a scanner</h3><p>Every finding comes from going through your product like a real user, tied to a concrete problem, not to taste.</p></div>
     <div class="w-item rv"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Useful, or money back</h3><p>Not worth it? You get a full refund.</p></div>
-    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-key"/></svg><h3>You own everything</h3><p>All Figma files, assets and the design system are yours, with no subscription.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-key"/></svg><h3>You own the report</h3><p>The fix list, annotated screens and video are yours to share with your team and developers.</p></div>
     <div class="w-item rv"><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Fixed price in writing</h3><p>You know the full cost before we start. No hourly surprises.</p></div>
     <div class="creds rv">
       <div><strong>5.0 <i>★</i></strong><span>Client rating</span></div>
@@ -835,10 +842,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
         <figcaption><b>Andreas</b> · Founder, MatheBibel</figcaption>
       </div>
     </figure>
-    <div class="tq">
-      <figure class="rv"><span class="note">Placeholder: paste a real client review</span><blockquote><p>Add a review from your Upwork or Toptal profile here, ideally one that mentions a result.</p></blockquote><figcaption>Client name · Company</figcaption></figure>
-      <figure class="rv"><span class="note">Placeholder: paste a real client review</span><blockquote><p>Add a review from your Upwork or Toptal profile here, ideally one that mentions a result.</p></blockquote><figcaption>Client name · Company</figcaption></figure>
-    </div>
   </div>
 </section>
 
@@ -850,7 +853,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
       <p class="lede">Most founders start with the audit, redesign what it finds, and add a design system to keep every new feature consistent. Each product also works on its own.</p>
     </div>
     <div class="ladder">
-      <article class="step hl rv"><span class="n">Step 1 · You are here</span><h3>UX/UI Audit + EAA Check</h3><div class="pr">€490</div><p class="d">3 days · fixed price</p><ul><li>Prioritized fix list</li><li>Quick wins for this week</li><li>Accessibility (WCAG 2.2 AA) check</li></ul><a href="/ux-audit" class="btn btn-dark btn-sm">Order below<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 2</span><h3>Product Redesign</h3><div class="pr">€3,490</div><p class="d">5–7 days per result · fixed price</p><ul><li>More sign-ups and trial-to-paid</li><li>More self-serve upgrades</li><li>Fewer cancellations</li></ul><a href="/product-redesign" class="btn btn-ghost btn-sm">Get my redesign<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 3</span><h3>Design System</h3><div class="pr">€5,990</div><p class="d">10 days · fixed price</p><ul><li>One design language in Figma and code</li><li>Faster feature releases</li><li>Developer docs included</li></ul><a href="/design-system" class="btn btn-ghost btn-sm">Get my design system<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+      <article class="step hl rv"><span class="n">Step 1 · You are here</span><h3>UX/UI Audit + EAA Check</h3><div class="pr">€490</div><p class="d">3 days · fixed price</p><ul><li>Prioritized fix list</li><li>Quick wins for this week</li><li>Accessibility (WCAG 2.2 AA) check</li><li>€490 credited to step 2 within 30 days</li></ul><a href="#order" class="btn btn-dark btn-sm">Order below<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 2</span><h3>Product Redesign</h3><div class="pr">€3,490</div><p class="d">5–7 days per result · fixed price</p><ul><li>More sign-ups and trial-to-paid</li><li>More self-serve upgrades</li><li>Fewer cancellations</li></ul><a href="/product-redesign" class="btn btn-ghost btn-sm">Get my redesign<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 3</span><h3>Design System</h3><div class="pr">€5,990</div><p class="d">10 days · fixed price</p><ul><li>One design language in Figma and code</li><li>Faster feature releases</li><li>Developer docs included</li></ul><a href="/design-system" class="btn btn-ghost btn-sm">Get my design system<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
     </div>
   </div>
 </section>
@@ -869,7 +872,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
       <details><summary>Does the European Accessibility Act apply to my SaaS?</summary><p>It depends on your product and customers. The EAA (BFSG in Germany) applies to many consumer-facing digital services, and enterprise and public-sector buyers often require accessibility from their suppliers anyway. I show where you are exposed. This is a UX audit, not legal advice.</p></details>
       <details><summary>Which flows do you review?</summary><p>Up to 5 key flows, for example sign-up, onboarding, your core feature, pricing and settings. You choose them in the intake form.</p></details>
       <details><summary>Why not just run an automated accessibility scan?</summary><p>Automated tools only catch part of the issues and none of the UX problems. I review your product manually, like a real user.</p></details>
-      <details><summary>Do you fix the issues too?</summary><p>The audit gives you the plan. Your developers ship the accessibility fixes, and I can redesign the screens that matter most for revenue with a Product Redesign.</p></details>
+      <details><summary>Do you fix the issues too?</summary><p>The audit gives you the plan. Your developers ship the accessibility fixes, and I can redesign the screens that matter most for revenue with a Product Redesign. If you book it within 30 days, the €490 audit price is credited in full.</p></details>
       <details><summary>Do I need a call?</summary><p>No. Everything runs through the intake form. You can book a call if you want, but you never have to.</p></details>
       <details><summary>We have no analytics. Does it still work?</summary><p>Yes. I work from your live product and a UX review, plus whatever numbers you have.</p></details>
       <details><summary>What does it cost?</summary><p>€490, fixed. No VAT is charged (§19 UStG).</p></details>
@@ -922,7 +925,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   <div class="wrap about">
     <div class="portrait rv">
       <canvas id="ribbon2" aria-hidden="true"></canvas>
-      <span class="ph">Add your photo</span>
+      <img src="https://ciqudcfzwxfviystcwqj.supabase.co/storage/v1/object/public/site/images/IxZBufqSlRqdrHIxGxZ0X7vps.jpeg" alt="Malik Ali" loading="lazy">
       <div class="cap"><b>Malik Ali</b>Product UX/UI Designer · Stuttgart</div>
     </div>
     <div class="rv">
