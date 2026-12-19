@@ -30,8 +30,8 @@ export const aboutImage = framer("IxZBufqSlRqdrHIxGxZ0X7vps.jpeg");
 
 export const stats = [
   { value: "10+", label: "Years designing SaaS products" },
-  { value: "1M+", label: "Users Reached" },
-  { value: "62%", label: "Avg conversion lift" },
+  { value: "132+", label: "Projects delivered" },
+  { value: "5.0★", label: "Client rating" },
 ];
 
 export const coreFocus = ["Design Systems", "Product Redesign", "UX Audit"];
