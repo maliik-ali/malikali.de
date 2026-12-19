@@ -16,8 +16,8 @@ export function CoreFocus({ withTag = true }: { withTag?: boolean }) {
     </div>
   );
   return (
-    <section aria-label="My core focus" className="overflow-hidden">
-      {withTag && <SectionTag center>My core focus</SectionTag>}
+    <section aria-label="My core SaaS focus" className="overflow-hidden">
+      {withTag && <SectionTag center>My core SaaS focus</SectionTag>}
       <ul className="sr-only">
         {coreFocus.map((w) => <li key={w}>{w}</li>)}
       </ul>
