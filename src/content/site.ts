@@ -8,7 +8,6 @@ export const site = {
     "Malik Ali is a Top-rated SaaS Product designer specializing in UX and UI Design for AI, SaaS, EdTech web, and mobile products and design systems based in Stuttgart Germany.",
   email: "hello.malikali@gmail.com",
   contactForm: "https://forms.gle/Jn3nLZUcn5d6kyWv7",
-  webflow: "https://malikali.webflow.io/",
   nav: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
@@ -22,7 +21,6 @@ export const site = {
   ],
   socials: [
     { href: "https://www.linkedin.com/in/maliik-ali/", label: "LinkedIn", icon: framer("jMSsOJPq9OlousUC1LU8db2VS4.svg") },
-    { href: "https://malikali.webflow.io/", label: "Webflow portfolio", icon: framer("PEp4GaPMaaj5tg2R2GAnMqkQgaE.svg") },
     { href: "https://www.figma.com/@malik_ali", label: "Figma", icon: framer("6jAjmH3lPkhBlYr0mQy7im3YUJk.svg") },
   ],
 };

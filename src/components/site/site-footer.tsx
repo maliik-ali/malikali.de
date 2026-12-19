@@ -52,7 +52,7 @@ export function SiteFooter() {
                 ))}
               </ul>
             </nav>
-            <ArcBadge href={site.webflow} />
+            <ArcBadge />
           </div>
 
           <Link href="/" aria-label="Malik Ali, home" className="mt-10 block select-none text-center font-display text-[clamp(96px,21vw,310px)] font-bold uppercase leading-[1.2] text-white">

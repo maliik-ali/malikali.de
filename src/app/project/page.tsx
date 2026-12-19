@@ -12,7 +12,7 @@ export default async function ProjectsPage() {
   const projects = await getProjects();
   return (
     <>
-      <PageBanner tag="Case Studies" lines={["Selected", "work"]} aside={<ArcBadge href="https://malikali.webflow.io/work" />}>
+      <PageBanner tag="Case Studies" lines={["Selected", "work"]} aside={<ArcBadge />}>
         <div className="mt-14 md:mt-20">
           <PortfolioGrid list={projects} />
         </div>

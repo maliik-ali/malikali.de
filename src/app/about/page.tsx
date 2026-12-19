@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <>
-      <PageBanner tag="Product Design Expert" lines={["Malik", "Ali"]} aside={<ArcBadge href={site.webflow} />} />
+      <PageBanner tag="Product Design Expert" lines={["Malik", "Ali"]} aside={<ArcBadge />} />
 
       {/* About */}
       <section className="relative overflow-hidden py-24 md:py-40">

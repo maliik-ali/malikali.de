@@ -1,14 +1,23 @@
-import { WebflowMark } from "./icons";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Rotating "VIEW PORTFOLIO IN WEBFLOW" badge. */
-export function ArcBadge({ href, className }: { href: string; className?: string }) {
+/** Rotating text badge that links to the products section. */
+export function ArcBadge({
+  href = "/#products",
+  text = "See products · Pick your result · ",
+  label = "See products",
+  className,
+}: {
+  href?: string;
+  text?: string;
+  label?: string;
+  className?: string;
+}) {
   return (
-    <a
+    <Link
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="View portfolio in Webflow"
+      aria-label={label}
       className={cn("group relative grid size-[140px] shrink-0 place-items-center rounded-full bg-card md:size-[172px]", className)}
     >
       <svg viewBox="0 0 100 100" className="absolute inset-[6%] animate-[spin_14s_linear_infinite] overflow-visible" aria-hidden>
@@ -16,13 +25,13 @@ export function ArcBadge({ href, className }: { href: string; className?: string
         <text className="fill-soft font-display text-[10.5px] font-bold uppercase">
           {/* textLength spreads the letters over the whole circle, so there is no gap where the text meets itself */}
           <textPath href="#arc-path" startOffset="0" textLength="306" lengthAdjust="spacing">
-            View portfolio in webflow 
+            {text}
           </textPath>
         </text>
       </svg>
-      <span className="grid size-[70px] place-items-center rounded-full transition-colors duration-300 group-hover:bg-primary md:size-[93px]">
-        <WebflowMark className="w-10 transition-[filter] group-hover:invert md:w-[52px]" />
+      <span className="grid size-[70px] place-items-center rounded-full text-white transition-colors duration-300 group-hover:bg-primary group-hover:text-background md:size-[93px]">
+        <ArrowUpRight className="w-10 md:w-[52px]" strokeWidth={1.5} />
       </span>
-    </a>
+    </Link>
   );
 }
