@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
-<title>UX/UI Audit &amp; Conversion Redesign Sprint — Malik Ali</title>
-<link rel="canonical" href="https://malikali.de/offer">
-<meta name="description" content="Turn more trials into paying customers. Your SaaS, redesigned in 14 days, with a 100% money-back guarantee.">
+<title>UX/UI Audit + Accessibility (EAA) Check for SaaS — Malik Ali</title>
+<link rel="canonical" href="https://malikali.de/ux-audit">
+<meta name="description" content="Know exactly what to fix first. A UX/UI audit plus European Accessibility Act check of your SaaS, with a prioritized fix list in 3 days. €490 fixed price.">
+<meta property="og:title" content="UX/UI Audit + Accessibility (EAA) Check for SaaS — Malik Ali">
+<meta property="og:description" content="Know exactly what to fix first. A UX/UI audit plus European Accessibility Act check of your SaaS, with a prioritized fix list in 3 days. €490 fixed price.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://malikali.de/ux-audit">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -499,6 +502,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   .ticker .tr,.duo .tr,.gtrack,.seal svg{animation:none!important}
   .manifesto .w{opacity:1}
 }
+
+.ladder.l4{grid-template-columns:repeat(4,1fr)}
+.ladder.l4 .step{padding:28px}
+.ladder.l4 .step h3{font-size:21px;min-height:2.6em}
+.ladder.l4 .step .pr{font-size:44px}
+@media (max-width:1180px){.ladder.l4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.ladder.l4{grid-template-columns:1fr}.ladder.l4 .step h3{min-height:0}}
+.seg.many{grid-template-columns:1fr 1fr}
+.seg.many label:first-child{grid-column:1/-1}
+.stats strong svg.st{width:.5em;height:.5em;margin-left:4px;transform:translateY(-.35em);fill:currentColor;stroke:none}
+.step.here{outline:2px solid var(--lime);outline-offset:-2px}
+.note-pay{margin-top:14px;font-size:13.5px;color:var(--p-muted)}
 </style>
 </head>
 <body>
@@ -521,18 +536,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></symbol>
 </svg>
 
-<div class="promo" role="region" aria-label="Current offer"><b>Now booking January · 3 sprint slots a month:</b> your SaaS redesigned in 14 days, 100% money-back guarantee.<a href="#audit">Get the free audit</a></div>
-
+<div class="promo" role="region" aria-label="Current offer"><b>Prioritized fix list in 3 days:</b> UX/UI audit + European Accessibility Act check for your SaaS, €490 fixed.<a href="#order">Get my audit</a></div>
 <header class="nav" id="nav">
-  <a href="#top" class="logo glass rise" style="animation-delay:.05s" aria-label="Malik Ali, home">MALIK<i>.</i></a>
+  <a href="/" class="logo glass rise" style="animation-delay:.05s" aria-label="Malik Ali, home">MALIK<i>.</i></a>
   <nav class="links glass rise" style="animation-delay:.12s" aria-label="Main">
-    <a href="#start">Pricing</a><a href="#offer">Sprint</a><a href="#before-after">Work</a><a href="#process">Process</a><a href="#guarantee">Guarantee</a><a href="#faq">FAQ</a>
+    <a href="#offer">What you get</a><a href="#before-after">Work</a><a href="#process">Process</a><a href="#guarantee">Guarantee</a><a href="#faq">FAQ</a><a href="/#products">All products</a>
   </nav>
-  <a href="#contact" class="btn btn-lime btn-sm rise" style="animation-delay:.19s"><span class="t">Get free audit</span><span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#order" class="btn btn-lime btn-sm rise" style="animation-delay:.19s"><span class="t">Get my audit</span><span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </header>
 
 <main id="main">
-
 <!-- HERO -->
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="stage">
@@ -541,28 +554,28 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
       <div class="spacer"></div>
       <div class="hero-row">
         <div>
-          <p class="badge glass rise" style="animation-delay:.3s"><b>For B2B SaaS</b>Founders with paying users</p>
+          <p class="badge glass rise" style="animation-delay:.3s"><b>UX/UI Audit + EAA Check</b>For SaaS founders</p>
           <h1 id="hero-h" style="margin-top:26px">
-            <span class="ln rise" style="animation-delay:.42s">Turn more trials into</span>
-            <span class="ln rise" style="animation-delay:.52s">paying customers.</span>
-            <span class="ln lime rise" style="animation-delay:.62s">Redesigned in 14 days.</span>
-          </h1>
-          <p class="sub rise" style="animation-delay:.76s">I find exactly where your trials drop off, redesign the screens that drive revenue, and test them with real users before you build. Two calls of your time, money back if you don't love it.</p>
+            <span class="ln rise" style="animation-delay:0.42s">Fix what's holding</span>
+            <span class="ln rise" style="animation-delay:0.52s">your SaaS back.</span>
+            <span class="ln lime rise" style="animation-delay:0.62s">Fix list in 3 days.</span>
+            </h1>
+          <p class="sub rise" style="animation-delay:.76s">A senior UX/UI audit plus a European Accessibility Act check of your key flows. You get a prioritized list of quick wins that lift conversions and make your product accessible, before it becomes a legal problem.</p>
           <div class="ctas rise" style="animation-delay:.88s">
-            <a href="#contact" class="btn btn-lime">Get my free Conversion Leak Audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            <a href="#order" class="btn btn-lime">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             <a href="#offer" class="btn btn-ghost">See what's included</a>
           </div>
           <div class="trust rise" style="animation-delay:1s">
             <div class="avs" aria-hidden="true"><span style="background:#C9F31D">A</span><span style="background:#F3F5F2">M</span><span style="background:#9FB0FF">T</span></div>
-            <span><b>+15%</b> conversion in my EdTech redesign · <b>132+</b> products · <b>1M+</b> users</span>
+            <span><b>+15%</b> conversion in my EdTech redesign · <b>132+</b> projects · <b>5.0★</b> client rating</span>
           </div>
         </div>
         <aside class="offer glass rise" style="animation-delay:1.05s" aria-labelledby="offer-t">
-          <div class="top"><span id="offer-t">Redesign Sprint</span><span class="dot">3 slots / month</span></div>
-          <div class="price"><b>€4,900</b></div>
-          <small>Fixed price · 14 days · plus VAT where applicable</small>
-          <div class="hstep"><span>Not ready for a sprint?</span><b>UX/UI Audit · €1,290 · 5 days</b><small>Fully credited if you book the sprint within 30 days</small></div>
-          <a href="#start" class="btn btn-lime btn-sm">See both options<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <div class="top"><span id="offer-t">UX/UI Audit + EAA Check</span><span class="dot">Pay online</span></div>
+          <div class="price"><b>€490</b></div>
+          <small>Fixed price · 3 days · No VAT charged (§19 UStG)</small>
+          <div class="hstep"><span>After the audit</span><b>Fix it with a Product Redesign</b><small>Your findings become the brief. From €690 per result.</small></div>
+          <a href="#order" class="btn btn-lime btn-sm">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </aside>
       </div>
     </div>
@@ -571,8 +584,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 
 <div class="ticker" aria-label="What you get">
   <div class="tr">
-    <span>Find exactly where trials drop off</span><span>First redesigned screen in 72 hours</span><span>Tested with real users before you build</span><span>Developer-ready, no rebuild</span><span>Only 2 calls of your time</span><span>100% money-back guarantee</span>
-    <span aria-hidden="true">Find exactly where trials drop off</span><span aria-hidden="true">First redesigned screen in 72 hours</span><span aria-hidden="true">Tested with real users before you build</span><span aria-hidden="true">Developer-ready, no rebuild</span><span aria-hidden="true">Only 2 calls of your time</span><span aria-hidden="true">100% money-back guarantee</span>
+    <span>Prioritized fix list in 3 days</span><span>Quick wins you can ship this week</span><span>Fewer drop-offs</span><span>WCAG 2.2 AA accessibility check</span><span>Ready for enterprise and public-sector clients</span><span>Useful, or your money back</span>
+    <span aria-hidden="true">Prioritized fix list in 3 days</span><span aria-hidden="true">Quick wins you can ship this week</span><span aria-hidden="true">Fewer drop-offs</span><span aria-hidden="true">WCAG 2.2 AA accessibility check</span><span aria-hidden="true">Ready for enterprise and public-sector clients</span><span aria-hidden="true">Useful, or your money back</span>
   </div>
 </div>
 
@@ -590,8 +603,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
     <div class="stats rv">
       <div><strong data-count="15" data-suf="%">+15%</strong><span>conversion rate after my EdTech redesign</span></div>
       <div><strong data-count="132" data-suf="+">132+</strong><span>digital products designed</span></div>
-      <div><strong data-count="1" data-suf="M+">1M+</strong><span>users reached by products I've designed</span></div>
-      <div><strong>Top 3%</strong><span>Toptal design network · Top Rated Plus on Upwork</span></div>
+      <div><strong>5.0<svg class="st" aria-hidden="true"><use href="#i-star"/></svg></strong><span>client rating</span></div>
+      <div><strong data-count="10" data-suf="+">10+</strong><span>years designing SaaS and web products</span></div>
     </div>
 
     <article class="case" aria-labelledby="case-h">
@@ -620,11 +633,87 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   </div>
 </section>
 
+<!-- PAIN -->
+<section class="on-dark pad" aria-labelledby="pain-h">
+  <div class="wrap">
+    <span class="label rv"><span class="idx">02</span> Sound familiar?</span>
+    <h2 id="pain-h" class="manifesto" style="margin-top:24px" data-words>Your SaaS has problems. You just <span class="l">don't know which to fix first.</span></h2>
+    <div class="pains">
+      <article class="pain rv"><div class="i">01</div><h3>You don't know what to fix first</h3><p>Everything feels like a priority, so nothing ships. A ranked list turns opinions into a plan.</p></article><article class="pain rv"><div class="i">02</div><h3>Users drop off and you don't know why</h3><p>Analytics tell you where people leave, not why. An expert review shows the friction behind the numbers.</p></article><article class="pain rv"><div class="i">03</div><h3>Accessibility is becoming a legal topic</h3><p>The European Accessibility Act (BFSG in Germany) has applied since June 2025. Even where it doesn't bind you directly, enterprise and public-sector buyers increasingly ask for accessible products.</p></article>
+    </div>
+    <div class="fit">
+      <div class="yes rv"><h3>This is for you if…</h3><ul><li>You have a live SaaS or web app</li><li>You want to know exactly what to fix first</li><li>You sell to enterprise or public-sector clients, or plan to</li><li>You want a plan your team can ship this week</li></ul></div>
+      <div class="no rv"><h3>It's not for you if…</h3><ul><li>You don't have a live product yet</li><li>You need a certified legal opinion on accessibility (I'm a designer, not a lawyer)</li><li>You already know exactly which screens to redesign (see Product Redesign)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="sheet on-paper pad" id="offer" aria-labelledby="pkg-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">03</span> What you get</span><h2 id="pkg-h">A clear plan, not a vague report. <span class="tone">One fixed price.</span></h2></div>
+      <p class="lede">You get every issue ranked by impact and effort, shown on your own screens, with the quick wins your team can ship this week.</p>
+    </div>
+    <div class="bento">
+      <article class="tile dark big t-a rv"><span class="n">01</span><div class="ic"><svg aria-hidden="true"><use href="#i-search"/></svg></div><h3>UX/UI review of your key flows</h3><p>Sign-up, onboarding, core feature and pricing, reviewed like a first-time user.</p></article>
+      <article class="tile limey big t-b rv"><span class="n">02</span><div class="ic"><svg aria-hidden="true"><use href="#i-trend"/></svg></div><h3>Prioritized fix list</h3><p>Every issue ranked by impact and effort, so your team knows what to ship first.</p></article>
+      <article class="tile t-c rv"><span class="n">03</span><div class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></div><h3>Quick wins</h3><p>10 fixes your team can ship this week.</p></article>
+      <article class="tile t-d rv"><span class="n">04</span><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Accessibility check (WCAG 2.2 AA)</h3><p>Contrast, keyboard use, labels, focus and screen reader basics.</p></article>
+      <article class="tile t-e rv"><span class="n">05</span><div class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></div><h3>EAA / BFSG readiness</h3><p>Where you stand, and what to fix to be ready for enterprise and public-sector clients.</p></article>
+      <article class="tile t-f rv"><span class="n">06</span><div class="ic"><svg aria-hidden="true"><use href="#i-file"/></svg></div><h3>Annotated screenshots</h3><p>Every finding shown on your own screens, so it is clear.</p></article>
+      <article class="tile t-g rv"><span class="n">07</span><div class="ic"><svg aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Conversion friction map</h3><p>Where visitors and trials drop off, and why.</p></article>
+      <article class="tile t-h rv"><span class="n">08</span><div class="ic"><svg aria-hidden="true"><use href="#i-play"/></svg></div><h3>10-minute video walkthrough</h3><p>Recorded, so nobody needs a meeting.</p></article>
+      </div>
+
+    <div class="deal">
+      <div class="receipt rv" aria-labelledby="stack-h">
+        <div class="hd"><h3 id="stack-h">Here's everything you get</h3><span>Fixed scope</span></div>
+        <ul>
+          <li><div><b>UX/UI review of your key flows</b><small>Reviewed like a first-time user</small></div><span class="v">€900</span></li>
+          <li><div><b>Accessibility check (WCAG 2.2 AA + EAA)</b><small>Where you are exposed and what to fix</small></div><span class="v">€490</span></li>
+          <li><div><b>Prioritized fix list with annotated screenshots</b><small>Ranked by impact and effort</small></div><span class="v">€390</span></li>
+          <li><div><em>Bonus 1</em><b>Quick-Wins list</b><small>10 fixes your team can ship this week</small></div><span class="v">€290</span></li>
+          <li><div><em>Bonus 2</em><b>10-minute video walkthrough</b><small>Recorded, so nobody needs a meeting</small></div><span class="v">€190</span></li>
+          <li><div><b>Delivery in 3 working days</b><small>After your intake form is complete</small></div><span class="v">Included</span></li>
+          <li><div><b>Fix list you own</b><small>Annotated screens and report are yours</small></div><span class="v">Included</span></li>
+          </ul>
+        <div class="tot"><span>Your price</span><span style="color:#fff;font:500 20px/1 var(--head)">€490 fixed</span></div>
+      </div>
+      <div class="pay">
+        <div class="price-card rv">
+          <span class="t">Fixed price</span>
+          <div class="p">€490</div>
+          <p class="s">Fixed. In writing. Your prioritized fix list is delivered within 3 working days after your intake form is complete.</p>
+          <div class="meta"><span>3 days</span><span>Pay online</span><span>Useful or money back</span></div>
+          <a href="#order" class="btn btn-dark">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <p class="note-pay">No payment now. I confirm your order and send a secure payment link within 24 hours. No VAT charged (§19 UStG).</p>
+        </div>
+        <div class="promise rv"><span class="label">Included with every order</span><ul><li><svg aria-hidden="true"><use href="#i-shield"/></svg><div>Useful, or it's free<small>Full refund if the audit isn't worth it</small></div></li><li><svg aria-hidden="true"><use href="#i-key"/></svg><div>You own the report<small>Annotated screens and fix list are yours</small></div></li><li><svg aria-hidden="true"><use href="#i-file"/></svg><div>No sales calls<small>Everything runs online, in writing</small></div></li></ul></div>
+      </div>
+    </div>
+
+    <div class="guar rv" id="guarantee">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#circ" textLength="386" lengthAdjust="spacing">Useful or it's free · 100% money-back · </textPath></text></svg>
+        <div class="core"><div>100%<small>Refund</small></div></div>
+      </div>
+      <div>
+        <h3>The "Useful or It's Free" Guarantee</h3>
+        <ol>
+          <li><b>At least 10 actionable fixes, or you get every cent back.</b>If your audit doesn't give you a clear, prioritized list with at least 10 fixes your team can act on, you get a full refund.</li><li><b>Delivered on time, or it's free.</b>If your fix list isn't delivered within 3 working days after your intake form is complete, you get a full refund.</li>
+        </ol>
+        <p class="zero">You take zero risk. I take all of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- BEFORE / AFTER -->
 <section class="sheet on-dark pad" id="before-after" aria-labelledby="ba-h">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="label"><span class="idx">02</span> Before &amp; after</span><h2 id="ba-h">Same product. <span class="tone">A completely different first impression.</span></h2></div>
+      <div><span class="label"><span class="idx">04</span> Before &amp; after</span><h2 id="ba-h">Same product. <span class="tone">A completely different first impression.</span></h2></div>
       <p class="lede">Users judge your product in seconds. Drag each slider to see what a redesign changes.</p>
     </div>
     <div class="ba-list">
@@ -680,195 +769,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
         </div>
       </article>
     </div>
-    <div class="center-cta rv"><a href="#contact" class="btn btn-lime">See what your "after" could look like<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="center-cta rv"><a href="#order" class="btn btn-lime">See what your "after" could look like<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="sheet on-paper pad" id="contact" aria-labelledby="contact-h">
-  <div class="wrap contact">
-    <div class="rv">
-      <span class="label"><span class="idx">03</span> Start free</span>
-      <h2 id="contact-h">Where is your product <span class="tone">losing customers?</span></h2>
-      <p class="lede">Send me your link. Within 48 hours you get a personal video audit showing your 3 biggest conversion leaks and how to fix them. It's yours to keep, even if we never work together.</p>
-      <span class="avail">Replies within 24 hours · Mon–Fri, Stuttgart time</span>
-      <div class="me"><div class="av" aria-hidden="true">MA</div><div><b>Malik Ali</b><span>Senior Product Designer, MSc UX Design</span><span>hello.malikali@gmail.com</span></div></div>
-    </div>
-    <form class="lead rv" id="lead-form" novalidate>
-      <fieldset><legend>What would you like?</legend>
-        <div class="seg"><label><input type="radio" name="goal" value="Free Conversion Leak Audit" checked><span>Free Conversion Leak Audit</span></label><label><input type="radio" name="goal" value="Strategy call about the sprint"><span>Strategy call about the sprint</span></label></div>
-      </fieldset>
-      <fieldset><legend>What do you want to improve?</legend>
-        <div class="seg"><label><input type="radio" name="has" value="Web app / SaaS" checked><span>Web app / SaaS</span></label><label><input type="radio" name="has" value="Website / mobile app"><span>Website / mobile app</span></label></div>
-      </fieldset>
-      <div class="field" id="f-url"><label for="url">Link to your product</label><input id="url" name="url" type="url" inputmode="url" placeholder="https://" autocomplete="url"><span class="hint">A website, app store page or demo link is enough.</span><span class="err" role="alert">Please enter a link so I can review it, e.g. https://example.com</span></div>
-      <div class="two">
-        <div class="field" id="f-name"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err" role="alert">Please enter your name.</span></div>
-        <div class="field" id="f-email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" role="alert">Please enter a valid email address.</span></div>
-      </div>
-      <div class="field"><label for="msg">Your biggest problem right now <span class="opt">(optional)</span></label><textarea id="msg" name="msg" rows="3" placeholder="e.g. Lots of sign-ups, but few users finish onboarding"></textarea></div>
-      <button class="btn btn-dark" type="submit">Send me my free audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
-      <p class="legal">Your details are used only to reply to your request. See the <a href="/privacy" style="text-decoration:underline">privacy policy</a>.</p>
-      <div class="success" id="success" role="status"></div>
-    </form>
-  </div>
-</section>
-
-<!-- FREE AUDIT -->
-<section class="sheet on-lime pad" id="audit" aria-labelledby="audit-h">
+<!-- HOW IT WORKS -->
+<section class="sheet on-lime pad" id="how" aria-labelledby="how-h">
   <div class="wrap audit-grid">
     <div class="rv">
-      <span class="label"><span class="idx" style="color:#000">04</span> Free Conversion Leak Audit</span>
-      <h2 id="audit-h">Find out what's costing you customers, <span class="tone">before you spend a cent.</span></h2>
-      <p class="lede">Most products don't have a traffic problem. They have a clarity problem. In a 10-minute personal video, I walk through your product like a first-time user and show you where people get confused, lose trust or give up, and how to fix it.</p>
-      <div style="margin-top:32px"><a href="#contact" class="btn btn-dark">Get my free audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+      <span class="label"><span class="idx" style="color:#000">05</span> How buying works</span>
+      <h2 id="how-h">Order, send your link, <span class="tone">get your fix list.</span></h2>
+      <p class="lede">The whole process runs online. You spend about 10 minutes on a form. I handle the rest.</p>
+      <div style="margin-top:32px"><a href="#order" class="btn btn-dark">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
     </div>
-    <ol class="steps rv">
-      <li><i>01</i>You send your product link. It takes 30 seconds.</li>
-      <li><i>02</i>Within 48 hours: your personal video with the top 3 conversion leaks.</li>
-      <li><i>03</i>Want the full picture? Book the UX/UI Audit or go straight to the sprint.</li>
-    </ol>
-  </div>
-</section>
-
-<!-- START: 3 ways -->
-<section class="sheet on-dark pad" id="start" aria-labelledby="start-h">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="label"><span class="idx">05</span> Ways to start</span><h2 id="start-h">Start small, <span class="tone">or go all in.</span></h2></div>
-      <p class="lede">Every step builds on the one before. The audit fee is credited if you book the sprint within 30 days.</p>
-    </div>
-    <div class="ladder">
-      <article class="step rv"><span class="n">Step 1</span><h3>Free Conversion Leak Audit</h3><div class="pr">€0</div><p class="d">48 hours · 10-minute video</p><ul><li>Your 3 biggest conversion leaks</li><li>How to fix each one</li><li>No call, no obligation</li></ul><a href="#contact" class="btn btn-ghost btn-sm">Get it free<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
-      <article class="step rv"><span class="n">Step 2</span><h3>UX/UI Audit</h3><div class="pr">€1,290</div><p class="d">5 days · fixed price</p><ul><li>Full UX and UI review of your key flows</li><li>Analytics and heuristic analysis</li><li>Prioritised fix list your team can ship</li><li>60-minute walkthrough call</li><li>Fee credited to the sprint within 30 days</li></ul><a href="#contact" class="btn btn-ghost btn-sm">Book the audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
-      <article class="step hl rv"><span class="n">Step 3 · Most results</span><h3>Conversion Redesign Sprint</h3><div class="pr">€4,900</div><p class="d">14 days · fixed price · money-back</p><ul><li>Everything in the UX/UI Audit</li><li>Up to 8 key screens redesigned</li><li>Clickable prototype, tested with 5 users</li><li>Developer-ready handoff + 30-day support</li></ul><a href="#offer" class="btn btn-dark btn-sm">See the full sprint<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
-    </div>
-  </div>
-</section>
-
-<!-- OFFER -->
-<section class="sheet on-paper pad" id="offer" aria-labelledby="pkg-h">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="label"><span class="idx">06</span> The Conversion Redesign Sprint</span><h2 id="pkg-h">Everything you need to convert more users. <span class="tone">One fixed price.</span></h2></div>
-      <p class="lede">Every part of the sprint removes one thing that usually stops a redesign from paying off: guesswork, delays, developer friction and risk.</p>
-    </div>
-    <div class="bento">
-      <article class="tile dark big t-a rv"><span class="n">01</span><div class="ic"><svg aria-hidden="true"><use href="#i-search"/></svg></div><h3>Deep UX &amp; conversion audit</h3><p>Analytics, user flows and heuristics reveal exactly where and why users drop off.</p></article>
-      <article class="tile limey big t-b rv"><span class="n">02</span><div class="ic"><svg aria-hidden="true"><use href="#i-pen"/></svg></div><h3>Redesign of up to 8 key screens</h3><p>The screens that matter most for revenue: landing, sign-up, onboarding, pricing and your core flow.</p></article>
-      <article class="tile t-c rv"><span class="n">03</span><div class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>Mobile + desktop</h3><p>Every screen designed for phone, tablet and desktop.</p></article>
-      <article class="tile t-d rv"><span class="n">04</span><div class="ic"><svg aria-hidden="true"><use href="#i-play"/></svg></div><h3>Clickable prototype</h3><p>A Figma prototype you can click through, share with your team and show investors.</p></article>
-      <article class="tile t-e rv"><span class="n">05</span><div class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></div><h3>Tested with 5 real users</h3><p>We validate the redesign before a single line of code is written.</p></article>
-      <article class="tile t-f rv"><span class="n">06</span><div class="ic"><svg aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Design system starter</h3><p>Colors, type and components, so new features stay consistent.</p></article>
-      <article class="tile t-g rv"><span class="n">07</span><div class="ic"><svg aria-hidden="true"><use href="#i-file"/></svg></div><h3>Conversion copy</h3><p>Headlines, CTAs and microcopy rewritten to be clear and persuasive.</p></article>
-      <article class="tile t-h rv"><span class="n">08</span><div class="ic"><svg aria-hidden="true"><use href="#i-code"/></svg></div><h3>Developer-ready handoff</h3><p>Specs, assets and a walkthrough call, so your team can build it straight away.</p></article>
-    </div>
-
-    <div class="deal">
-      <div class="receipt rv" aria-labelledby="stack-h">
-        <div class="hd"><h3 id="stack-h">Here's everything you get</h3><span>Fixed scope</span></div>
-        <ul>
-          <li><div><b>Full UX/UI Audit</b><small>The same audit as Step 2, so you know exactly what to fix first</small></div><span class="v">€1,290</span></li>
-          <li><div><b>Redesign of up to 8 key screens</b><small>Mobile + desktop, the screens that drive revenue</small></div><span class="v">€3,600</span></li>
-          <li><div><b>Clickable prototype + 5-user test</b><small>Proof it works before you build it</small></div><span class="v">€1,200</span></li>
-          <li><div><b>Design system starter + handoff</b><small>Your team builds it right, fast</small></div><span class="v">€1,500</span></li>
-          <li><div><em>Bonus 1</em><b>Conversion copy rewrite</b><small>Words that sell, not just pretty screens</small></div><span class="v">€600</span></li>
-          <li><div><em>Bonus 2</em><b>30-day build support</b><small>I answer your developers' questions and review the build</small></div><span class="v">€500</span></li>
-          <li><div><em>Bonus 3</em><b>"Quick Wins" list</b><small>10 fixes your team can ship this week</small></div><span class="v">€400</span></li>
-        </ul>
-        <div class="tot"><span>Your price</span><span style="color:#fff;font:500 20px/1 var(--head)">€4,900 fixed</span></div>
-      </div>
-      <div class="pay">
-        <div class="price-card rv">
-          <span class="t">Fixed price</span>
-          <div class="p">€4,900</div>
-          <p class="s">Fixed. In writing. No hourly billing. Paid the €1,290 audit in the last 30 days? It's deducted.</p>
-          <div class="meta"><span>14 days</span><span>3 slots / month</span><span>Money-back</span></div>
-          <a href="#contact" class="btn btn-dark">Book a sprint slot<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-        </div>
-        <div class="promise rv"><span class="label">Included with every sprint</span><ul>
-          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div>Love it or it's free<small>Full refund at the day-5 review</small></div></li>
-          <li><svg aria-hidden="true"><use href="#i-key"/></svg><div>You own every file<small>Figma, assets and design system, no subscription</small></div></li>
-          <li><svg aria-hidden="true"><use href="#i-file"/></svg><div>No hourly billing<small>One fixed price, agreed in writing</small></div></li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="guar rv" id="guarantee">
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#circ" textLength="386" lengthAdjust="spacing">Love it or it's free · 100% money-back · </textPath></text></svg>
-        <div class="core"><div>100%<small>Refund</small></div></div>
-      </div>
-      <div>
-        <h3>The "Love It or It's Free" Guarantee</h3>
-        <ol>
-          <li><b>Love the direction, or get every cent back.</b>After the first design review (day 5), if you don't believe the redesign is a clear improvement, tell me and I'll refund 100%. No questions asked.</li>
-          <li><b>Results, or I keep working for free.</b>If your key conversion metric hasn't improved within 60 days of launching the redesign, I'll do one more round on the problem screens at no cost.</li>
-        </ol>
-        <p class="zero">You take zero risk. I take all of it, because I know this works.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ONE POINT OF CONTACT -->
-<section class="sheet on-dark pad" aria-labelledby="one-h" style="padding-bottom:clamp(64px,8vw,112px)">
-  <div class="wrap">
-    <div class="sec-head rv" style="margin-bottom:0">
-      <div><span class="label"><span class="idx">07</span> One senior designer, the whole journey</span><h2 id="one-h">From audit to launch, <span class="tone">one point of contact.</span></h2></div>
-      <p class="lede">No agency layers, no junior hand-offs. You work directly with the designer who does the work.</p>
-    </div>
-  </div>
-  <div class="duo" aria-label="Services">
-    <div class="tr"><span class="pillw hl">UX audit</span><span class="pillw">Analytics review</span><span class="pillw">User flows</span><span class="pillw hl">Product redesign</span><span class="pillw">Onboarding</span><span class="pillw">Pricing pages</span><span class="pillw hl">UX audit</span><span class="pillw" aria-hidden="true">Analytics review</span><span class="pillw" aria-hidden="true">User flows</span><span class="pillw hl" aria-hidden="true">Product redesign</span><span class="pillw" aria-hidden="true">Onboarding</span><span class="pillw" aria-hidden="true">Pricing pages</span></div>
-    <div class="tr rev"><span class="pillw">Usability testing</span><span class="pillw hl">Design systems</span><span class="pillw">SaaS dashboards</span><span class="pillw">Mobile apps</span><span class="pillw hl">Developer handoff</span><span class="pillw" aria-hidden="true">Usability testing</span><span class="pillw hl" aria-hidden="true">Design systems</span><span class="pillw" aria-hidden="true">SaaS dashboards</span><span class="pillw" aria-hidden="true">Mobile apps</span><span class="pillw hl" aria-hidden="true">Developer handoff</span></div>
-  </div>
-</section>
-
-<!-- PAIN -->
-<section class="on-dark pad" aria-labelledby="pain-h" style="padding-top:clamp(48px,6vw,80px)">
-  <div class="wrap">
-    <span class="label rv"><span class="idx">08</span> Sound familiar?</span>
-    <h2 id="pain-h" class="manifesto" style="margin-top:24px" data-words>Your SaaS works. It just <span class="l">doesn't convert.</span> Trials sign up, poke around, and quietly leave.</h2>
-    <div class="pains">
-      <article class="pain rv"><div class="i">01</div><h3>Trials sign up, then go quiet</h3><p>They can't reach the "aha" moment fast enough, so the trial ends without a purchase, and your acquisition spend is gone.</p></article>
-      <article class="pain rv"><div class="i">02</div><h3>Demos win, the product loses</h3><p>Your sales team sells the vision, but when buyers log in themselves, an outdated interface makes a great product feel risky.</p></article>
-      <article class="pain rv"><div class="i">03</div><h3>Your roadmap keeps growing</h3><p>More features won't fix a confusing experience. They make it worse, while churn and burn continue.</p></article>
-    </div>
-    <div class="fit">
-      <div class="yes rv"><h3>This sprint is for you if…</h3><ul><li>You run a B2B SaaS with paying customers and steady sign-ups</li><li>Trial-to-paid, activation or churn numbers keep you up at night</li><li>You have developers (in-house or agency) to build the redesign</li><li>You want results in weeks, not a 6-month agency project</li></ul></div>
-      <div class="no rv"><h3>It's not for you if…</h3><ul><li>You don't have a live product yet (see my MVP design service instead)</li><li>You want the cheapest possible designer</li><li>You aren't ready to make decisions within 14 days</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<section class="sheet on-paper pad" id="calculator" aria-labelledby="calc-h">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="label"><span class="idx">09</span> Lost revenue calculator</span><h2 id="calc-h">What is a confusing product <span class="tone">costing you every month?</span></h2></div>
-      <p class="lede">Enter your own numbers. The calculation uses a conservative +15% lift, the result of my EdTech case study.</p>
-    </div>
-    <div class="calc">
-      <form class="calc-in rv" id="calc-form" aria-describedby="calc-note" onsubmit="return false">
-        <div class="field"><label for="c-trials">New trials or sign-ups per month</label><input id="c-trials" type="number" inputmode="numeric" min="0" step="1" value="400"></div>
-        <div class="field"><label for="c-rate">Trial-to-paid conversion rate</label><div class="sfx"><input id="c-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="8"><i>%</i></div></div>
-        <div class="field"><label for="c-arpa">Average revenue per customer, per month</label><div class="sfx"><input id="c-arpa" type="number" inputmode="decimal" min="0" step="1" value="99"><i>€</i></div></div>
-        <div class="field"><label for="c-life">Average customer lifetime</label><div class="sfx"><input id="c-life" type="number" inputmode="numeric" min="1" step="1" value="18"><i>mo</i></div><span class="hint" id="calc-note">Not sure? Use your best estimate. You can change any number.</span></div>
-      </form>
-      <div class="calc-out rv" aria-live="polite">
-        <span class="t">Revenue you're leaving on the table every month*</span>
-        <div class="big" id="r-lost">€0</div>
-        <div class="grid2">
-          <div><small>Extra paying customers / month</small><b id="r-cust">0</b></div>
-          <div><small>Extra lifetime revenue / year</small><b id="r-year">€0</b></div>
-          <div><small>Sprint pays for itself after</small><b id="r-pay">–</b></div>
-          <div><small>At a +30% lift</small><b id="r-avg">€0</b></div>
-        </div>
-        <span class="fine">*Lifetime value of the extra customers you'd win each month at +15% conversion. An estimate, not a promise.</span>
-        <a href="#contact" class="btn btn-lime">Find my conversion leaks, free<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      </div>
-    </div>
+    <ol class="steps rv"><li><i>01</i>Send your order below. You get an invoice and a secure payment link within 24 hours.</li><li><i>02</i>Fill a short intake form: product link, test login and your main concerns. About 10 minutes.</li><li><i>03</i>Get your fix list in 3 working days: annotated screens, quick wins and a video walkthrough.</li><li><i>04</i>Ship the fixes with your team, or turn the findings into a Product Redesign.</li></ol>
   </div>
 </section>
 
@@ -876,15 +790,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 <section class="sheet on-dark pad" id="process" aria-labelledby="proc-h">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="label"><span class="idx">10</span> How it works</span><h2 id="proc-h">Three steps <span class="tone">to a product that converts.</span></h2></div>
-      <p class="lede">Fourteen days, start to handoff. You see the first redesigned screen within 72 hours.</p>
+      <div><span class="label"><span class="idx">06</span> Timeline</span><h2 id="proc-h">From order to <span class="tone">fix list in 3 days.</span></h2></div>
+      <p class="lede">3 working days. The clock starts when your intake form is complete.</p>
     </div>
     <div class="stack">
-      <article class="pcard"><div><span class="day">Day 1–3</span><h3>Audit &amp;<br>quick wins</h3></div><div><div class="no">01</div><p>I dig into your product and data, deliver the Quick Wins list, and show you the first redesigned key screen within 72 hours.</p></div></article>
-      <article class="pcard"><div><span class="day">Day 4–10</span><h3>Redesign &amp;<br>review</h3></div><div><div class="no">02</div><p>All key screens redesigned. On day 5 you review the direction, which is your guarantee checkpoint.</p></div></article>
-      <article class="pcard"><div><span class="day">Day 11–14</span><h3>Test &amp;<br>handoff</h3></div><div><div class="no">03</div><p>5 real users test the prototype. I refine it and hand everything to your developers, then support the build for 30 days.</p></div></article>
-    </div>
-    <p class="effort rv">Your effort: <b>a 30-minute kickoff call and a 30-minute review.</b> I handle the rest.</p>
+      <article class="pcard"><div><span class="day">Day 1</span><h3>UX/UI<br>review</h3></div><div><div class="no">01</div><p>I go through your key flows like a first-time user and note every point of friction.</p></div></article>
+      <article class="pcard"><div><span class="day">Day 2</span><h3>Accessibility<br>check</h3></div><div><div class="no">02</div><p>I test contrast, keyboard use, labels and focus against WCAG 2.2 AA and flag where you are exposed under the EAA.</p></div></article>
+      <article class="pcard"><div><span class="day">Day 3</span><h3>Fix list &<br>quick wins</h3></div><div><div class="no">03</div><p>You get the ranked fix list on annotated screens, plus quick wins and a video walkthrough.</p></div></article>
+      </div>
+    <p class="effort rv">Your effort: <b>a 10-minute intake form.</b> No calls needed.</p>
   </div>
 </section>
 
@@ -892,15 +806,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 <section class="sheet on-paper pad" id="why" aria-labelledby="why-h">
   <div class="wrap why">
     <div class="w-head sec-head rv" style="margin-bottom:clamp(24px,4vw,48px)">
-      <div><span class="label"><span class="idx">11</span> Why work with me</span><h2 id="why-h">Senior expertise. <span class="tone">Zero risk.</span></h2></div>
+      <div><span class="label"><span class="idx">07</span> Why work with me</span><h2 id="why-h">Senior expertise. <span class="tone">Zero risk.</span></h2></div>
     </div>
-    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-trend"/></svg><h3>Built on data, not taste</h3><p>Every change is tied to a conversion problem, and then tested with real users.</p></div>
-    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>100% money-back guarantee</h3><p>Not convinced at the first review? You get a full refund.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-trend"/></svg><h3>Built on data, not taste</h3><p>Every change is tied to a real user problem, not to personal taste.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Useful, or money back</h3><p>Not worth it? You get a full refund.</p></div>
     <div class="w-item rv"><svg aria-hidden="true"><use href="#i-key"/></svg><h3>You own everything</h3><p>All Figma files, assets and the design system are yours, with no subscription.</p></div>
     <div class="w-item rv"><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Fixed price in writing</h3><p>You know the full cost before we start. No hourly surprises.</p></div>
     <div class="creds rv">
-      <div><strong>Top <i>3%</i></strong><span>Toptal design talent</span></div>
-      <div><strong>Top Rated <i>+</i></strong><span>Upwork</span></div>
+      <div><strong>5.0 <i>★</i></strong><span>Client rating</span></div>
+      <div><strong>132<i>+</i></strong><span>Products designed</span></div>
       <div><strong>MSc <i>UX</i></strong><span>Ingolstadt, Germany</span></div>
       <div><strong>10<i>+</i> years</strong><span>Senior product design</span></div>
     </div>
@@ -910,7 +824,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 <!-- TESTIMONIALS -->
 <section class="sheet on-dark pad" aria-labelledby="t-h">
   <div class="wrap">
-    <span class="label rv"><span class="idx">12</span> Client feedback</span>
+    <span class="label rv"><span class="idx">08</span> Client feedback</span>
     <h2 id="t-h" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">What founders say</h2>
     <figure class="feature-q rv" style="margin-top:40px">
       <div class="mk" aria-hidden="true">“</div>
@@ -928,26 +842,64 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   </div>
 </section>
 
+<!-- WHERE THIS FITS -->
+<section class="sheet on-dark pad" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">09</span> Where this fits</span><h2 id="start-h">Fix it, then scale it. <span class="tone">One step at a time.</span></h2></div>
+      <p class="lede">Most founders start with the audit, redesign what it finds, and add a design system to keep every new feature consistent. Each product also works on its own.</p>
+    </div>
+    <div class="ladder">
+      <article class="step hl rv"><span class="n">Step 1 · You are here</span><h3>UX/UI Audit + EAA Check</h3><div class="pr">€490</div><p class="d">3 days · fixed price</p><ul><li>Prioritized fix list</li><li>Quick wins for this week</li><li>Accessibility (WCAG 2.2 AA) check</li></ul><a href="/ux-audit" class="btn btn-dark btn-sm">Order below<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 2</span><h3>Product Redesign</h3><div class="pr">€3,490</div><p class="d">5–7 days per result · fixed price</p><ul><li>More sign-ups and trial-to-paid</li><li>More self-serve upgrades</li><li>Fewer cancellations</li></ul><a href="/product-redesign" class="btn btn-ghost btn-sm">Get my redesign<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 3</span><h3>Design System</h3><div class="pr">€5,990</div><p class="d">10 days · fixed price</p><ul><li>One design language in Figma and code</li><li>Faster feature releases</li><li>Developer docs included</li></ul><a href="/design-system" class="btn btn-ghost btn-sm">Get my design system<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="sheet on-paper pad" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div class="side rv">
-      <span class="label"><span class="idx">13</span> FAQ</span>
+      <span class="label"><span class="idx">10</span> FAQ</span>
       <h2 id="faq-h">Questions, <span class="tone">answered.</span></h2>
-      <p class="lede">Still unsure? Send me your link and ask anything. The audit is free.</p>
-      <div style="margin-top:28px"><a href="#contact" class="btn btn-dark btn-sm">Ask me directly<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+      <p class="lede">Still unsure? Send me a message and ask anything. No call needed.</p>
+      <div style="margin-top:28px"><a href="mailto:hello.malikali@gmail.com" class="btn btn-dark btn-sm">Ask me directly<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
     </div>
     <div class="faq rv">
-      <details><summary>How does the money-back guarantee work?</summary><p>On day 5 you review the redesign direction. If you don't believe it's a clear improvement, tell me and I refund 100% of what you paid. No forms, no arguments.</p></details>
-      <details><summary>What's in the free Conversion Leak Audit?</summary><p>A personal 10-minute video in which I go through your product as a first-time user and show your 3 biggest conversion leaks and how to fix them. You get it within 48 hours and it's yours to keep.</p></details>
-      <details><summary>Can I start with just the audit?</summary><p>Yes. The UX/UI Audit costs €1,290 and takes 5 days. You get a prioritised fix list and a walkthrough call. If you book the sprint within 30 days, the full €1,290 is deducted from the sprint price.</p></details>
-      <details><summary>Is 14 days really realistic for a redesign?</summary><p>Yes, for up to 8 key screens. We focus on the screens that drive revenue, not every page at once. You see the first redesigned screen within 72 hours.</p></details>
-      <details><summary>Do I need to rebuild my product from scratch?</summary><p>No. The redesign works with your existing product and tech stack, and your developers get specs they can implement screen by screen.</p></details>
-      <details><summary>What if I don't have analytics data?</summary><p>No problem. I combine whatever data you have with expert UX review and the 5-user test, which reveals the biggest issues quickly.</p></details>
-      <details><summary>Is this only for B2B SaaS?</summary><p>It's built for B2B SaaS with paying users, because that's where a better trial-to-paid rate pays back fastest. I also redesign EdTech, Fintech and AI platforms with the same method.</p></details>
-      <details><summary>Are there any hidden costs?</summary><p>No. The price is fixed and agreed in writing. Development isn't included; I can recommend a trusted team or work with yours.</p></details>
-      <details><summary>Why only 3 sprints per month?</summary><p>Because I do every sprint personally. Once the 3 slots are booked, the next opening is the following month.</p></details>
+      <details><summary>What exactly do I get?</summary><p>A prioritized fix list on annotated screenshots, a list of 10 quick wins, an accessibility check against WCAG 2.2 AA and a 10-minute video walkthrough.</p></details>
+      <details><summary>Does the European Accessibility Act apply to my SaaS?</summary><p>It depends on your product and customers. The EAA (BFSG in Germany) applies to many consumer-facing digital services, and enterprise and public-sector buyers often require accessibility from their suppliers anyway. I show where you are exposed. This is a UX audit, not legal advice.</p></details>
+      <details><summary>Which flows do you review?</summary><p>Up to 5 key flows, for example sign-up, onboarding, your core feature, pricing and settings. You choose them in the intake form.</p></details>
+      <details><summary>Why not just run an automated accessibility scan?</summary><p>Automated tools only catch part of the issues and none of the UX problems. I review your product manually, like a real user.</p></details>
+      <details><summary>Do you fix the issues too?</summary><p>The audit gives you the plan. Your developers ship the accessibility fixes, and I can redesign the screens that matter most for revenue with a Product Redesign.</p></details>
+      <details><summary>Do I need a call?</summary><p>No. Everything runs through the intake form. You can book a call if you want, but you never have to.</p></details>
+      <details><summary>We have no analytics. Does it still work?</summary><p>Yes. I work from your live product and a UX review, plus whatever numbers you have.</p></details>
+      <details><summary>What does it cost?</summary><p>€490, fixed. No VAT is charged (§19 UStG).</p></details>
+      <details><summary>How do I pay?</summary><p>After you send your order, I reply within 24 hours with a secure payment link and an invoice.</p></details>
+      </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sheet on-paper pad" id="order" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="label"><span class="idx">11</span> Order</span>
+      <h2 id="contact-h">Get your audit. <span class="tone">Know what to fix first.</span></h2>
+      <p class="lede">Send your order. I reply within 24 hours with a secure payment link and your short intake form. No call needed, and nothing to pay until you have it.</p>
+      <span class="avail">Replies within 24 hours · Mon–Fri, Stuttgart time</span>
+      <div class="me"><div class="av" aria-hidden="true">MA</div><div><b>Malik Ali</b><span>Senior Product Designer, MSc UX Design</span><span>hello.malikali@gmail.com</span></div></div>
     </div>
+    <form class="lead rv" id="lead-form" novalidate>
+      <input type="hidden" name="goal" value="UX/UI Audit + EAA Check (€490)">
+      <div class="field" id="f-url"><label for="url">Link to your product</label><input id="url" name="url" type="url" inputmode="url" placeholder="https://" autocomplete="url"><span class="hint">A website, app store page or demo link is enough.</span><span class="err" role="alert">Please enter a link so I can review it, e.g. https://example.com</span></div>
+      <div class="two">
+        <div class="field" id="f-name"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err" role="alert">Please enter your name.</span></div>
+        <div class="field" id="f-email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" role="alert">Please enter a valid email address.</span></div>
+      </div>
+      <div class="field"><label for="msg">Your biggest problem right now <span class="opt">(optional)</span></label><textarea id="msg" name="msg" rows="3" placeholder="e.g. Lots of sign-ups, but few users finish onboarding"></textarea></div>
+      <button class="btn btn-dark" type="submit">Send my order<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+      <p class="legal">No payment now. Your details are used only to reply to your order. See the <a href="/privacy" style="text-decoration:underline">privacy policy</a>.</p>
+      <div class="success" id="success" role="status"></div>
+    </form>
   </div>
 </section>
 
@@ -955,12 +907,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 <section class="sheet on-dark pad final" aria-labelledby="final-h">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap rv" style="position:relative">
-    <span class="label">3 sprint slots a month</span>
+    <span class="label">Fixed price · useful or money back</span>
     <h2 id="final-h">Every week you wait, <span class="lime">users leave.</span></h2>
-    <p class="lede">Start with the free Conversion Leak Audit. In 48 hours you'll know exactly what's costing you customers, with zero risk and zero obligation.</p>
+    <p class="lede">Get your prioritized fix list in 3 days. €490, fixed price, no sales calls.</p>
     <div class="ctas">
-      <a href="#contact" class="btn btn-lime">Get my free audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a href="#offer" class="btn btn-ghost">See the full offer</a>
+      <a href="#order" class="btn btn-lime">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a href="#offer" class="btn btn-ghost">See what's included</a>
     </div>
   </div>
 </section>
@@ -971,14 +923,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
     <div class="portrait rv">
       <canvas id="ribbon2" aria-hidden="true"></canvas>
       <span class="ph">Add your photo</span>
-      <div class="cap"><b>Malik Ali</b>Senior Product UX/UI Designer · Stuttgart</div>
+      <div class="cap"><b>Malik Ali</b>Product UX/UI Designer · Stuttgart</div>
     </div>
     <div class="rv">
       <span class="label">About</span>
       <h2 id="about-h">Based in Germany, <span class="tone">working worldwide.</span></h2>
       <p class="lede">I'm Malik, a Senior Product Designer with more than 10 years of experience and an MSc in User Experience Design. I've lived and worked in Germany for over six years, and I'm the founder of Rayvens Tech and WerkUI. My goal is simple: products users understand, and developers can build with confidence.</p>
       <ul class="facts">
-        <li>Toptal top 3% talent · Top Rated Plus on Upwork</li>
+        <li>132+ products designed · 5.0★ client rating</li>
         <li>Advanced Product Design certification, University of Maryland</li>
         <li>Founder of Rayvens Tech &amp; WerkUI</li>
       </ul>
@@ -991,15 +943,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   <div class="wrap">
     <div class="mega" aria-hidden="true">MALIK<i>.</i></div>
     <div class="foot-row">
-      <span>© 2026 Malik Ali · Product redesigns that convert</span>
+      <span>© 2026 Malik Ali · Product UX/UI Designer, Stuttgart</span>
       <nav aria-label="Footer"><a href="/">malikali.de</a><a href="/imprint">Legal notice</a><a href="/privacy">Privacy policy</a></nav>
     </div>
   </div>
 </footer>
 
 <div class="dock glass" id="dock" role="region" aria-label="Offer summary">
-  <div class="t"><b>Audit €1,290 · Sprint €4,900</b><span>Fixed prices · money-back · 3 slots / month</span></div>
-  <a href="#contact" class="btn btn-lime btn-sm">Free audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <div class="t"><b>UX/UI Audit + EAA Check · €490</b><span>Fix list in 3 days · useful or money back</span></div>
+  <a href="#order" class="btn btn-lime btn-sm">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </div>
 
 <script>
@@ -1102,25 +1054,27 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
     document.getElementById('r-lost').textContent=fmt.format(lost);
     document.getElementById('r-cust').textContent=extra>=10?Math.round(extra):extra.toFixed(1);
     document.getElementById('r-year').textContent=fmt.format(lost*12);
-    var mrr=extra*a,n=0,sum=0;if(mrr>0){while(sum<4900&&n<120){n++;sum+=n*mrr}}
+    var mrr=extra*a,n=0,sum=0;if(mrr>0){while(sum<3490&&n<120){n++;sum+=n*mrr}}
     document.getElementById('r-pay').textContent=mrr>0?(n<=1?'1 month':(n>=120?'10+ years':n+' months')):'–';
     document.getElementById('r-avg').textContent=fmt.format(t*r*0.30*ltv)+'/mo';
   }
-  document.querySelectorAll('#calc-form input').forEach(function(i){i.addEventListener('input',calc)});calc();
+  if(document.getElementById('calc-form')){document.querySelectorAll('#calc-form input').forEach(function(i){i.addEventListener('input',calc)});calc();}
+
+  document.querySelectorAll('[data-goal]').forEach(function(a){a.addEventListener('click',function(){var r=document.querySelector('input[name=goal][value="'+a.dataset.goal+'"]');if(r)r.checked=true})});
 
   /* Lead form */
   var form=document.getElementById('lead-form'),ok=document.getElementById('success');
   function setErr(id,bad){document.getElementById(id).classList.toggle('invalid',bad)}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var name=form.name.value.trim(),email=form.email.value.trim(),url=form.url.value.trim(),goal=form.goal.value,has=form.has.value;
-    var bName=!name,bEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),bUrl=(goal==='Free Conversion Leak Audit'&&!/^https?:\/\/\S+\.\S+/.test(url));
+    var name=form.name.value.trim(),email=form.email.value.trim(),url=form.url.value.trim(),goal=form.goal.value;
+    var bName=!name,bEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),bUrl=!/^https?:\/\/\S+\.\S+/.test(url);
     setErr('f-name',bName);setErr('f-email',bEmail);setErr('f-url',bUrl);
     var first=[bUrl&&'url',bName&&'name',bEmail&&'email'].filter(Boolean)[0];
     if(first){document.getElementById(first).focus();return}
-    var body='Request: '+goal+'\nProduct type: '+has+'\nLink: '+(url||'-')+'\nName: '+name+'\nEmail: '+email+'\n\n'+form.msg.value.trim();
+    var body='Order: '+goal+'\nLink: '+(url||'-')+'\nName: '+name+'\nEmail: '+email+'\n\n'+form.msg.value.trim();
     var href='mailto:hello.malikali@gmail.com?subject='+encodeURIComponent(goal+' – '+name)+'&body='+encodeURIComponent(body);
-    ok.innerHTML='Almost done. If your email app didn’t open, send these details to <b>hello.malikali@gmail.com</b>, or <a href="'+href+'">open the email draft</a>.';
+    ok.innerHTML='Almost done. If your email app didn’t open, send your order to <b>hello.malikali@gmail.com</b>, or <a href="'+href+'">open the email draft</a>.';
     ok.classList.add('show');
     window.location.href=href;
   });

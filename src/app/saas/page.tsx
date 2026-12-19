@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const pillars = [
-  { icon: TrendingUp, title: "Convert more", text: "Turn the visitors and trials you already have into paying customers.", href: "/saas/more-paying-customers" },
+  { icon: TrendingUp, title: "Convert more", text: "Turn the visitors and trials you already have into paying customers.", href: "/product-redesign" },
   { icon: Gauge, title: "Ship faster", text: "Give your developers one clear design system, so new features go out faster.", href: "#products" },
   { icon: BadgeCheck, title: "Stay compliant", text: "Make your product accessible and BFSG-ready before a client or a law asks for it.", href: "#products" },
 ];

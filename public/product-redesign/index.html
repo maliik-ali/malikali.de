@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Redesign for SaaS: Get More Paying Customers — Malik Ali</title>
+<link rel="canonical" href="https://malikali.de/product-redesign">
+<meta name="description" content="Turn more trials into paying customers. Redesigned landing, onboarding, pricing and cancel screens in 5–7 days. Fixed price, paid online, on time or money back.">
+<meta property="og:title" content="Product Redesign for SaaS: Get More Paying Customers — Malik Ali">
+<meta property="og:description" content="Turn more trials into paying customers. Redesigned landing, onboarding, pricing and cancel screens in 5–7 days. Fixed price, paid online, on time or money back.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://malikali.de/product-redesign">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0A0A0A}
+:root{
+  --lime:#C9F31D;--ink:#0A0A0A;--ink-2:#111111;--card:#161616;--card-2:#1D1D1D;
+  --paper:#F3F5F2;--paper-2:#E8EBE6;--paper-ink:#0D0D0D;
+  --fg:255 255 255;--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.18);
+  --muted:rgba(255,255,255,.62);--muted-2:rgba(255,255,255,.42);
+  --p-muted:rgba(13,13,13,.62);--p-line:rgba(13,13,13,.12);
+  --head:Outfit,system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --out:cubic-bezier(.22,1,.36,1);--state:cubic-bezier(.4,0,.2,1);
+  --gut:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--body);font-size:16px;line-height:1.6;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:rgba(201,243,29,.35);color:#fff}
+img,svg,canvas{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--lime);color:#000;padding:8px 14px;border-radius:999px}.skip:focus{left:8px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.num{font-variant-numeric:tabular-nums}
+
+/* grain */
+.grain{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* type */
+.label{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.label .idx{color:var(--lime)}
+.on-paper .label{color:var(--p-muted)}
+.on-paper .label::before{background:var(--paper-ink)}
+.on-paper .label .idx{color:var(--paper-ink);font-weight:700}
+.on-lime .label{color:rgba(0,0,0,.7)}.on-lime .label::before{background:#000}
+h1,h2,h3,h4{font-family:var(--head);font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,4.4rem);margin:18px 0 0}
+h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.15}
+.tone{color:var(--muted-2)}
+.on-paper .tone{color:rgba(13,13,13,.38)}
+.lime{color:var(--lime)}
+.lede{font-size:clamp(16px,1.25vw,18px);color:var(--muted);max-width:34rem;margin-top:20px}
+.on-paper .lede{color:var(--p-muted)}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.sec-head .lede{margin:0;max-width:26rem}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:6px 6px 6px 26px;border-radius:999px;font:500 15px/1 var(--head);letter-spacing:-.01em;cursor:pointer;border:0;white-space:nowrap;transition:background .25s var(--state),color .25s var(--state),transform .2s var(--state)}
+.btn:active{transform:scale(.97)}
+.btn .chip{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .35s var(--out)}
+.btn .chip svg{width:16px;height:16px}
+.btn:hover .chip{transform:rotate(-45deg)}
+.btn-lime{background:var(--lime);color:#000}.btn-lime .chip{background:#000;color:var(--lime)}
+.btn-lime:hover{background:#D9FF4A}
+.btn-dark{background:#000;color:#fff}.btn-dark .chip{background:var(--lime);color:#000}
+.btn-dark:hover{background:#1c1c1c}
+.btn-ghost{padding:0 24px;background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px var(--line-2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.on-paper .btn-ghost{background:transparent;color:var(--paper-ink);box-shadow:inset 0 0 0 1px rgba(13,13,13,.2)}
+.on-paper .btn-ghost:hover{background:rgba(13,13,13,.05)}
+.btn-sm{min-height:44px;font-size:14px;padding:4px 4px 4px 20px}.btn-sm .chip{width:36px;height:36px}
+
+/* glass material */
+.glass{background:rgba(18,18,18,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.08)}
+
+/* promo bar */
+.promo{background:var(--lime);color:#000;font:500 13px/1.3 var(--body);text-align:center;padding:9px var(--gut)}
+.promo b{font-weight:700}.promo a{text-decoration:underline;text-underline-offset:3px;font-weight:700;margin-left:8px}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:56px;z-index:100;padding:0 calc(var(--gut) + 16px);display:flex;justify-content:space-between;align-items:center;gap:12px;transition:top .4s var(--out)}
+.nav.scrolled{top:14px}
+.logo{display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:999px;font:800 20px/1 var(--head);letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--lime)}
+.links{display:flex;gap:2px;padding:6px;border-radius:999px}
+.nav .glass{background:rgba(14,14,14,.78)}
+.links a{font:500 14px/1 var(--body);color:rgba(255,255,255,.72);padding:12px 18px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+@media (max-width:980px){.links{display:none}}
+@media (max-width:560px){.nav{top:52px;padding:0 20px}.nav .btn .t{display:none}.nav .btn{padding:4px}}
+
+/* HERO */
+.hero{padding:12px;height:calc(100vh - 38px);height:calc(100dvh - 38px);min-height:640px;max-height:1000px}
+.stage{position:relative;height:100%;border-radius:32px;overflow:hidden;background:#050505;isolation:isolate}
+#ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.85) 0%,rgba(5,5,5,.35) 45%,rgba(5,5,5,0) 70%),linear-gradient(0deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,0) 45%)}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:clamp(100px,14vh,140px) clamp(24px,4vw,56px) clamp(28px,5vh,52px)}
+.hero-in .spacer{flex:1}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:5px 16px 5px 5px;border-radius:999px;font:500 13.5px/1 var(--body);color:rgba(255,255,255,.9)}
+.badge b{background:var(--lime);color:#000;font:600 12px/1 var(--head);padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+.hero-row{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:end}
+.hero h1{font-size:clamp(44px,5.9vw,96px);line-height:.95;letter-spacing:-.045em;font-weight:500}
+.hero h1 .ln{display:block}
+@media (min-width:1061px){.hero h1 .ln{white-space:nowrap}}
+.hero h1 .lime{font-weight:500}
+.hero .sub{font-size:clamp(16px,1.3vw,18.5px);color:rgba(255,255,255,.72);max-width:33rem;margin-top:26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;align-items:center;gap:14px;margin-top:32px;font-size:14px;color:rgba(255,255,255,.66)}
+.avs{display:flex}.avs span{width:34px;height:34px;border-radius:50%;margin-left:-9px;box-shadow:0 0 0 2px #050505;display:grid;place-items:center;font:600 12px/1 var(--head);color:#000}
+.avs span:first-child{margin-left:0}
+.trust b{color:#fff;font-weight:600}
+.offer{border-radius:24px;padding:22px}
+.offer .top{display:flex;justify-content:space-between;align-items:center;font:500 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.offer .top .dot{display:inline-flex;align-items:center;gap:8px;color:var(--lime)}
+.offer .top .dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,243,29,.18)}
+.offer .price{display:flex;align-items:baseline;gap:10px;margin:16px 0 2px}
+.offer .price b{font:500 52px/1 var(--head);letter-spacing:-.04em}
+.offer .price s{color:var(--muted-2);font-size:15px}
+.offer small{display:block;color:var(--muted);font-size:13px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}
+.cd div{background:rgba(0,0,0,.45);border-radius:14px;padding:10px 0 8px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.cd b{display:block;font:500 24px/1.05 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+.offer .btn{width:100%;justify-content:space-between}
+.hstep{margin:18px 0;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.hstep span{display:block;font-size:12px;color:var(--muted-2)}
+.hstep b{display:block;font:500 16px/1.3 var(--head);margin:4px 0 2px}
+.hstep small{font-size:12.5px}
+@media (max-width:1060px){.hero-row{grid-template-columns:1fr}.offer{max-width:420px}}
+@media (max-width:1060px){.hero{height:auto;max-height:none}.hero-in .spacer{flex:none;height:48px}}
+@media (max-width:560px){.hero{padding:8px}.stage{border-radius:24px}.hero .ctas .btn{width:100%;justify-content:space-between}.hero .ctas .btn-ghost{justify-content:center}}
+
+/* benefits ticker */
+.ticker{overflow:hidden;padding:22px 0;border-bottom:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .tr{display:flex;width:max-content;animation:mq 46s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:14px;padding:0 28px;font:400 clamp(18px,1.8vw,24px)/1 var(--head);letter-spacing:-.02em;color:rgba(255,255,255,.82);white-space:nowrap}
+.ticker span::after{content:"✦";color:var(--lime);font-size:.7em;margin-left:28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ticker:hover .tr{animation-play-state:paused}
+
+/* sheets */
+section{position:relative}
+.pad{padding:clamp(96px,12vw,168px) 0}
+.sheet{border-radius:48px 48px 0 0;margin-top:-48px;z-index:2}
+.on-paper{background:var(--paper);color:var(--paper-ink)}
+.on-dark{background:var(--ink)}
+.on-lime{background:var(--lime);color:#000}
+
+/* PROOF */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--p-line)}
+.stats div{padding:32px 24px 8px 0}
+.stats strong{display:block;white-space:nowrap;font:300 clamp(48px,6vw,92px)/.9 var(--head);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:14px;color:var(--p-muted);font-size:14.5px;max-width:15rem}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats div{padding-right:12px}}
+.case{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.case .c{border-radius:28px;padding:clamp(24px,3vw,40px)}
+.c-intro{grid-column:span 5;background:var(--paper-ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+.c-intro h3{font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.035em;margin-top:18px}
+.c-intro .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.c-intro .tags span{font-size:12.5px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted)}
+.c-intro .quote{font:400 18px/1.4 var(--head);color:rgba(255,255,255,.85);border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.c-intro a{color:var(--lime);font-weight:600;font-size:14.5px;display:inline-flex;gap:6px;align-items:center;margin-top:16px}
+.c-ba{grid-column:span 7;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:28px;box-shadow:0 0 0 1px var(--p-line)}
+.c-ba h4{font:500 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;color:var(--p-muted)}
+.c-ba .after h4{color:var(--paper-ink)}
+.c-ba ul{list-style:none;display:grid;gap:14px}
+.c-ba li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:var(--p-muted)}
+.c-ba .after li{color:var(--paper-ink)}
+.c-ba li::before{content:"✕";font-weight:700;color:rgba(13,13,13,.35)}
+.c-ba .after li::before{content:"";width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.c-res{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.c-res div{border-radius:24px;padding:28px;background:#fff;box-shadow:0 0 0 1px var(--p-line)}
+.c-res div:first-child{background:var(--lime);box-shadow:none}
+.c-res strong{display:block;font:300 clamp(44px,4.6vw,68px)/.9 var(--head);letter-spacing:-.05em}
+.c-res span{display:block;margin-top:12px;font-size:14px;color:var(--p-muted)}
+.c-res div:first-child span{color:rgba(0,0,0,.7)}
+@media (max-width:960px){.c-intro,.c-ba{grid-column:span 12}.c-ba{grid-template-columns:1fr}.c-res{grid-template-columns:1fr 1fr}}
+
+/* BEFORE/AFTER */
+.ba-list{display:grid;gap:clamp(64px,8vw,120px)}
+.ba{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.ba:nth-child(even){grid-template-columns:1fr 1.45fr}.ba:nth-child(even) .ba-media{order:2}
+@media (max-width:900px){.ba,.ba:nth-child(even){grid-template-columns:1fr}.ba:nth-child(even) .ba-media{order:0}}
+.ba-frame{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:#121212;--pos:50%;user-select:none;box-shadow:inset 0 0 0 1px var(--line)}
+.ba-layer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before{background:radial-gradient(120% 90% at 20% 0%,#1d1d1d,#101010);color:rgba(255,255,255,.55)}
+.ba-before .ba-ph{margin-right:50%}
+.ba-after{background:radial-gradient(120% 90% at 80% 0%,#2a3410,#141a06);color:var(--lime);clip-path:inset(0 0 0 var(--pos))}
+.ba-after .ba-ph{margin-left:50%}
+.ba-ph{font-size:13px;max-width:24ch;line-height:1.5}
+.ba-ph b{display:block;font:500 17px/1.2 var(--head);margin-bottom:6px}
+.ba-tag{position:absolute;top:16px;z-index:3;font:500 11px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;border-radius:999px}
+.ba-tag.l{left:16px}.ba-tag.r{right:16px;background:var(--lime);color:#000}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--lime);z-index:2;pointer-events:none}
+.ba-handle::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba-frame:has(.ba-range:focus-visible){outline:2px solid var(--lime);outline-offset:4px}
+.ba-text .k{font:500 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+.ba-text .k em{font-style:normal;color:var(--lime);margin-right:10px}
+.ba-text h3{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;line-height:1.05;margin:16px 0 28px}
+.ba-text dl{display:grid;grid-template-columns:84px 1fr;gap:16px 18px;border-top:1px solid var(--line);padding-top:24px}
+.ba-text dt{font:500 11px/1.9 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+.ba-text dt.r{color:var(--lime)}
+.ba-text dd{color:var(--muted);font-size:15px}
+.ba-text dd.res{color:#fff;font-weight:600}
+.ba-text a{display:inline-flex;margin-top:24px;color:var(--lime);font-weight:600;font-size:14.5px}
+.center-cta{display:flex;justify-content:center;margin-top:clamp(56px,7vw,96px)}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:start}
+@media (max-width:960px){.contact{grid-template-columns:1fr}}
+.me{display:flex;gap:16px;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--p-line)}
+.me .av{width:58px;height:58px;border-radius:50%;background:var(--paper-ink);color:var(--lime);display:grid;place-items:center;font:700 18px/1 var(--head);flex:none}
+.me b{display:block;font:600 16px/1.3 var(--head)}
+.me span{display:block;font-size:14px;color:var(--p-muted)}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;color:var(--p-muted)}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DB24B;box-shadow:0 0 0 4px rgba(61,178,75,.18)}
+form.lead{background:#fff;border-radius:32px;padding:clamp(24px,3.4vw,44px);display:grid;gap:22px;box-shadow:0 0 0 1px var(--p-line),0 30px 60px -30px rgba(13,13,13,.25)}
+fieldset{border:0;display:grid;gap:10px}
+legend{font:600 14.5px/1.3 var(--head);margin-bottom:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:18px;background:var(--paper)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border-radius:14px;font:500 14px/1.25 var(--body);color:var(--p-muted);transition:background .2s,color .2s,box-shadow .2s}
+.seg input:checked+span{background:var(--paper-ink);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--paper-ink);outline-offset:2px}
+.field{display:grid;gap:7px}
+.field label{font:600 14px/1.3 var(--head)}
+.field .opt{font-weight:400;color:var(--p-muted)}
+.field .hint{font-size:12.5px;color:var(--p-muted)}
+.field input,.field textarea{font:inherit;font-size:15px;min-height:52px;padding:14px 16px;border:0;border-radius:14px;background:var(--paper);color:var(--paper-ink);width:100%;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s,background .2s}
+.field input:focus,.field textarea:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--paper-ink)}
+.field .err{display:none;color:#C2261B;font-size:13px;font-weight:500}
+.field.invalid input{box-shadow:inset 0 0 0 1.5px #D93025}.field.invalid .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+form.lead .btn{justify-content:space-between}
+.legal{font-size:12.5px;color:var(--p-muted)}
+.success{display:none;background:#EFF9D0;color:#2C3A06;border-radius:14px;padding:16px;font-size:14.5px}
+.success.show{display:block}.success a{text-decoration:underline;font-weight:600}
+
+/* AUDIT (lime) */
+.audit-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,96px);align-items:end}
+@media (max-width:900px){.audit-grid{grid-template-columns:1fr}}
+.on-lime h2{color:#000}.on-lime .tone{color:rgba(0,0,0,.42)}
+.on-lime .lede{color:rgba(0,0,0,.72)}
+.worth{display:inline-block;font:500 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;background:#000;color:var(--lime);padding:8px 12px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.steps{list-style:none;display:grid;border-top:1.5px solid rgba(0,0,0,.85)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid rgba(0,0,0,.18);font:400 clamp(17px,1.5vw,20px)/1.35 var(--head);letter-spacing:-.01em}
+.steps li i{font:300 14px/1.9 var(--head);font-style:normal;letter-spacing:.1em;color:rgba(0,0,0,.55)}
+
+/* LADDER */
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:960px){.ladder{grid-template-columns:1fr}}
+.step{border-radius:28px;padding:32px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.step .n{font:500 12px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.step h3{font-size:24px;margin-top:18px}
+.step .pr{font:300 56px/1 var(--head);letter-spacing:-.05em;margin-top:20px}
+.step .d{color:var(--muted);font-size:14px;margin-top:8px}
+.step ul{list-style:none;display:grid;align-content:start;gap:10px;margin:24px 0 28px;font-size:15px;color:rgba(255,255,255,.82);flex:1}
+.step li{display:grid;grid-template-columns:20px 1fr;gap:8px}.step li::before{content:"✓";color:var(--lime);font-weight:700}
+.step .btn{justify-content:space-between;align-self:stretch}
+.step.hl{background:var(--lime);color:#000;box-shadow:none}
+.step.hl .n{color:rgba(0,0,0,.6)}.step.hl .d{color:rgba(0,0,0,.65)}.step.hl ul{color:#000}.step.hl li::before{color:#000}
+
+/* OFFER */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.tile{position:relative;border-radius:28px;padding:28px;background:#fff;box-shadow:0 0 0 1px var(--p-line);display:flex;flex-direction:column;min-height:240px;transition:transform .3s var(--out),box-shadow .3s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(13,13,13,.2),0 20px 40px -24px rgba(13,13,13,.3)}
+.tile .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--p-line);margin-bottom:auto}
+.tile .ic svg{width:21px;height:21px}
+.tile h3{margin-top:36px}
+.tile p{color:var(--p-muted);font-size:14.5px;margin-top:8px;max-width:32ch}
+.tile .n{position:absolute;top:28px;right:28px;font:500 12px/1 var(--head);letter-spacing:.16em;color:rgba(13,13,13,.35)}
+.t-a{grid-column:span 5}.t-b{grid-column:span 7}.t-c,.t-d,.t-e{grid-column:span 4}.t-f{grid-column:span 4}.t-g{grid-column:span 4}.t-h{grid-column:span 4}
+.tile.dark{background:var(--paper-ink);color:#fff;box-shadow:none}
+.tile.dark p{color:var(--muted)}.tile.dark .ic{box-shadow:inset 0 0 0 1px var(--line-2)}.tile.dark .n{color:var(--muted-2)}
+.tile.limey{background:var(--lime);box-shadow:none}
+.tile.limey .ic{background:#000;color:var(--lime);box-shadow:none}
+.tile.limey p{color:rgba(0,0,0,.7)}
+.tile.big h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.035em;line-height:1.05;max-width:16ch}
+@media (max-width:960px){.tile{grid-column:span 6!important}}
+@media (max-width:600px){.tile{grid-column:span 12!important;min-height:200px}}
+
+.deal{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+@media (max-width:960px){.deal{grid-template-columns:1fr}}
+.receipt{background:var(--paper-ink);color:#fff;border-radius:32px;padding:clamp(24px,3.4vw,44px)}
+.receipt .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px dashed var(--line-2)}
+.receipt .hd h3{font-size:22px}
+.receipt .hd span{font:500 11px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:#000;background:var(--lime);padding:8px 12px;border-radius:999px}
+.receipt ul{list-style:none}
+.receipt li{display:grid;grid-template-columns:1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.receipt li b{display:block;font:500 16px/1.3 var(--head);letter-spacing:-.01em}
+.receipt li small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.receipt li em{font-style:normal;font:500 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:6px}
+.receipt li .v{font:400 16px/1.3 var(--head);color:var(--muted);font-variant-numeric:tabular-nums}
+.receipt .tot{display:flex;justify-content:space-between;padding:20px 0 0;color:var(--muted)}
+.receipt .tot s{font:400 20px/1 var(--head)}
+.pay{display:flex;flex-direction:column;gap:14px}
+.price-card{background:var(--lime);border-radius:32px;padding:clamp(24px,3.4vw,40px);color:#000;display:flex;flex-direction:column}
+.promise{flex:1;background:#fff;border-radius:32px;padding:clamp(24px,3vw,36px);box-shadow:0 0 0 1px var(--p-line);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.promise .label{color:var(--p-muted)}.promise .label::before{background:var(--paper-ink)}
+.promise ul{list-style:none;display:grid}
+.promise li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--p-line);font:500 16px/1.3 var(--head)}
+.promise li:first-child{border-top:0}
+.promise li small{display:block;font:400 13.5px/1.4 var(--body);color:var(--p-muted);margin-top:2px}
+.promise svg{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--paper-ink);color:var(--lime)}
+.price-card .t{font:500 12px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:rgba(0,0,0,.6)}
+.price-card .p{font:300 clamp(72px,8vw,120px)/.9 var(--head);letter-spacing:-.06em;margin:22px 0 10px}
+.price-card .s{color:rgba(0,0,0,.72);font-size:15px}
+.price-card .btn{justify-content:space-between;align-self:stretch}
+.price-card .meta{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0 28px;font-size:13.5px;color:rgba(0,0,0,.75)}
+.price-card .meta span::before{content:"✓ ";font-weight:700}
+.guar{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,3vw,44px);align-items:center;background:#fff;border-radius:32px;padding:clamp(24px,3.4vw,44px);margin-top:14px;box-shadow:0 0 0 1px var(--p-line)}
+@media (max-width:700px){.guar{grid-template-columns:1fr}}
+.seal{position:relative;width:150px;height:150px}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.seal svg text{font:600 11.5px var(--head);letter-spacing:.24em;text-transform:uppercase;fill:var(--paper-ink)}
+.seal .core{position:absolute;inset:30px;border-radius:50%;background:var(--paper-ink);color:var(--lime);display:grid;place-items:center;text-align:center;font:500 26px/1 var(--head);letter-spacing:-.03em}
+.seal .core small{display:block;font-size:10px;letter-spacing:.18em;color:#fff;margin-top:4px;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.guar h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+.guar ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;counter-reset:g}
+@media (max-width:860px){.guar ol{grid-template-columns:1fr}}
+.guar li{counter-increment:g;font-size:14.5px;color:var(--p-muted);padding-top:16px;border-top:1px solid var(--p-line)}
+.guar li::before{content:"0" counter(g);display:block;font:500 12px/1 var(--head);letter-spacing:.16em;color:var(--paper-ink);margin-bottom:10px}
+.guar li b{display:block;color:var(--paper-ink);font:600 16px/1.3 var(--head);margin-bottom:6px}
+.guar .zero{margin-top:20px;font:500 15px/1.4 var(--head);color:var(--paper-ink)}
+
+/* ONE POINT OF CONTACT: opposing marquees */
+.duo{overflow:hidden;display:grid;gap:12px;margin-top:clamp(40px,5vw,64px);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.duo .tr{display:flex;gap:12px;width:max-content;animation:mq 50s linear infinite}
+.duo .tr.rev{animation-direction:reverse;animation-duration:58s}
+.pillw{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;border-radius:999px;font:400 clamp(18px,2vw,28px)/1 var(--head);letter-spacing:-.025em;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line-2);color:rgba(255,255,255,.86)}
+.pillw.hl{background:var(--lime);color:#000;box-shadow:none}
+.duo:hover .tr{animation-play-state:paused}
+
+/* PAIN */
+.manifesto{font:400 clamp(30px,4.4vw,64px)/1.08 var(--head);letter-spacing:-.04em;max-width:22ch}
+.manifesto .w{opacity:.16;transition:opacity .25s linear}
+.manifesto .w.on{opacity:1}
+.manifesto .w.l.on{color:var(--lime)}
+.pains{margin-top:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+.pain{display:grid;grid-template-columns:120px 1fr 1.1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pain .i{font:300 clamp(40px,4vw,56px)/1 var(--head);letter-spacing:-.04em;color:var(--lime)}
+.pain h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em}
+.pain p{color:var(--muted);font-size:15.5px}
+@media (max-width:860px){.pain{grid-template-columns:1fr;gap:10px}}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(48px,6vw,80px)}
+@media (max-width:860px){.fit{grid-template-columns:1fr}}
+.fit > div{border-radius:28px;padding:clamp(24px,3vw,36px);background:var(--card)}
+.fit .yes{background:var(--lime);color:#000}
+.fit h3{font-size:22px}
+.fit ul{list-style:none;display:grid;gap:12px;margin-top:20px;font-size:15px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.fit .yes li::before{content:"✓";font-weight:800}
+.fit .no li{color:var(--muted)}
+.fit .no li::before{content:"✕";color:#FF6B5E;font-weight:800}
+
+/* CALC */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.calc-in{border-radius:32px;padding:clamp(24px,3.4vw,44px);background:#fff;box-shadow:0 0 0 1px var(--p-line);display:grid;gap:22px;align-content:start}
+.sfx{position:relative}.sfx input{padding-right:52px}
+.sfx i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--p-muted);font-weight:600}
+.calc-out{border-radius:32px;padding:clamp(24px,3.4vw,44px);background:var(--paper-ink);color:#fff;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.calc-out::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(closest-side,rgba(201,243,29,.18),transparent);pointer-events:none}
+.calc-out > *{position:relative}
+.calc-out .t{color:var(--muted);font-size:14.5px}
+.calc-out .big{font:300 clamp(56px,7vw,104px)/.9 var(--head);letter-spacing:-.055em;color:var(--lime);font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:20px;overflow:hidden}
+.grid2 div{background:#141414;padding:18px}
+.grid2 small{display:block;color:var(--muted-2);font-size:12.5px}
+.grid2 b{display:block;font:500 22px/1.2 var(--head);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.calc-out .fine{font-size:12.5px;color:var(--muted-2)}
+.calc-out .btn{align-self:flex-start;margin-top:auto}
+
+/* PROCESS: stacking cards */
+.stack{display:grid;gap:24px}
+.pcard{position:sticky;top:110px;display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:end;min-height:340px;border-radius:32px;padding:clamp(28px,4vw,52px);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transform-origin:top center}
+.pcard:nth-child(2){top:134px;background:var(--card-2)}
+.pcard:nth-child(3){top:158px;background:var(--lime);color:#000;box-shadow:none}
+.pcard .day{font:500 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+.pcard:nth-child(3) .day{color:rgba(0,0,0,.6)}
+.pcard h3{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.045em;line-height:.95;margin-top:18px}
+.pcard p{color:var(--muted);font-size:16.5px;max-width:30rem}
+.pcard:nth-child(3) p{color:rgba(0,0,0,.72)}
+.pcard .no{font:300 clamp(80px,10vw,150px)/.8 var(--head);letter-spacing:-.06em;color:rgba(255,255,255,.08);text-align:right;margin-bottom:14px}
+.pcard:nth-child(3) .no{color:rgba(0,0,0,.14)}
+@media (max-width:760px){.pcard{grid-template-columns:1fr;position:relative;top:auto!important;min-height:0}.pcard .no{display:none}}
+.effort{margin-top:40px;text-align:center;color:var(--muted);font-size:15.5px}
+.effort b{color:#fff;font-weight:600}
+
+/* WHY */
+.why{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.w-head{grid-column:span 12}
+.w-item{grid-column:span 3;background:#fff;border-radius:28px;padding:28px;box-shadow:0 0 0 1px var(--p-line);min-height:260px;display:flex;flex-direction:column}
+.w-item svg{width:26px;height:26px;margin-bottom:auto}
+.w-item h3{font-size:20px;margin-top:40px}
+.w-item p{color:var(--p-muted);font-size:14.5px;margin-top:8px}
+.creds{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper-ink);color:#fff;border-radius:28px;overflow:hidden}
+.creds div{padding:30px 28px;border-left:1px solid var(--line)}
+.creds div:first-child{border-left:0}
+.creds strong{display:block;font:400 clamp(26px,2.6vw,36px)/1 var(--head);letter-spacing:-.035em}
+.creds strong i{font-style:normal;color:var(--lime)}
+.creds span{display:block;color:var(--muted);font-size:13.5px;margin-top:10px}
+@media (max-width:960px){.w-item{grid-column:span 6}.creds{grid-template-columns:1fr 1fr}.creds div:nth-child(3){border-left:0}.creds div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.w-item{grid-column:span 12;min-height:0}}
+
+/* TESTIMONIALS */
+.feature-q{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,48px);align-items:start}
+.feature-q .mk{font:500 clamp(100px,12vw,180px)/.7 var(--head);color:var(--lime)}
+.feature-q blockquote p{font:400 clamp(30px,4.2vw,60px)/1.06 var(--head);letter-spacing:-.04em;max-width:20ch}
+.feature-q .stars{display:flex;gap:3px;color:var(--lime);margin-top:32px}.stars svg{width:18px;height:18px}
+.feature-q figcaption{margin-top:16px;color:var(--muted);font-size:15px}
+.feature-q figcaption b{color:#fff;font-weight:600}
+.feature-q .ctx{color:var(--muted);font-size:16px;max-width:36rem;margin-top:20px}
+.tq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(56px,7vw,96px)}
+@media (max-width:760px){.tq{grid-template-columns:1fr}.feature-q{grid-template-columns:1fr}}
+.tq figure{border-radius:28px;padding:32px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);border:0;display:flex;flex-direction:column;gap:16px;min-height:240px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px)}
+.tq .note{align-self:flex-start;font:500 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#000;background:var(--lime);padding:7px 10px;border-radius:999px}
+.tq p{color:var(--muted);font-size:16px}
+.tq figcaption{margin-top:auto;color:#fff;font-weight:600;font-size:14.5px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,96px);align-items:start}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr}}
+.faq-grid .side{position:sticky;top:120px}
+.faq{border-top:1px solid var(--p-line)}
+details{border-bottom:1px solid var(--p-line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font:500 clamp(18px,1.6vw,22px)/1.3 var(--head);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(13,13,13,.2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D0D0D' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .35s var(--out),background-color .2s}
+details[open] summary::after{transform:rotate(45deg);background-color:var(--lime);box-shadow:none}
+details p{padding:0 64px 26px 0;color:var(--p-muted);font-size:15.5px}
+
+/* FINAL */
+.final{text-align:center;overflow:hidden}
+.final .glow{position:absolute;left:50%;top:-30%;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,243,29,.16),transparent);pointer-events:none}
+.final h2{font-size:clamp(48px,8.6vw,140px);line-height:.9;letter-spacing:-.055em;max-width:12ch;margin:22px auto 0}
+.final .lede{margin:28px auto 0;text-align:center}
+.final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.portrait{aspect-ratio:4/5;border-radius:32px;position:relative;overflow:hidden;background:#101010;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.portrait canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.portrait .mono{position:absolute;top:28px;left:28px;font:800 clamp(80px,10vw,140px)/.8 var(--head);letter-spacing:-.05em;color:var(--lime)}
+.portrait .cap{position:relative;font-size:14px;color:var(--muted)}
+.portrait .cap b{display:block;font:500 26px/1.1 var(--head);letter-spacing:-.03em;color:#fff}
+.portrait .ph{position:absolute;top:28px;right:28px;font:500 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#000;background:var(--lime);padding:7px 10px;border-radius:999px}
+.facts{list-style:none;display:grid;gap:14px;margin-top:32px;border-top:1px solid var(--line);padding-top:28px}
+.facts li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:rgba(255,255,255,.82);font-size:15px}
+.facts li::before{content:"✦";color:var(--lime)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-area-inset-bottom));overflow:hidden}
+.mega{font:800 clamp(90px,25vw,400px)/.78 var(--head);letter-spacing:-.07em;color:#fff;white-space:nowrap;margin-left:-.04em}
+.mega i{font-style:normal;color:var(--lime)}
+.foot-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;color:var(--muted);font-size:14px}
+.foot-row a:hover{color:var(--lime)}
+.foot-row nav{display:flex;gap:24px;flex-wrap:wrap}
+
+/* STICKY DOCK */
+.dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:110;transform:translate(-50%,140%);transition:transform .5s var(--out);display:flex;align-items:center;gap:18px;padding:6px 6px 6px 22px;border-radius:999px;width:max-content;max-width:calc(100vw - 24px)}
+.dock.show{transform:translate(-50%,0)}
+.dock .t{font-size:13.5px;line-height:1.3}
+.dock .t b{display:block;font:600 14.5px/1.2 var(--head)}
+.dock .t span{color:var(--muted)}
+@media (max-width:560px){.dock .t span{display:none}.dock{gap:12px;padding-left:16px}}
+
+/* gallery strip */
+.gallery{padding:clamp(40px,5vw,72px) 0 0;overflow:hidden}
+.gtrack{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.gallery:hover .gtrack{animation-play-state:paused}
+.dev{flex:none;width:380px;height:240px;border-radius:20px;background:#141414;box-shadow:inset 0 0 0 1px var(--line);padding:12px;display:flex;flex-direction:column;gap:10px}
+.dev.ph{width:130px;border-radius:24px;padding:12px 9px}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#2c2c2c}
+.scr{flex:1;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bar{height:8px;border-radius:4px;background:currentColor;opacity:.7}
+.bar.s{width:38%}.bar.m{width:62%}.bar.l{width:84%}
+.blk{flex:1;border-radius:6px;background:currentColor;opacity:.14}
+.rw{display:flex;gap:6px;flex:1}
+.bt{width:64px;height:16px;border-radius:999px;background:currentColor}
+
+/* motion */
+.rise{opacity:0;transform:translateY(24px);filter:blur(10px);animation:rise .9s var(--out) forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--out),transform .8s var(--out)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.rv{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .ticker .tr,.duo .tr,.gtrack,.seal svg{animation:none!important}
+  .manifesto .w{opacity:1}
+}
+
+.ladder.l4{grid-template-columns:repeat(4,1fr)}
+.ladder.l4 .step{padding:28px}
+.ladder.l4 .step h3{font-size:21px;min-height:2.6em}
+.ladder.l4 .step .pr{font-size:44px}
+@media (max-width:1180px){.ladder.l4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.ladder.l4{grid-template-columns:1fr}.ladder.l4 .step h3{min-height:0}}
+.seg.many{grid-template-columns:1fr 1fr}
+.seg.many label:first-child{grid-column:1/-1}
+.stats strong svg.st{width:.5em;height:.5em;margin-left:4px;transform:translateY(-.35em);fill:currentColor;stroke:none}
+.step.here{outline:2px solid var(--lime);outline-offset:-2px}
+.note-pay{margin-top:14px;font-size:13.5px;color:var(--p-muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></symbol>
+</svg>
+
+<div class="promo" role="region" aria-label="Current offer"><b>Fixed price, paid online, no sales calls:</b> pick your result and get your redesigned screens in 5–7 days.<a href="#results">Choose your result</a></div>
+<header class="nav" id="nav">
+  <a href="/" class="logo glass rise" style="animation-delay:.05s" aria-label="Malik Ali, home">MALIK<i>.</i></a>
+  <nav class="links glass rise" style="animation-delay:.12s" aria-label="Main">
+    <a href="#offer">What you get</a><a href="#before-after">Work</a><a href="#process">Process</a><a href="#guarantee">Guarantee</a><a href="#faq">FAQ</a><a href="/#products">All products</a>
+  </nav>
+  <a href="#order" class="btn btn-lime btn-sm rise" style="animation-delay:.19s"><span class="t">Choose result</span><span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="stage">
+    <canvas id="ribbon" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="spacer"></div>
+      <div class="hero-row">
+        <div>
+          <p class="badge glass rise" style="animation-delay:.3s"><b>Product Redesign</b>For SaaS founders</p>
+          <h1 id="hero-h" style="margin-top:26px">
+            <span class="ln rise" style="animation-delay:0.42s">Turn more trials into</span>
+            <span class="ln rise" style="animation-delay:0.52s">paying customers.</span>
+            <span class="ln lime rise" style="animation-delay:0.62s">Redesigned in days.</span>
+            </h1>
+          <p class="sub rise" style="animation-delay:.76s">Pick the result you need most, or all four. I redesign the screens that decide whether visitors sign up, trials pay, users upgrade and customers stay. Fixed price, paid online, no sales calls.</p>
+          <div class="ctas rise" style="animation-delay:.88s">
+            <a href="#results" class="btn btn-lime">Choose my result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            <a href="#offer" class="btn btn-ghost">See what's included</a>
+          </div>
+          <div class="trust rise" style="animation-delay:1s">
+            <div class="avs" aria-hidden="true"><span style="background:#C9F31D">A</span><span style="background:#F3F5F2">M</span><span style="background:#9FB0FF">T</span></div>
+            <span><b>+15%</b> conversion in my EdTech redesign · <b>132+</b> projects · <b>5.0★</b> client rating</span>
+          </div>
+        </div>
+        <aside class="offer glass rise" style="animation-delay:1.05s" aria-labelledby="offer-t">
+          <div class="top"><span id="offer-t">Product Redesign</span><span class="dot">Pay online</span></div>
+          <div class="price"><b>€3,490</b></div>
+          <small>All 4 results together · you save €970 · No VAT charged (§19 UStG)</small>
+          <div class="hstep"><span>Need just one result?</span><b>From €690 · 5–7 days each</b><small>Sign-ups, trials, upgrades or cancellations</small></div>
+          <a href="#results" class="btn btn-lime btn-sm">Choose my result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="What you get">
+  <div class="tr">
+    <span>More sign-ups from your landing page</span><span>More trials become paying customers</span><span>Self-serve upgrades without sales calls</span><span>Fewer cancellations</span><span>Developer-ready handoff</span><span>On time or money back</span>
+    <span aria-hidden="true">More sign-ups from your landing page</span><span aria-hidden="true">More trials become paying customers</span><span aria-hidden="true">Self-serve upgrades without sales calls</span><span aria-hidden="true">Fewer cancellations</span><span aria-hidden="true">Developer-ready handoff</span><span aria-hidden="true">On time or money back</span>
+  </div>
+</div>
+
+<div class="gallery on-dark" aria-hidden="true"><div class="gtrack" id="gtrack"></div></div>
+
+<div class="on-dark" style="height:clamp(96px,10vw,140px)"></div>
+
+<!-- PROOF -->
+<section class="sheet on-paper pad" aria-labelledby="results-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">01</span> Proof</span><h2 id="results-h">Real redesigns. <span class="tone">Measurable results.</span></h2></div>
+      <p class="lede">I take SaaS products that work but don't sell, and make them clear, trustworthy and easy to buy.</p>
+    </div>
+    <div class="stats rv">
+      <div><strong data-count="15" data-suf="%">+15%</strong><span>conversion rate after my EdTech redesign</span></div>
+      <div><strong data-count="132" data-suf="+">132+</strong><span>digital products designed</span></div>
+      <div><strong>5.0<svg class="st" aria-hidden="true"><use href="#i-star"/></svg></strong><span>client rating</span></div>
+      <div><strong data-count="10" data-suf="+">10+</strong><span>years designing SaaS and web products</span></div>
+    </div>
+
+    <article class="case" aria-labelledby="case-h">
+      <div class="c c-intro rv">
+        <div>
+          <span class="label" style="color:var(--muted)">Case study</span>
+          <h3 id="case-h">EdTech platform with 1M+ users</h3>
+          <div class="tags"><span>Award-winning German EdTech</span><span>Web platform</span><span>UX/UI redesign</span></div>
+        </div>
+        <div>
+          <p class="quote">The content was never the problem. The presentation was.</p>
+          <a href="/mtb">Read the full case study →</a>
+        </div>
+      </div>
+      <div class="c c-ba rv">
+        <div><h4>Before</h4><ul><li>Users left within the first few minutes</li><li>Complex content was hard to read and follow</li><li>Intrusive ads and popups hurt focus and trust</li><li>Navigation made content hard to find</li></ul></div>
+        <div class="after"><h4>After the redesign</h4><ul><li>Readability-first layout with clear hierarchy</li><li>Popups removed, ads reduced, distraction-free reading</li><li>Clear categories and simpler navigation</li><li>New ad-free premium option that opened a revenue stream</li></ul></div>
+      </div>
+      <div class="c-res rv">
+        <div><strong>−30%</strong><span>bounce rate</span></div>
+        <div><strong>+15%</strong><span>conversion rate</span></div>
+        <div><strong>90%</strong><span>positive usability feedback</span></div>
+        <div><strong>1M+</strong><span>platform users</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="on-dark pad" aria-labelledby="pain-h">
+  <div class="wrap">
+    <span class="label rv"><span class="idx">02</span> Sound familiar?</span>
+    <h2 id="pain-h" class="manifesto" style="margin-top:24px" data-words>Your SaaS works. It just <span class="l">doesn't convert.</span> Visitors leave, trials go quiet and customers cancel.</h2>
+    <div class="pains">
+      <article class="pain rv"><div class="i">01</div><h3>Trials sign up, poke around, and leave</h3><p>They never reach the moment where your product clicks, so the trial ends without a payment.</p></article><article class="pain rv"><div class="i">02</div><h3>Your pricing page gets visits, not upgrades</h3><p>Plans are hard to compare and the next step isn't clear, so people wait for a sales call that never happens.</p></article><article class="pain rv"><div class="i">03</div><h3>Customers cancel with one click</h3><p>No reason asked, no pause, no better plan offered. Revenue you could have kept walks out the door.</p></article>
+    </div>
+    <div class="fit">
+      <div class="yes rv"><h3>This is for you if…</h3><ul><li>You run a SaaS with real sign-ups or paying users</li><li>Your trial-to-paid, upgrade or churn numbers worry you</li><li>You have developers (in-house or agency) to build the new screens</li><li>You want results in days, not a 6-month agency project</li></ul></div>
+      <div class="no rv"><h3>It's not for you if…</h3><ul><li>You don't have a live product yet</li><li>You want the cheapest possible designer</li><li>You need your whole product rebuilt from scratch</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sheet on-dark pad" id="results" aria-labelledby="res-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">03</span> Choose your result</span><h2 id="res-h">Pick the result you need most. <span class="tone">Or take all four and save €970.</span></h2></div>
+      <p class="lede">Each result is its own redesign with a fixed price. 2–3 results get 10% off, and all four together cost €3,490 instead of €4,460.</p>
+    </div>
+    <div class="ladder l4">
+      <article class="step rv"><span class="n">Result 1</span><h3>More Sign-ups</h3><div class="pr">€1,290</div><p class="d">7 days · fixed price</p><ul><li>More visitors sign up or book a demo</li><li>Landing page: hero, value proposition, features, social proof, CTA</li><li>Figma file + clickable prototype</li><li>1 revision round</li></ul><a href="#order" data-goal="More Sign-ups (€1,290)" class="btn btn-ghost btn-sm">Choose this result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+      <article class="step rv"><span class="n">Result 2</span><h3>More Trials Become Customers</h3><div class="pr">€1,490</div><p class="d">7 days · fixed price</p><ul><li>New users reach their “aha” moment faster</li><li>Sign-up, welcome, setup and first-value screens (up to 5)</li><li>Figma file + clickable prototype</li><li>1 revision round</li></ul><a href="#order" data-goal="More Trials Become Customers (€1,490)" class="btn btn-ghost btn-sm">Choose this result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+      <article class="step rv"><span class="n">Result 3</span><h3>More Self-Serve Upgrades</h3><div class="pr">€990</div><p class="d">5 days · fixed price</p><ul><li>Users upgrade without a sales call</li><li>Pricing page, in-app upgrade modal and checkout</li><li>Figma file + clickable prototype</li><li>1 revision round</li></ul><a href="#order" data-goal="More Self-Serve Upgrades (€990)" class="btn btn-ghost btn-sm">Choose this result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+      <article class="step rv"><span class="n">Result 4</span><h3>Fewer Cancellations</h3><div class="pr">€690</div><p class="d">5 days · fixed price</p><ul><li>Customers stay, pause or downgrade instead of leaving</li><li>Cancel reasons, pause option, save offer, confirmation</li><li>Figma file + clickable prototype</li><li>1 revision round</li></ul><a href="#order" data-goal="Fewer Cancellations (€690)" class="btn btn-ghost btn-sm">Choose this result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+      </div>
+    <div class="center-cta rv"><a href="#order" class="btn btn-lime" data-goal="All four results (€3,490)">Order all four results · €3,490<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="sheet on-paper pad" id="offer" aria-labelledby="pkg-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">04</span> What you get</span><h2 id="pkg-h">Everything you need to convert more users. <span class="tone">One fixed price.</span></h2></div>
+      <p class="lede">Every result comes with the same complete package, so your team can build it straight away: no guesswork, no delays, no developer friction.</p>
+    </div>
+    <div class="bento">
+      <article class="tile dark big t-a rv"><span class="n">01</span><div class="ic"><svg aria-hidden="true"><use href="#i-pen"/></svg></div><h3>Redesigned screens in Figma</h3><p>The screens for the results you choose, built on your product and brand.</p></article>
+      <article class="tile limey big t-b rv"><span class="n">02</span><div class="ic"><svg aria-hidden="true"><use href="#i-trend"/></svg></div><h3>Conversion-first UX</h3><p>Every change is tied to a conversion problem, not to taste.</p></article>
+      <article class="tile t-c rv"><span class="n">03</span><div class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>Mobile + desktop</h3><p>Every screen designed for phone and desktop.</p></article>
+      <article class="tile t-d rv"><span class="n">04</span><div class="ic"><svg aria-hidden="true"><use href="#i-play"/></svg></div><h3>Clickable prototype</h3><p>Click through it, share it with your team, test it with users.</p></article>
+      <article class="tile t-e rv"><span class="n">05</span><div class="ic"><svg aria-hidden="true"><use href="#i-search"/></svg></div><h3>UX notes for every change</h3><p>Why it changed, and which problem it solves.</p></article>
+      <article class="tile t-f rv"><span class="n">06</span><div class="ic"><svg aria-hidden="true"><use href="#i-play"/></svg></div><h3>10-minute video walkthrough</h3><p>Recorded, so nobody needs a meeting.</p></article>
+      <article class="tile t-g rv"><span class="n">07</span><div class="ic"><svg aria-hidden="true"><use href="#i-file"/></svg></div><h3>Conversion copy</h3><p>Headlines, CTAs and microcopy rewritten to be clear and persuasive.</p></article>
+      <article class="tile t-h rv"><span class="n">08</span><div class="ic"><svg aria-hidden="true"><use href="#i-code"/></svg></div><h3>Developer-ready handoff</h3><p>Specs, states and assets your team can build today.</p></article>
+      </div>
+
+    <div class="deal">
+      <div class="receipt rv" aria-labelledby="stack-h">
+        <div class="hd"><h3 id="stack-h">Here's everything you get</h3><span>Fixed scope</span></div>
+        <ul>
+          <li><div><b>More Sign-ups</b><small>Landing page redesign</small></div><span class="v">€1,290</span></li>
+          <li><div><b>More Trials Become Customers</b><small>Onboarding redesign</small></div><span class="v">€1,490</span></li>
+          <li><div><b>More Self-Serve Upgrades</b><small>Pricing and checkout redesign</small></div><span class="v">€990</span></li>
+          <li><div><b>Fewer Cancellations</b><small>Cancel flow redesign</small></div><span class="v">€690</span></li>
+          <li><div><em>Bonus</em><b>Quick-Wins list</b><small>10 fixes your team can ship this week</small></div><span class="v">€290</span></li>
+          <li><div><b>Figma file, prototype and video walkthrough</b><small>Everything you need to build and share it</small></div><span class="v">Included</span></li>
+          <li><div><b>1 revision round</b><small>Change what doesn't feel right</small></div><span class="v">Included</span></li>
+          </ul>
+        <div class="tot"><span>Your price</span><span style="color:#fff;font:500 20px/1 var(--head)">€3,490 fixed</span></div>
+      </div>
+      <div class="pay">
+        <div class="price-card rv">
+          <span class="t">Fixed price</span>
+          <div class="p">€3,490</div>
+          <p class="s">All four results, fixed price, in writing. No hourly billing. You save €970 compared to buying each result separately.</p>
+          <div class="meta"><span>5–7 days per result</span><span>Pay online</span><span>On time or money back</span></div>
+          <a href="#order" class="btn btn-dark">Order all four results<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <p class="note-pay">No payment now. I confirm your order and send a secure payment link within 24 hours. No VAT charged (§19 UStG).</p>
+        </div>
+        <div class="promise rv"><span class="label">Included with every order</span><ul><li><svg aria-hidden="true"><use href="#i-shield"/></svg><div>On time or it's free<small>Full refund if your screens are late</small></div></li><li><svg aria-hidden="true"><use href="#i-key"/></svg><div>You own every file<small>Figma, prototype and assets, no subscription</small></div></li><li><svg aria-hidden="true"><use href="#i-file"/></svg><div>No sales calls<small>Everything runs online, in writing</small></div></li></ul></div>
+      </div>
+    </div>
+
+    <div class="guar rv" id="guarantee">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#circ" textLength="386" lengthAdjust="spacing">On time or it's free · 100% money-back · </textPath></text></svg>
+        <div class="core"><div>100%<small>Refund</small></div></div>
+      </div>
+      <div>
+        <h3>The "On Time or It's Free" Guarantee</h3>
+        <ol>
+          <li><b>Delivered on time, or you get every cent back.</b>If your screens aren't delivered within the promised working days after your intake form is complete, you get a full refund.</li><li><b>One revision round is always included.</b>Tell me what doesn't feel right and I revise it, so the result is something you are happy to hand to your developers.</li>
+        </ol>
+        <p class="zero">You take zero risk on timing. I take all of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="sheet on-dark pad" id="before-after" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">05</span> Before &amp; after</span><h2 id="ba-h">Same product. <span class="tone">A completely different first impression.</span></h2></div>
+      <p class="lede">Users judge your product in seconds. Drag each slider to see what a redesign changes.</p>
+    </div>
+    <div class="ba-list">
+      <article class="ba rv">
+        <div class="ba-media"><div class="ba-frame">
+          <!-- Replace each placeholder div with: <img src="your-before.png" alt="..."> -->
+          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old content page<br>(16:10, e.g. 1600×1000)</div></div>
+          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>Redesigned content page<br>(16:10, e.g. 1600×1000)</div></div>
+          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
+          <div class="ba-handle" aria-hidden="true"></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From cluttered pages to focused learning">
+        </div></div>
+        <div class="ba-text">
+          <span class="k"><em>01 / 03</em>EdTech platform · 1M+ users</span>
+          <h3>From cluttered pages to focused learning</h3>
+          <dl><dt>Before</dt><dd>Dense, hard-to-read pages buried under ads and popups. Students gave up within minutes.</dd>
+          <dt>After</dt><dd>A calm, readability-first layout with clear hierarchy, simple navigation and no popups.</dd>
+          <dt class="r">Result</dt><dd class="res">30% lower bounce rate and a 15% higher conversion rate.</dd></dl>
+          <a href="/mtb">Read the case study →</a>
+        </div>
+      </article>
+      <article class="ba rv">
+        <div class="ba-media"><div class="ba-frame">
+          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old dashboard / tools view<br>(16:10, e.g. 1600×1000)</div></div>
+          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>New guided learning path<br>(16:10, e.g. 1600×1000)</div></div>
+          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
+          <div class="ba-handle" aria-hidden="true"></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From scattered tools to one guided journey">
+        </div></div>
+        <div class="ba-text">
+          <span class="k"><em>02 / 03</em>AI learning platform · web + mobile</span>
+          <h3>From scattered tools to one guided journey</h3>
+          <dl><dt>Before</dt><dd>Notes, flashcards and tutoring lived in separate places. Learning felt fragmented and hard to stick with.</dd>
+          <dt>After</dt><dd>One guided learning path with personalised onboarding and clear workflows for every study task.</dd>
+          <dt class="r">Result</dt><dd class="res">5,000 users within 90 days of the MVP launch, and 85% of students satisfied.</dd></dl>
+          <a href="/aip">Read the case study →</a>
+        </div>
+      </article>
+      <article class="ba rv">
+        <div class="ba-media"><div class="ba-frame">
+          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old onboarding screen<br>(16:10, e.g. 1600×1000)</div></div>
+          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>Redesigned onboarding<br>(16:10, e.g. 1600×1000)</div></div>
+          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
+          <div class="ba-handle" aria-hidden="true"></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From where do I start to first value in minutes">
+        </div></div>
+        <div class="ba-text">
+          <span class="k"><em>03 / 03</em>B2B SaaS · onboarding</span>
+          <h3>From "Where do I start?" to first value in minutes</h3>
+          <dl><dt>Before</dt><dd>[Placeholder: describe the old onboarding, e.g. an empty dashboard and a 12-field setup form that new trials abandoned.]</dd>
+          <dt>After</dt><dd>[Placeholder: describe the redesign, e.g. a 3-step guided setup with sample data, so users see value on day one.]</dd>
+          <dt class="r">Result</dt><dd class="res">[Placeholder: add the real result, e.g. activation or trial-to-paid change.]</dd></dl>
+        </div>
+      </article>
+    </div>
+    <div class="center-cta rv"><a href="#order" class="btn btn-lime">See what your "after" could look like<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sheet on-lime pad" id="how" aria-labelledby="how-h">
+  <div class="wrap audit-grid">
+    <div class="rv">
+      <span class="label"><span class="idx" style="color:#000">06</span> How buying works</span>
+      <h2 id="how-h">Choose, order, get your screens. <span class="tone">No calls needed.</span></h2>
+      <p class="lede">The whole process runs online. You spend about 10 minutes on a form and one review. I handle the rest.</p>
+      <div style="margin-top:32px"><a href="#order" class="btn btn-dark">Order all four results<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    </div>
+    <ol class="steps rv"><li><i>01</i>Choose your result and send your order below. You get an invoice and a secure payment link within 24 hours.</li><li><i>02</i>Fill a short intake form: product link, test login, your numbers and goals. About 10 minutes.</li><li><i>03</i>Get your screens in 5–7 working days: Figma file, clickable prototype and video walkthrough.</li><li><i>04</i>Review, request one revision round, then hand everything to your developers.</li></ol>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sheet on-dark pad" id="process" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">07</span> Timeline</span><h2 id="proc-h">From order to <span class="tone">redesigned screens.</span></h2></div>
+      <p class="lede">5–7 working days per result. The clock starts when your intake form is complete.</p>
+    </div>
+    <div class="stack">
+      <article class="pcard"><div><span class="day">Day 1–2</span><h3>Intake &<br>analysis</h3></div><div><div class="no">01</div><p>I study your product, your numbers and your goals, then send the first direction for your key screen.</p></div></article>
+      <article class="pcard"><div><span class="day">Day 3–5</span><h3>Redesign &<br>prototype</h3></div><div><div class="no">02</div><p>All screens for your result are redesigned for desktop and mobile and linked into a clickable prototype.</p></div></article>
+      <article class="pcard"><div><span class="day">Day 6–7</span><h3>Review &<br>handoff</h3></div><div><div class="no">03</div><p>You review, I revise once, and your developers get specs, states and assets they can build from.</p></div></article>
+      </div>
+    <p class="effort rv">Your effort: <b>a 10-minute intake form and one review.</b> I handle the rest.</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sheet on-paper pad" id="calculator" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">08</span> Lost revenue calculator</span><h2 id="calc-h">What is a confusing product <span class="tone">costing you every month?</span></h2></div>
+      <p class="lede">Enter your own numbers. The calculation uses a conservative +15% lift, the result of my EdTech case study.</p>
+    </div>
+    <div class="calc">
+      <form class="calc-in rv" id="calc-form" aria-describedby="calc-note" onsubmit="return false">
+        <div class="field"><label for="c-trials">New trials or sign-ups per month</label><input id="c-trials" type="number" inputmode="numeric" min="0" step="1" value="400"></div>
+        <div class="field"><label for="c-rate">Trial-to-paid conversion rate</label><div class="sfx"><input id="c-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="8"><i>%</i></div></div>
+        <div class="field"><label for="c-arpa">Average revenue per customer, per month</label><div class="sfx"><input id="c-arpa" type="number" inputmode="decimal" min="0" step="1" value="99"><i>€</i></div></div>
+        <div class="field"><label for="c-life">Average customer lifetime</label><div class="sfx"><input id="c-life" type="number" inputmode="numeric" min="1" step="1" value="18"><i>mo</i></div><span class="hint" id="calc-note">Not sure? Use your best estimate. You can change any number.</span></div>
+      </form>
+      <div class="calc-out rv" aria-live="polite">
+        <span class="t">Revenue you're leaving on the table every month*</span>
+        <div class="big" id="r-lost">€0</div>
+        <div class="grid2">
+          <div><small>Extra paying customers / month</small><b id="r-cust">0</b></div>
+          <div><small>Extra lifetime revenue / year</small><b id="r-year">€0</b></div>
+          <div><small>This redesign pays for itself after</small><b id="r-pay">–</b></div>
+          <div><small>At a +30% lift</small><b id="r-avg">€0</b></div>
+        </div>
+        <span class="fine">*Lifetime value of the extra customers you'd win each month at +15% conversion. An estimate, not a promise.</span>
+        <a href="#results" class="btn btn-lime">Choose my result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sheet on-paper pad" id="why" aria-labelledby="why-h">
+  <div class="wrap why">
+    <div class="w-head sec-head rv" style="margin-bottom:clamp(24px,4vw,48px)">
+      <div><span class="label"><span class="idx">09</span> Why work with me</span><h2 id="why-h">Senior expertise. <span class="tone">Zero risk.</span></h2></div>
+    </div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-trend"/></svg><h3>Built on data, not taste</h3><p>Every change is tied to a real user problem, not to personal taste.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>On time or money back</h3><p>If your screens are late, you get a full refund.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-key"/></svg><h3>You own everything</h3><p>All Figma files, assets and the design system are yours, with no subscription.</p></div>
+    <div class="w-item rv"><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Fixed price in writing</h3><p>You know the full cost before we start. No hourly surprises.</p></div>
+    <div class="creds rv">
+      <div><strong>5.0 <i>★</i></strong><span>Client rating</span></div>
+      <div><strong>132<i>+</i></strong><span>Products designed</span></div>
+      <div><strong>MSc <i>UX</i></strong><span>Ingolstadt, Germany</span></div>
+      <div><strong>10<i>+</i> years</strong><span>Senior product design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sheet on-dark pad" aria-labelledby="t-h">
+  <div class="wrap">
+    <span class="label rv"><span class="idx">10</span> Client feedback</span>
+    <h2 id="t-h" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">What founders say</h2>
+    <figure class="feature-q rv" style="margin-top:40px">
+      <div class="mk" aria-hidden="true">“</div>
+      <div>
+        <blockquote><p>He is definitely my favorite UX/UI designer.</p></blockquote>
+        <p class="ctx">Quick with strong ideas, and passionate about solving complex problems.</p>
+        <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <figcaption><b>Andreas</b> · Founder, MatheBibel</figcaption>
+      </div>
+    </figure>
+    <div class="tq">
+      <figure class="rv"><span class="note">Placeholder: paste a real client review</span><blockquote><p>Add a review from your Upwork or Toptal profile here, ideally one that mentions a result.</p></blockquote><figcaption>Client name · Company</figcaption></figure>
+      <figure class="rv"><span class="note">Placeholder: paste a real client review</span><blockquote><p>Add a review from your Upwork or Toptal profile here, ideally one that mentions a result.</p></blockquote><figcaption>Client name · Company</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE THIS FITS -->
+<section class="sheet on-dark pad" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label"><span class="idx">11</span> Where this fits</span><h2 id="start-h">Fix it, then scale it. <span class="tone">One step at a time.</span></h2></div>
+      <p class="lede">Most founders start with the audit, redesign what it finds, and add a design system to keep every new feature consistent. Each product also works on its own.</p>
+    </div>
+    <div class="ladder">
+      <article class="step rv"><span class="n">Step 1</span><h3>UX/UI Audit + EAA Check</h3><div class="pr">€490</div><p class="d">3 days · fixed price</p><ul><li>Prioritized fix list</li><li>Quick wins for this week</li><li>Accessibility (WCAG 2.2 AA) check</li></ul><a href="/ux-audit" class="btn btn-ghost btn-sm">Get my audit<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step hl rv"><span class="n">Step 2 · You are here</span><h3>Product Redesign</h3><div class="pr">€3,490</div><p class="d">5–7 days per result · fixed price</p><ul><li>More sign-ups and trial-to-paid</li><li>More self-serve upgrades</li><li>Fewer cancellations</li></ul><a href="/product-redesign" class="btn btn-dark btn-sm">Order below<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article><article class="step rv"><span class="n">Step 3</span><h3>Design System</h3><div class="pr">€5,990</div><p class="d">10 days · fixed price</p><ul><li>One design language in Figma and code</li><li>Faster feature releases</li><li>Developer docs included</li></ul><a href="/design-system" class="btn btn-ghost btn-sm">Get my design system<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sheet on-paper pad" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div class="side rv">
+      <span class="label"><span class="idx">12</span> FAQ</span>
+      <h2 id="faq-h">Questions, <span class="tone">answered.</span></h2>
+      <p class="lede">Still unsure? Send me a message and ask anything. No call needed.</p>
+      <div style="margin-top:28px"><a href="mailto:hello.malikali@gmail.com" class="btn btn-dark btn-sm">Ask me directly<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    </div>
+    <div class="faq rv">
+      <details><summary>Do I need a call?</summary><p>No. Everything runs through the intake form and Figma comments. You can book a call if you want, but you never have to.</p></details>
+      <details><summary>How fast is it really?</summary><p>5 working days for Pricing & Checkout or Cancel Flow, 7 for Landing Page or Onboarding. The clock starts when your intake form is complete.</p></details>
+      <details><summary>Do you build the screens too?</summary><p>No, this is design. Your developers get a clean handoff, and I'm happy to review the build.</p></details>
+      <details><summary>We have no analytics. Does it still work?</summary><p>Yes. I work from your live product, a UX review and whatever numbers you have.</p></details>
+      <details><summary>What does it cost in total?</summary><p>Each result has a fixed price. 2–3 results get 10% off, and all four cost €3,490 instead of €4,460. No VAT is charged (§19 UStG).</p></details>
+      <details><summary>What if I don't like the result?</summary><p>You get one revision round. And if the designs are late, you get your money back.</p></details>
+      <details><summary>Can you sign an NDA?</summary><p>Yes. Send it with your intake form.</p></details>
+      <details><summary>Is this only for B2B SaaS?</summary><p>No. It works for B2B and B2C SaaS, web apps and platforms with sign-ups and paying users.</p></details>
+      <details><summary>How do I pay?</summary><p>After you send your order, I reply within 24 hours with a secure payment link and an invoice.</p></details>
+      </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sheet on-paper pad" id="order" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="label"><span class="idx">13</span> Order</span>
+      <h2 id="contact-h">Choose your result. <span class="tone">I start within days.</span></h2>
+      <p class="lede">Send your order. I reply within 24 hours with a secure payment link and your short intake form. No call needed, and nothing to pay until you have it.</p>
+      <span class="avail">Replies within 24 hours · Mon–Fri, Stuttgart time</span>
+      <div class="me"><div class="av" aria-hidden="true">MA</div><div><b>Malik Ali</b><span>Senior Product Designer, MSc UX Design</span><span>hello.malikali@gmail.com</span></div></div>
+    </div>
+    <form class="lead rv" id="lead-form" novalidate>
+      <fieldset><legend>Which result do you want?</legend>
+        <div class="seg many"><label><input type="radio" name="goal" value="All four results (€3,490)" checked><span>All four results (€3,490)</span></label><label><input type="radio" name="goal" value="More Sign-ups (€1,290)"><span>More Sign-ups (€1,290)</span></label><label><input type="radio" name="goal" value="More Trials Become Customers (€1,490)"><span>More Trials Become Customers (€1,490)</span></label><label><input type="radio" name="goal" value="More Self-Serve Upgrades (€990)"><span>More Self-Serve Upgrades (€990)</span></label><label><input type="radio" name="goal" value="Fewer Cancellations (€690)"><span>Fewer Cancellations (€690)</span></label></div>
+      </fieldset>
+      <div class="field" id="f-url"><label for="url">Link to your product</label><input id="url" name="url" type="url" inputmode="url" placeholder="https://" autocomplete="url"><span class="hint">A website, app store page or demo link is enough.</span><span class="err" role="alert">Please enter a link so I can review it, e.g. https://example.com</span></div>
+      <div class="two">
+        <div class="field" id="f-name"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err" role="alert">Please enter your name.</span></div>
+        <div class="field" id="f-email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" role="alert">Please enter a valid email address.</span></div>
+      </div>
+      <div class="field"><label for="msg">Your biggest problem right now <span class="opt">(optional)</span></label><textarea id="msg" name="msg" rows="3" placeholder="e.g. Lots of sign-ups, but few users finish onboarding"></textarea></div>
+      <button class="btn btn-dark" type="submit">Send my order<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+      <p class="legal">No payment now. Your details are used only to reply to your order. See the <a href="/privacy" style="text-decoration:underline">privacy policy</a>.</p>
+      <div class="success" id="success" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="sheet on-dark pad final" aria-labelledby="final-h">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap rv" style="position:relative">
+    <span class="label">Fixed price · on time or money back</span>
+    <h2 id="final-h">Every week you wait, <span class="lime">users leave.</span></h2>
+    <p class="lede">Pick your result. Get redesigned screens in 5–7 days, with a fixed price and no sales calls.</p>
+    <div class="ctas">
+      <a href="#order" class="btn btn-lime">Order all four results<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a href="#offer" class="btn btn-ghost">See what's included</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="on-dark pad" aria-labelledby="about-h" style="padding-top:0">
+  <div class="wrap about">
+    <div class="portrait rv">
+      <canvas id="ribbon2" aria-hidden="true"></canvas>
+      <span class="ph">Add your photo</span>
+      <div class="cap"><b>Malik Ali</b>Product UX/UI Designer · Stuttgart</div>
+    </div>
+    <div class="rv">
+      <span class="label">About</span>
+      <h2 id="about-h">Based in Germany, <span class="tone">working worldwide.</span></h2>
+      <p class="lede">I'm Malik, a Senior Product Designer with more than 10 years of experience and an MSc in User Experience Design. I've lived and worked in Germany for over six years, and I'm the founder of Rayvens Tech and WerkUI. My goal is simple: products users understand, and developers can build with confidence.</p>
+      <ul class="facts">
+        <li>132+ products designed · 5.0★ client rating</li>
+        <li>Advanced Product Design certification, University of Maryland</li>
+        <li>Founder of Rayvens Tech &amp; WerkUI</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <div class="mega" aria-hidden="true">MALIK<i>.</i></div>
+    <div class="foot-row">
+      <span>© 2026 Malik Ali · Product UX/UI Designer, Stuttgart</span>
+      <nav aria-label="Footer"><a href="/">malikali.de</a><a href="/imprint">Legal notice</a><a href="/privacy">Privacy policy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="dock glass" id="dock" role="region" aria-label="Offer summary">
+  <div class="t"><b>Product Redesign · €3,490</b><span>Fixed price · on time or money back</span></div>
+  <a href="#results" class="btn btn-lime btn-sm">Choose result<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</div>
+
+<script>
+(function(){
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Ribbon of light: lime strands flowing across the hero */
+  function ribbon(cv,opt){
+    var ctx=cv.getContext('2d'),w,h,dpr,t=opt.t0||0,raf=null,vis=true;
+    function size(){dpr=Math.min(window.devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      ctx.globalCompositeOperation='lighter';
+      var N=opt.n,steps=90;
+      for(var i=0;i<N;i++){
+        var k=i/N, ph=k*opt.spread;
+        ctx.beginPath();
+        for(var s=0;s<=steps;s++){
+          var u=s/steps, x=-0.1*w+u*1.2*w;
+          var env=Math.sin(u*Math.PI);
+          var y=h*opt.cy
+            +Math.sin(u*2.4+t*0.35+ph)*h*opt.amp*env
+            +Math.sin(u*5.1-t*0.22+ph*1.7)*h*opt.amp*0.32
+            +(k-0.5)*h*opt.width*(0.35+0.65*Math.cos(u*3.1+t*0.18));
+          y+= (u-0.5)*h*opt.tilt;
+          if(s===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        var a=opt.alpha*(0.25+0.75*Math.sin(k*Math.PI));
+        ctx.strokeStyle='rgba(201,243,29,'+a.toFixed(3)+')';
+        ctx.lineWidth=opt.lw;
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation='source-over';
+    }
+    function loop(){t+=0.012;draw();raf=vis?requestAnimationFrame(loop):null}
+    size();draw();
+    window.addEventListener('resize',function(){size();draw()});
+    if(!RM){
+      new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
+    }
+  }
+  var r1=document.getElementById('ribbon');
+  if(r1)ribbon(r1,{n:80,cy:.5,amp:.2,width:.42,tilt:-.34,alpha:.3,lw:1.2,spread:1.3,t0:2});
+  var r2=document.getElementById('ribbon2');
+  if(r2)ribbon(r2,{n:46,cy:.5,amp:.2,width:.5,tilt:.3,alpha:.14,lw:1,spread:1.6,t0:7});
+
+  /* Nav shrink + dock */
+  var nav=document.getElementById('nav'),dock=document.getElementById('dock'),hero=document.querySelector('.hero');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+  new IntersectionObserver(function(es){dock.classList.toggle('show',!es[0].isIntersecting)},{threshold:.15}).observe(hero);
+
+  /* Gallery of abstract screens */
+  var pals=[['#C9F31D','#0D0D0D'],['#1E1E1E','#C9F31D'],['#F3F5F2','#0D0D0D'],['#2A2A2A','#F3F5F2'],['#C9F31D','#1A1A1A'],['#F3F5F2','#5A5A5A']];
+  var g=document.getElementById('gtrack'),html='';
+  function desk(p){return '<div class="dev"><div class="dots"><i></i><i></i><i></i></div><div class="scr" style="background:'+p[0]+';color:'+p[1]+'"><div class="bar s"></div><div class="bar l"></div><div class="bar m"></div><div class="bt"></div><div class="rw"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div></div></div>'}
+  function phone(p){return '<div class="dev ph"><div class="scr" style="background:'+p[0]+';color:'+p[1]+'"><div class="bar m"></div><div class="bar l"></div><div class="blk"></div><div class="bt" style="width:100%"></div><div class="blk"></div></div></div>'}
+  for(var k=0;k<2;k++)pals.forEach(function(p,i){html+=desk(p)+(i%2?phone(pals[(i+3)%6]):'')});
+  g.innerHTML=html;
+
+  /* Reveal */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);countUp(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(n){io.observe(n)});
+  } else rv.forEach(function(n){n.classList.add('in')});
+  setTimeout(function(){document.querySelectorAll('.rise').forEach(function(n){n.style.opacity=1})},2200);
+
+  /* Count-up */
+  function countUp(root){
+    root.querySelectorAll('[data-count]').forEach(function(n){
+      var to=+n.dataset.count,suf=n.dataset.suf||'',t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1600,1),e=1-Math.pow(1-p,3);n.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* Scroll-linked manifesto */
+  var m=document.querySelector('[data-words]');
+  if(m&&!RM){
+    var out='';
+    m.childNodes.forEach(function(nd){
+      var isL=nd.nodeType===1, txt=nd.textContent;
+      txt.split(/(\s+)/).forEach(function(w){ if(!w.trim()){out+=w;return} out+='<span class="w'+(isL?' l':'')+'">'+w+'</span>' });
+    });
+    m.innerHTML=out;
+    var ws=m.querySelectorAll('.w');
+    function upd(){var r=m.getBoundingClientRect(),vh=window.innerHeight;var p=(vh*0.85-r.top)/(r.height+vh*0.35);p=Math.max(0,Math.min(1,p));var c=Math.round(p*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',i<c)})}
+    window.addEventListener('scroll',upd,{passive:true});upd();
+  }
+
+  /* Before/after sliders */
+  document.querySelectorAll('.ba-frame').forEach(function(f){var r=f.querySelector('.ba-range');function set(){f.style.setProperty('--pos',r.value+'%')}r.addEventListener('input',set);set()});
+
+  /* Calculator */
+  var fmt=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0}
+  function calc(){
+    var t=num('c-trials'),r=Math.min(num('c-rate'),100)/100,a=num('c-arpa'),l=Math.max(num('c-life'),1);
+    var extra=t*r*0.15,ltv=a*l,lost=extra*ltv;
+    document.getElementById('r-lost').textContent=fmt.format(lost);
+    document.getElementById('r-cust').textContent=extra>=10?Math.round(extra):extra.toFixed(1);
+    document.getElementById('r-year').textContent=fmt.format(lost*12);
+    var mrr=extra*a,n=0,sum=0;if(mrr>0){while(sum<3490&&n<120){n++;sum+=n*mrr}}
+    document.getElementById('r-pay').textContent=mrr>0?(n<=1?'1 month':(n>=120?'10+ years':n+' months')):'–';
+    document.getElementById('r-avg').textContent=fmt.format(t*r*0.30*ltv)+'/mo';
+  }
+  if(document.getElementById('calc-form')){document.querySelectorAll('#calc-form input').forEach(function(i){i.addEventListener('input',calc)});calc();}
+
+  document.querySelectorAll('[data-goal]').forEach(function(a){a.addEventListener('click',function(){var r=document.querySelector('input[name=goal][value="'+a.dataset.goal+'"]');if(r)r.checked=true})});
+
+  /* Lead form */
+  var form=document.getElementById('lead-form'),ok=document.getElementById('success');
+  function setErr(id,bad){document.getElementById(id).classList.toggle('invalid',bad)}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(),email=form.email.value.trim(),url=form.url.value.trim(),goal=form.goal.value;
+    var bName=!name,bEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),bUrl=!/^https?:\/\/\S+\.\S+/.test(url);
+    setErr('f-name',bName);setErr('f-email',bEmail);setErr('f-url',bUrl);
+    var first=[bUrl&&'url',bName&&'name',bEmail&&'email'].filter(Boolean)[0];
+    if(first){document.getElementById(first).focus();return}
+    var body='Order: '+goal+'\nLink: '+(url||'-')+'\nName: '+name+'\nEmail: '+email+'\n\n'+form.msg.value.trim();
+    var href='mailto:hello.malikali@gmail.com?subject='+encodeURIComponent(goal+' – '+name)+'&body='+encodeURIComponent(body);
+    ok.innerHTML='Almost done. If your email app didn’t open, send your order to <b>hello.malikali@gmail.com</b>, or <a href="'+href+'">open the email draft</a>.';
+    ok.classList.add('show');
+    window.location.href=href;
+  });
+})();
+</script>
+</body>
+</html>

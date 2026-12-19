@@ -8,14 +8,21 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      // Static offer landing page (public/offer/index.html), not in the menu
-      beforeFiles: [{ source: "/offer", destination: "/offer/index.html" }],
+      // Static product landing pages (public/<slug>/index.html)
+      beforeFiles: ["ux-audit", "product-redesign", "design-system"].map((slug) => ({
+        source: `/${slug}`,
+        destination: `/${slug}/index.html`,
+      })),
     };
   },
   async redirects() {
     return [
       // Old Framer aliases
       { source: "/projects", destination: "/project", permanent: true },
+      // Old offer / sales pages now live on the product pages
+      { source: "/offer", destination: "/product-redesign", permanent: false },
+      { source: "/saas/more-paying-customers", destination: "/product-redesign", permanent: false },
+      { source: "/revenue-screen-redesign", destination: "/product-redesign", permanent: false },
     ];
   },
   turbopack: {
