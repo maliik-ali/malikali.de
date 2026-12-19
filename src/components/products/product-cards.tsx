@@ -8,54 +8,138 @@ import { cn } from "@/lib/utils";
 /** Three productized services shown like product cards. */
 export function ProductCards({ className }: { className?: string }) {
   return (
-    <section id="products" className={cn("relative overflow-hidden py-24 md:py-40", className)}>
+    <section
+      id="products"
+      className={cn("relative overflow-hidden py-24 md:py-40", className)}
+    >
       <div aria-hidden className="glow -right-[75px] top-1/3 size-[150px]" />
       <div className="container-site">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionTag>For SaaS founders</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[900px] text-white">Pick the result you want. Fixed price. No sales calls.</h2>
+            <h2 className="t-h2 mt-4 max-w-[900px] text-white">
+              Pick the result you want. Fixed price. No sales calls.
+            </h2>
           </div>
-          <p className="t-body max-w-[380px]">Pick a result. Pay online. Get it in days, not months.</p>
+          <p className="t-body max-w-[380px]">
+            Pick a result. Pay online. Get it in days, not months.
+          </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:mt-20 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:mt-20 lg:grid-cols-3 lg:grid-rows-[repeat(4,auto)] lg:gap-y-0">
           {offers.map((o, i) => (
-            <Reveal key={o.slug} delay={0.08 * i} className="h-full">
+            <Reveal
+              key={o.slug}
+              delay={0.08 * i}
+              className="h-full lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+            >
               <article
                 className={cn(
-                  "flex h-full flex-col border p-8 md:p-10",
-                  o.highlight ? "border-primary bg-primary text-primary-foreground" : "border-white/10 bg-card text-white"
+                  "flex h-full flex-col border p-8 md:p-10 lg:row-span-4 lg:grid lg:grid-rows-subgrid",
+                  o.highlight
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-white/10 bg-card text-white",
                 )}
               >
-                <div className="flex items-center justify-between">
-                  <span className={cn("font-display text-sm font-semibold uppercase tracking-[0.2em]", o.highlight ? "opacity-70" : "text-primary")}>
-                    {o.label}
-                  </span>
-                  {o.badge && (
-                    <span className={cn("px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]", o.highlight ? "bg-background text-primary" : "bg-primary text-primary-foreground")}>
-                      {o.badge}
+                <div>
+                  <div className="flex min-h-7 items-center justify-between">
+                    <span
+                      className={cn(
+                        "font-display text-sm font-semibold uppercase tracking-[0.2em]",
+                        o.highlight ? "opacity-70" : "text-primary",
+                      )}
+                    >
+                      {o.label}
                     </span>
-                  )}
+                    {o.badge && (
+                      <span
+                        className={cn(
+                          "px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]",
+                          o.highlight
+                            ? "bg-background text-primary"
+                            : "bg-primary text-primary-foreground",
+                        )}
+                      >
+                        {o.badge}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="t-h3 mt-6">{o.name}</h3>
+                  <p
+                    className={cn(
+                      "mt-1 font-sans text-sm font-semibold uppercase tracking-[0.08em]",
+                      o.highlight ? "opacity-70" : "text-white/50",
+                    )}
+                  >
+                    {o.what}
+                  </p>
+                  <p
+                    className={cn(
+                      "mt-4 font-sans text-lg leading-snug",
+                      o.highlight ? "" : "text-white/80",
+                    )}
+                  >
+                    {o.outcome}
+                  </p>
                 </div>
-                <h3 className="t-h3 mt-6">{o.name}</h3>
-                <p className={cn("mt-1 font-sans text-sm font-semibold uppercase tracking-[0.08em]", o.highlight ? "opacity-70" : "text-white/50")}>{o.what}</p>
-                <p className={cn("mt-4 font-sans text-lg leading-snug", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
-                <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
-                  <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
-                  {o.time && (
-                    <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
+                <div
+                  className={cn(
+                    "mt-8 border-t pt-6",
+                    o.highlight ? "border-black/15" : "border-white/10",
                   )}
-                  {o.save && <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
+                >
+                  <p className="font-display text-[44px] font-bold leading-none">
+                    {o.price}
+                  </p>
+                  {o.time && (
+                    <p
+                      className={cn(
+                        "mt-2 font-sans text-sm",
+                        o.highlight ? "opacity-70" : "text-white/60",
+                      )}
+                    >
+                      {o.time}
+                    </p>
+                  )}
+                  {o.save && (
+                    <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">
+                      {o.save}
+                    </p>
+                  )}
                 </div>
                 <div className="mt-8 flex-1">
-                  {o.listTitle && <p className={cn("mb-3 font-display text-base font-semibold", o.highlight ? "" : "text-white")}>{o.listTitle}</p>}
+                  {o.listTitle && (
+                    <p
+                      className={cn(
+                        "mb-3 font-display text-base font-semibold",
+                        o.highlight ? "" : "text-white",
+                      )}
+                    >
+                      {o.listTitle}
+                    </p>
+                  )}
                   <ul className="space-y-3">
                     {o.bullets.map((b, bi) => (
-                      <li key={b} className={cn("flex gap-3 font-sans text-base", o.highlight ? "" : "text-white/85")}>
-                        <Check className={cn("mt-1 size-4 shrink-0", o.highlight ? "" : "text-primary")} strokeWidth={3} />
+                      <li
+                        key={b}
+                        className={cn(
+                          "flex gap-3 font-sans text-base",
+                          o.highlight ? "" : "text-white/85",
+                        )}
+                      >
+                        <Check
+                          className={cn(
+                            "mt-1 size-4 shrink-0",
+                            o.highlight ? "" : "text-primary",
+                          )}
+                          strokeWidth={3}
+                        />
                         <span className="flex-1">{b}</span>
-                        {o.bulletPrices && <span className="shrink-0 font-display font-semibold">{o.bulletPrices[bi]}</span>}
+                        {o.bulletPrices && (
+                          <span className="shrink-0 font-display font-semibold">
+                            {o.bulletPrices[bi]}
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -64,11 +148,16 @@ export function ProductCards({ className }: { className?: string }) {
                   href={o.href}
                   className={cn(
                     "t-btn group mt-10 inline-flex h-14 items-center justify-center gap-1 px-6 transition-colors",
-                    o.highlight ? "bg-background text-white hover:bg-black" : "border border-white/20 text-white hover:border-primary hover:text-primary"
+                    o.highlight
+                      ? "bg-background text-white hover:bg-black"
+                      : "border border-white/20 text-white hover:border-primary hover:text-primary",
                   )}
                 >
                   {o.cta}
-                  <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
+                  <ArrowUpRight
+                    className="size-5 transition-transform duration-300 group-hover:rotate-45"
+                    strokeWidth={2}
+                  />
                 </Link>
               </article>
             </Reveal>
