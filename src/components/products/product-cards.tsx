@@ -30,7 +30,7 @@ export function ProductCards({ className }: { className?: string }) {
               >
                 <div className="flex items-center justify-between">
                   <span className={cn("font-display text-sm font-semibold uppercase tracking-[0.2em]", o.highlight ? "opacity-70" : "text-primary")}>
-                    Product {o.number}
+                    {o.label}
                   </span>
                   {o.badge && (
                     <span className={cn("px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]", o.highlight ? "bg-background text-primary" : "bg-primary text-primary-foreground")}>
