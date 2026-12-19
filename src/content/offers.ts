@@ -25,7 +25,7 @@ export const offers: Offer[] = [
   {
     slug: "bfsg-ready-check",
     number: "03",
-    label: "For Quick Wins",
+    label: "For Clarity",
     name: "Fix What's Holding Your SaaS Back",
     what: "UX/UI Audit + Accessibility Check (EAA / BFSG)",
     outcome: "Know exactly what to fix first. Get a prioritized list of quick wins that lift conversions and make your SaaS accessible, before it becomes a legal problem.",
