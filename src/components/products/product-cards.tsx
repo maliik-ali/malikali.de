@@ -40,38 +40,30 @@ export function ProductCards({ className }: { className?: string }) {
                 </div>
                 <h3 className="t-h3 mt-6">{o.name}</h3>
                 <p className={cn("mt-1 font-sans text-sm font-semibold uppercase tracking-[0.08em]", o.highlight ? "opacity-70" : "text-white/50")}>{o.what}</p>
-                <p className={cn("mt-4 font-sans text-lg leading-snug lg:min-h-[112px]", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
-
-                <div className="mt-6">
+                <p className={cn("mt-4 font-sans text-lg leading-snug", o.highlight ? "" : "text-white/80")}>{o.outcome}</p>
+                <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
                   <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
                   <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
-                  <div className="mt-3 min-h-[36px]">
-                    {o.save && <p className="inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
-                  </div>
+                  {o.save && <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
                 </div>
-
+                <ul className="mt-8 flex-1 space-y-3">
+                  {o.bullets.map((b) => (
+                    <li key={b} className={cn("flex gap-3 font-sans text-base", o.highlight ? "" : "text-white/85")}>
+                      <Check className={cn("mt-1 size-4 shrink-0", o.highlight ? "" : "text-primary")} strokeWidth={3} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
                 <Link
                   href={o.href}
                   className={cn(
-                    "t-btn group mt-4 inline-flex h-14 w-full items-center justify-center gap-1 px-6 transition-colors",
-                    o.highlight ? "bg-background text-white hover:bg-black" : "bg-primary text-primary-foreground hover:bg-white"
+                    "t-btn group mt-10 inline-flex h-14 items-center justify-center gap-1 px-6 transition-colors",
+                    o.highlight ? "bg-background text-white hover:bg-black" : "border border-white/20 text-white hover:border-primary hover:text-primary"
                   )}
                 >
                   {o.cta}
                   <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
                 </Link>
-
-                <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
-                  <p className="font-display text-base font-semibold">What you get:</p>
-                  <ul className="mt-4 space-y-3">
-                    {o.bullets.map((b) => (
-                      <li key={b} className={cn("flex gap-3 font-sans text-base", o.highlight ? "" : "text-white/85")}>
-                        <Check className={cn("mt-1 size-4 shrink-0", o.highlight ? "" : "text-primary")} strokeWidth={3} />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </article>
             </Reveal>
           ))}
