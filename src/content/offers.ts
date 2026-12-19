@@ -29,7 +29,7 @@ export const offers: Offer[] = [
     name: "Fix What's Holding Your SaaS Back",
     what: "UX/UI Audit + European Accessibility Act Check",
     outcome: "Know exactly what to fix first. Get a prioritized list of quick wins that lift conversions and make your SaaS accessible, before it becomes a legal problem.",
-    price: "€390",
+    price: "€490",
     time: "",
     bullets: [
       "Quick wins you can ship this week",
@@ -39,7 +39,6 @@ export const offers: Offer[] = [
     ],
     href: "/contact",
     cta: "Get my audit",
-    badge: "New",
     pillar: "Stay compliant",
     save: "Prioritized fix list in 3 days",
   },
