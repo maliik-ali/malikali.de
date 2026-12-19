@@ -210,6 +210,49 @@ section{position:relative}
 .ba-text dt.r{color:var(--lime)}
 .ba-text dd{color:var(--muted);font-size:15px}
 .ba-text dd.res{color:#fff;font-weight:600}
+
+/* Design-system before/after demo (pure CSS mock) */
+.ba-ds .ba-layer{padding:0;display:block}
+.dsm{position:absolute;inset:0;container-type:inline-size;display:grid;place-items:center}
+.dsm-card{width:62cqw;background:#fff;color:#111;padding:4.2cqw 4.6cqw;display:flex;flex-direction:column;gap:2.4cqw;text-align:left;box-shadow:0 2cqw 6cqw rgba(0,0,0,.45)}
+.dsm-top{display:flex;align-items:center;justify-content:space-between}
+.dsm-f{display:flex;flex-direction:column;gap:.9cqw}
+.dsm-f label{font-size:1.6cqw;font-weight:600;color:#555}
+.dsm-in{display:block;font-size:1.9cqw}
+.dsm-row{display:flex;align-items:center;justify-content:space-between;font-size:1.8cqw}
+.dsm-tg{width:5.2cqw;height:2.9cqw;border-radius:99px;position:relative}
+.dsm-tg::after{content:"";position:absolute;top:.4cqw;width:2.1cqw;height:2.1cqw;border-radius:50%;background:#fff}
+.dsm-btns{display:flex;gap:1.6cqw;margin-top:.8cqw}
+.dsm-btns span{display:inline-flex;align-items:center;font-size:1.8cqw;font-weight:600}
+.dsm-flag{position:absolute;font:600 1.5cqw/1 var(--body);padding:.9cqw 1.4cqw;border-radius:99px;white-space:nowrap}
+.fl1{left:5cqw;bottom:9cqw}.fl2{left:5cqw;top:24cqw}.fl3{left:5cqw;top:14cqw}
+/* before: everything slightly off */
+.dsm-b .dsm-card{border-radius:.6cqw}
+.dsm-b .dsm-t{font:700 3.3cqw/1.1 Georgia,serif;letter-spacing:-.01em}
+.dsm-b .dsm-badge{font:700 1.4cqw/1 Arial,sans-serif;background:#7c3aed;color:#fff;padding:.7cqw 1.2cqw;border-radius:.3cqw}
+.dsm-b .in1{padding:1.5cqw 1.6cqw;border:1px solid #c9c9c9;border-radius:0}
+.dsm-b .in2{padding:1cqw 2.2cqw;border:2px solid #8fb3d9;border-radius:1.6cqw;font-family:"Courier New",monospace;width:88%;margin-left:1.4cqw}
+.dsm-b .f2 label{font:700 1.3cqw/1 Arial,sans-serif;letter-spacing:.12em;color:#2f6fed;margin-left:1.4cqw}
+.dsm-b .dsm-tg{background:#22c55e}.dsm-b .dsm-tg::after{right:.4cqw}
+.dsm-b .dsm-row{font-family:Verdana,sans-serif;font-size:1.6cqw;color:#666}
+.dsm-b .dsm-btns{gap:1.1cqw}
+.dsm-b .b1{background:#2f6fed;color:#fff;padding:1.1cqw 2cqw;border-radius:.4cqw}
+.dsm-b .b2{background:#e5e7eb;color:#333;padding:1.4cqw 2.2cqw;border-radius:99px;font-weight:400}
+.dsm-b .b3{background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;padding:1cqw 1.4cqw;font:800 1.3cqw/1 Arial,sans-serif;letter-spacing:.08em}
+.dsm-b .dsm-flag{background:#fff;color:#dc2626;box-shadow:inset 0 0 0 1.5px #dc2626}
+/* after: one set of tokens */
+.dsm-a .dsm-card{border-radius:2cqw;font-family:var(--body)}
+.dsm-a .dsm-t{font:600 3cqw/1.1 var(--head);letter-spacing:-.03em}
+.dsm-a .dsm-badge{font:600 1.5cqw/1 var(--body);background:var(--lime);color:#111;padding:.8cqw 1.4cqw;border-radius:99px}
+.dsm-a .dsm-in{padding:1.4cqw 1.8cqw;border:1px solid #e3e3e3;border-radius:1.2cqw;background:#fafafa}
+.dsm-a .dsm-tg{background:#111}.dsm-a .dsm-tg::after{right:.4cqw;background:var(--lime)}
+.dsm-a .dsm-btns{justify-content:flex-end}
+.dsm-a .dsm-btns span{padding:1.4cqw 2.6cqw;border-radius:99px}
+.dsm-a .b1{background:#111;color:#fff}.dsm-a .b2{background:#fff;color:#111;box-shadow:inset 0 0 0 1px #e3e3e3}
+.dsm-a .dsm-flag{left:auto;right:5cqw;background:#111;color:var(--lime);box-shadow:inset 0 0 0 1px rgba(201,243,29,.4)}
+@container (max-width:520px){.dsm-flag{display:none}}
+.ba-ds .ba-before{background:radial-gradient(120% 90% at 20% 0%,#2a2a2a,#121212)}
+
 .ba-text a{display:inline-flex;margin-top:24px;color:var(--lime);font-weight:600;font-size:14.5px}
 .center-cta{display:flex;justify-content:center;margin-top:clamp(56px,7vw,96px)}
 
@@ -424,7 +467,9 @@ form.lead .btn{justify-content:space-between}
 .feature-q .ctx{color:var(--muted);font-size:16px;max-width:36rem;margin-top:20px}
 .tq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(56px,7vw,96px)}
 @media (max-width:760px){.tq{grid-template-columns:1fr}.feature-q{grid-template-columns:1fr}}
-.tq figure{border-radius:28px;padding:32px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);border:0;display:flex;flex-direction:column;gap:16px;min-height:240px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px)}
+.tq figure{border-radius:28px;padding:32px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border:0;display:flex;flex-direction:column;gap:16px;min-height:220px}
+.tq .stars{display:flex;gap:3px;color:var(--lime)}
+.tq p{font-size:17px!important;color:#e9e9e9!important;line-height:1.55}
 .tq .note{align-self:flex-start;font:500 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#000;background:var(--lime);padding:7px 10px;border-radius:999px}
 .tq p{color:var(--muted);font-size:16px}
 .tq figcaption{margin-top:auto;color:#fff;font-weight:600;font-size:14.5px}
@@ -452,6 +497,9 @@ details p{padding:0 64px 26px 0;color:var(--p-muted);font-size:15.5px}
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center}
 @media (max-width:900px){.about{grid-template-columns:1fr}}
 .portrait{aspect-ratio:4/5;border-radius:32px;position:relative;overflow:hidden;background:#101010;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.portrait .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.portrait .photo+.cap,.portrait .cap{z-index:2}
+.portrait:has(.photo)::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 45%)}
 .portrait canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 .portrait .mono{position:absolute;top:28px;left:28px;font:800 clamp(80px,10vw,140px)/.8 var(--head);letter-spacing:-.05em;color:var(--lime)}
 .portrait .cap{position:relative;font-size:14px;color:var(--muted)}
@@ -597,8 +645,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 <section class="sheet on-paper pad" aria-labelledby="results-h">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="label"><span class="idx">01</span> Proof</span><h2 id="results-h">Real redesigns. <span class="tone">Measurable results.</span></h2></div>
-      <p class="lede">I take SaaS products that work but don't sell, and make them clear, trustworthy and easy to buy.</p>
+      <div><span class="label"><span class="idx">01</span> Proof</span><h2 id="results-h">Real products. <span class="tone">Measurable results.</span></h2></div>
+      <p class="lede">I design products that grow, from SaaS dashboards to an EdTech platform with 1M+ users, and build the systems that keep them consistent.</p>
     </div>
     <div class="stats rv">
       <div><strong data-count="15" data-suf="%">+15%</strong><span>conversion rate after my EdTech redesign</span></div>
@@ -714,63 +762,50 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
 <section class="sheet on-dark pad" id="before-after" aria-labelledby="ba-h">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="label"><span class="idx">04</span> Before &amp; after</span><h2 id="ba-h">Same product. <span class="tone">A completely different first impression.</span></h2></div>
-      <p class="lede">Users judge your product in seconds. Drag each slider to see what a redesign changes.</p>
+      <div><span class="label"><span class="idx">04</span> Before &amp; after</span><h2 id="ba-h">Same screen. <span class="tone">One consistent system.</span></h2></div>
+      <p class="lede">Most products don't need new features to look finished. They need the parts they already have to match. Drag the slider to see the difference.</p>
     </div>
     <div class="ba-list">
-      <article class="ba rv">
+      <article class="ba ba-ds rv">
         <div class="ba-media"><div class="ba-frame">
-          <!-- Replace each placeholder div with: <img src="your-before.png" alt="..."> -->
-          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old content page<br>(16:10, e.g. 1600×1000)</div></div>
-          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>Redesigned content page<br>(16:10, e.g. 1600×1000)</div></div>
+          <div class="ba-layer ba-before">
+            <div class="dsm dsm-b" aria-hidden="true">
+              <div class="dsm-card">
+                <div class="dsm-top"><span class="dsm-t">Billing settings</span><span class="dsm-badge">PRO</span></div>
+                <div class="dsm-f"><label>Company name</label><span class="dsm-in in1">Acme GmbH</span></div>
+                <div class="dsm-f f2"><label>INVOICE EMAIL</label><span class="dsm-in in2">billing@acme.io</span></div>
+                <div class="dsm-row"><span>Monthly invoices</span><span class="dsm-tg"></span></div>
+                <div class="dsm-btns"><span class="b1">Save</span><span class="b2">Cancel</span><span class="b3">UPGRADE NOW</span></div>
+              </div>
+              <span class="dsm-flag fl1">3 button styles</span><span class="dsm-flag fl2">2 input styles</span><span class="dsm-flag fl3">4 fonts &amp; sizes</span>
+            </div>
+          </div>
+          <div class="ba-layer ba-after">
+            <div class="dsm dsm-a" aria-hidden="true">
+              <div class="dsm-card">
+                <div class="dsm-top"><span class="dsm-t">Billing settings</span><span class="dsm-badge">Pro</span></div>
+                <div class="dsm-f"><label>Company name</label><span class="dsm-in">Acme GmbH</span></div>
+                <div class="dsm-f"><label>Invoice email</label><span class="dsm-in">billing@acme.io</span></div>
+                <div class="dsm-row"><span>Monthly invoices</span><span class="dsm-tg"></span></div>
+                <div class="dsm-btns"><span class="b2">Cancel</span><span class="b1">Save changes</span></div>
+              </div>
+              <span class="dsm-flag fl1">1 button, 2 variants</span><span class="dsm-flag fl2">1 input component</span><span class="dsm-flag fl3">1 type scale</span>
+            </div>
+          </div>
           <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
           <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From cluttered pages to focused learning">
+          <input class="ba-range" type="range" min="0" max="100" value="62" aria-label="Compare a settings screen before and after a design system">
         </div></div>
         <div class="ba-text">
-          <span class="k"><em>01 / 03</em>EdTech platform · 1M+ users</span>
-          <h3>From cluttered pages to focused learning</h3>
-          <dl><dt>Before</dt><dd>Dense, hard-to-read pages buried under ads and popups. Students gave up within minutes.</dd>
-          <dt>After</dt><dd>A calm, readability-first layout with clear hierarchy, simple navigation and no popups.</dd>
-          <dt class="r">Result</dt><dd class="res">30% lower bounce rate and a 15% higher conversion rate.</dd></dl>
-          <a href="/mtb">Read the case study →</a>
-        </div>
-      </article>
-      <article class="ba rv">
-        <div class="ba-media"><div class="ba-frame">
-          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old dashboard / tools view<br>(16:10, e.g. 1600×1000)</div></div>
-          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>New guided learning path<br>(16:10, e.g. 1600×1000)</div></div>
-          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
-          <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From scattered tools to one guided journey">
-        </div></div>
-        <div class="ba-text">
-          <span class="k"><em>02 / 03</em>AI learning platform · web + mobile</span>
-          <h3>From scattered tools to one guided journey</h3>
-          <dl><dt>Before</dt><dd>Notes, flashcards and tutoring lived in separate places. Learning felt fragmented and hard to stick with.</dd>
-          <dt>After</dt><dd>One guided learning path with personalised onboarding and clear workflows for every study task.</dd>
-          <dt class="r">Result</dt><dd class="res">5,000 users within 90 days of the MVP launch, and 85% of students satisfied.</dd></dl>
-          <a href="/aip">Read the case study →</a>
-        </div>
-      </article>
-      <article class="ba rv">
-        <div class="ba-media"><div class="ba-frame">
-          <div class="ba-layer ba-before"><div class="ba-ph"><b>Before design</b>Old onboarding screen<br>(16:10, e.g. 1600×1000)</div></div>
-          <div class="ba-layer ba-after"><div class="ba-ph"><b>After design</b>Redesigned onboarding<br>(16:10, e.g. 1600×1000)</div></div>
-          <span class="ba-tag l glass">Before</span><span class="ba-tag r">After</span>
-          <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: From where do I start to first value in minutes">
-        </div></div>
-        <div class="ba-text">
-          <span class="k"><em>03 / 03</em>B2B SaaS · onboarding</span>
-          <h3>From "Where do I start?" to first value in minutes</h3>
-          <dl><dt>Before</dt><dd>[Placeholder: describe the old onboarding, e.g. an empty dashboard and a 12-field setup form that new trials abandoned.]</dd>
-          <dt>After</dt><dd>[Placeholder: describe the redesign, e.g. a 3-step guided setup with sample data, so users see value on day one.]</dd>
-          <dt class="r">Result</dt><dd class="res">[Placeholder: add the real result, e.g. activation or trial-to-paid change.]</dd></dl>
+          <span class="k"><em>Example</em>SaaS settings screen</span>
+          <h3>From "close enough" to one shared language</h3>
+          <dl><dt>Before</dt><dd>Every screen was built a little differently. Buttons, inputs, fonts and spacing drift with each new feature.</dd>
+          <dt>After</dt><dd>Tokens and components from one library, in Figma and in code. The same parts, used the same way, everywhere.</dd>
+          <dt class="r">Result</dt><dd class="res">New screens are assembled from ready parts instead of designed and rebuilt from scratch.</dd></dl>
         </div>
       </article>
     </div>
-    <div class="center-cta rv"><a href="#order" class="btn btn-lime">See what your "after" could look like<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="center-cta rv"><a href="#order" class="btn btn-lime">Get my design system<span class="chip"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
   </div>
 </section>
 
@@ -837,8 +872,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
       </div>
     </figure>
     <div class="tq">
-      <figure class="rv"><span class="note">Placeholder: paste a real client review</span><blockquote><p>Add a review from your Upwork or Toptal profile here, ideally one that mentions a result.</p></blockquote><figcaption>Client name · Company</figcaption></figure>
-      <figure class="rv"><span class="note">Placeholder: paste a real client review</span><blockquote><p>Add a review from your Upwork or Toptal profile here, ideally one that mentions a result.</p></blockquote><figcaption>Client name · Company</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote><p>"His designs are neat and well organized, and I really like his creative style. His English is great and he communicates really well."</p></blockquote><figcaption>Jhon Fig · Co-Founder &amp; CEO</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote><p>"His designs are modern and clean. But what I liked most working with Malik was his perfectionism: he's very detail-oriented and passionate."</p></blockquote><figcaption>Ismail Metaich · Founder</figcaption></figure>
     </div>
   </div>
 </section>
@@ -923,7 +958,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(110px + env(safe-are
   <div class="wrap about">
     <div class="portrait rv">
       <canvas id="ribbon2" aria-hidden="true"></canvas>
-      <span class="ph">Add your photo</span>
+      <img class="photo" src="https://ciqudcfzwxfviystcwqj.supabase.co/storage/v1/object/public/site/images/IxZBufqSlRqdrHIxGxZ0X7vps.jpeg" alt="Malik Ali" loading="lazy" onerror="this.remove()">
       <div class="cap"><b>Malik Ali</b>Product UX/UI Designer · Stuttgart</div>
     </div>
     <div class="rv">
