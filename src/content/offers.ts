@@ -22,7 +22,7 @@ export const offers: Offer[] = [
   {
     slug: "revenue-screen-redesign",
     number: "01",
-    label: "Product Redesign",
+    label: "For Revenue",
     name: "Get More Paying Customers",
     what: "Redesign of the SaaS screens that make you money",
     outcome: "Turn the visitors and trials you already have into paying customers.",
@@ -43,7 +43,7 @@ export const offers: Offer[] = [
   {
     slug: "ship-faster-design-system",
     number: "02",
-    label: "Design System",
+    label: "For Team Speed",
     name: "Ship Features Faster",
     what: "A design system built from your live app",
     outcome: "Your team builds new features faster, and every screen looks like one product.",
@@ -61,7 +61,7 @@ export const offers: Offer[] = [
   {
     slug: "bfsg-ready-check",
     number: "03",
-    label: "UX Audit + BFSG",
+    label: "For Compliance",
     name: "Become BFSG-Ready",
     what: "Accessibility check (WCAG 2.2 AA) for SaaS and web apps",
     outcome: "Know exactly what to fix to make your SaaS accessible, before it becomes a legal problem.",
