@@ -60,7 +60,7 @@ export const offers: Offer[] = [
       "Fewer cancellations",
     ],
     href: "/saas/more-paying-customers",
-    cta: "Choose your result",
+    cta: "Get my redesign",
     highlight: true,
     badge: "Most popular",
     pillar: "Convert more",
