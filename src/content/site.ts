@@ -3,9 +3,9 @@ import { ASSETS, framer } from "@/lib/utils";
 export const site = {
   name: "Malik Ali",
   url: "https://www.malikali.de",
-  title: "Ali-Top-rated UX/UI Designer in Stuttgart Germany",
+  title: "✦ Malik Ali – Product UX/UI Designer | Stuttgart Germany",
   description:
-    "Malik Ali is a Top-rated SaaS Product designer specializing in UX and UI Design for AI, SaaS, EdTech web, and mobile products and design systems based in Stuttgart Germany.",
+    "Malik Ali is a Product UX/UI Designer in Stuttgart, Germany. I help SaaS founders and startups in Stuttgart, Baden-Württemberg and across Germany with UX audits, product redesign and design systems. Fixed price, delivered in days.",
   email: "hello.malikali@gmail.com",
   contactForm: "https://forms.gle/Jn3nLZUcn5d6kyWv7",
   nav: [
