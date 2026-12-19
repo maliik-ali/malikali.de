@@ -30,7 +30,7 @@ export const offers: Offer[] = [
     what: "UX/UI Audit + European Accessibility Act Check",
     outcome: "Know exactly what to fix first. Get a prioritized list of quick wins that lift conversions and make your SaaS accessible, before it becomes a legal problem.",
     price: "€390",
-    time: "incl. VAT",
+    time: "",
     bullets: [
       "Quick wins you can ship this week",
       "Fewer drop-offs",
@@ -51,7 +51,7 @@ export const offers: Offer[] = [
     what: "Product Redesign that wins new customers and keeps existing ones",
     outcome: "Turn more trials into paying customers and keep existing users longer. Redesigned in 5–7 days.",
     price: "€3,490",
-    time: "incl. VAT",
+    time: "",
     listTitle: "Choose one result, or all four:",
     bullets: [
       "More sign-ups",
@@ -74,7 +74,7 @@ export const offers: Offer[] = [
     what: "Get a scalable Design System for your product",
     outcome: "One design language in Figma and in code. Designers and developers use the same components, so your team ships faster and nothing looks inconsistent.",
     price: "€5,990",
-    time: "incl. VAT",
+    time: "",
     listTitle: "What your team gets:",
     bullets: [
       "Faster feature releases",
