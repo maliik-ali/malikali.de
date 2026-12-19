@@ -56,7 +56,7 @@ export function SiteFooter() {
           </div>
 
           <Link href="/" aria-label="Malik Ali, home" className="mt-10 block select-none text-center font-display text-[clamp(96px,21vw,310px)] font-bold uppercase leading-[1.2] text-white">
-            Malik
+            Malik<span className="text-primary">.</span>
           </Link>
 
           <div className="flex flex-col gap-4 border-t border-white/10 pt-6 font-sans text-base text-nav sm:flex-row sm:items-center sm:justify-between">
