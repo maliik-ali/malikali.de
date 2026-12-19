@@ -16,7 +16,7 @@ export function ProductCards({ className }: { className?: string }) {
             <SectionTag>For SaaS founders</SectionTag>
             <h2 className="t-h2 mt-4 max-w-[900px] text-white">Pick the result you want. Fixed price. No sales calls.</h2>
           </div>
-          <p className="t-body max-w-[380px]">Pick a product, pay online, fill a short form. You get the result in days, not months.</p>
+          <p className="t-body max-w-[380px]">Pick a result. Pay online. Get it in days, not months.</p>
         </Reveal>
 
         <div className="mt-12 grid gap-5 md:mt-20 lg:grid-cols-3">
