@@ -24,7 +24,7 @@ export function ProductCards({ className }: { className?: string }) {
             <Reveal key={o.slug} delay={0.08 * i} className="h-full">
               <article
                 className={cn(
-                  "flex h-full flex-col border p-8 md:p-10",
+                  "flex h-full flex-col rounded-3xl border p-8 md:p-10",
                   o.highlight ? "border-primary bg-primary text-primary-foreground" : "border-white/10 bg-card text-white"
                 )}
               >
@@ -33,7 +33,7 @@ export function ProductCards({ className }: { className?: string }) {
                     {o.label}
                   </span>
                   {o.badge && (
-                    <span className={cn("px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]", o.highlight ? "bg-background text-primary" : "bg-primary text-primary-foreground")}>
+                    <span className={cn("rounded-full px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]", o.highlight ? "bg-background text-primary" : "bg-primary text-primary-foreground")}>
                       {o.badge}
                     </span>
                   )}
@@ -46,20 +46,21 @@ export function ProductCards({ className }: { className?: string }) {
                   <p className="font-display text-[44px] font-bold leading-none">{o.price}</p>
                   <p className={cn("mt-2 font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>{o.time}</p>
                   <div className="mt-3 min-h-[36px]">
-                    {o.save && <p className="inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
+                    {o.save && <p className="inline-block rounded-full bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">{o.save}</p>}
                   </div>
                 </div>
 
                 <Link
                   href={o.href}
                   className={cn(
-                    "t-btn group mt-4 inline-flex h-14 w-full items-center justify-center gap-1 px-6 transition-colors",
+                    "t-btn group mt-4 inline-flex h-14 w-full items-center rounded-full justify-center gap-1 px-6 transition-colors",
                     o.highlight ? "bg-background text-white hover:bg-black" : "bg-primary text-primary-foreground hover:bg-white"
                   )}
                 >
                   {o.cta}
                   <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
                 </Link>
+                <p className={cn("mt-3 text-center font-sans text-sm", o.highlight ? "opacity-70" : "text-white/60")}>Pay online. On time, or your money back.</p>
 
                 <div className={cn("mt-8 border-t pt-6", o.highlight ? "border-black/15" : "border-white/10")}>
                   <p className="font-display text-base font-semibold">What you get:</p>
