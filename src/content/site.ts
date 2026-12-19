@@ -36,7 +36,7 @@ export const stats = [
   { value: "62%", label: "Avg conversion lift" },
 ];
 
-export const coreFocus = ["Strategy", "Research", "Design"];
+export const coreFocus = ["Design Systems", "Product Redesign", "UX Audit"];
 
 export const services = [
   { title: "Full Product Design", image: framer("dhLRCfOQqTKVqQo1oL5oVq9p4I.webp") },
