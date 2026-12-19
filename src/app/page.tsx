@@ -17,9 +17,9 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero />
+      <CoreFocus />
       <ProductCards />
       <HomeAbout />
-      <CoreFocus />
       {/* <HomeOffer /> */}
       <section className="bg-card py-24 md:py-40">
         <div className="container-site">

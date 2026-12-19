@@ -29,7 +29,7 @@ export const heroVideo = `${ASSETS}/assets/IZvIX5B57EIO6pFbqxDXK6hYoXs.mp4`;
 export const aboutImage = framer("IxZBufqSlRqdrHIxGxZ0X7vps.jpeg");
 
 export const stats = [
-  { value: "132+", label: "Products Designed" },
+  { value: "10+", label: "Years designing SaaS products" },
   { value: "1M+", label: "Users Reached" },
   { value: "62%", label: "Avg conversion lift" },
 ];
