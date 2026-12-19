@@ -37,7 +37,16 @@ export function HomeAbout() {
               {stats.map((s) => (
                 <div key={s.label} className="pl-4 first:pl-0">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-primary">{s.value}</dd>
+                  <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-primary">{s.value.endsWith("★") ? (
+                      <>
+                        {s.value.slice(0, -1)}
+                        <svg viewBox="0 0 24 24" aria-hidden className="ml-0.5 inline-block size-[0.55em] -translate-y-[0.3em] fill-current">
+                          <path d="M12 1.5l2.9 7.6 8.1.5-6.3 5.1 2.1 7.8L12 18l-6.8 4.5 2.1-7.8L1 9.6l8.1-.5z" />
+                        </svg>
+                      </>
+                    ) : (
+                      s.value
+                    )}</dd>
                   <dd className="font-sans text-sm text-white md:text-base">{s.label}</dd>
                 </div>
               ))}
