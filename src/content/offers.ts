@@ -24,8 +24,8 @@ export const offers: Offer[] = [
     number: "01",
     label: "For Revenue",
     name: "Get More Paying Customers",
-    what: "Redesign of the SaaS screens that make you money",
-    outcome: "Turn the visitors and trials you already have into paying customers.",
+    what: "Product Redesign that wins new customers and keeps existing ones",
+    outcome: "Turn more trials into paying customers and keep existing users longer. Redesigned in 5–7 days.",
     price: "From €690",
     time: "per screen module · 5–7 days",
     bullets: [
