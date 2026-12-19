@@ -32,7 +32,7 @@ export function HomeHero() {
         </Reveal>
         <Reveal delay={0.15}>
           <p className="t-lead mt-10 max-w-[1126px]">
-            I redesign the screens of your SaaS so more visitors become paying customers and existing users stay longer. Pick a result, pay online, get it in days. No sales calls, no 3-month projects.
+            I help startups and founders design apps, dashboards, and websites — I redesign your SaaS screens to turn more visitors into paying customers and keep existing users longer. Fixed price, delivered in days. From complex user flows to full scaleable design systems, I make products easier to use, faster to understand, and built to grow.
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-14">
