@@ -1,9 +1,12 @@
 import { ThinStar } from "@/components/site/icons";
 import { SectionTag } from "@/components/site/section-tag";
 import { coreFocus } from "@/content/site";
+import { getT } from "@/lib/i18n-server";
 
 /** "My core focus" giant word marquee. */
-export function CoreFocus({ withTag = true }: { withTag?: boolean }) {
+export async function CoreFocus({ withTag = true }: { withTag?: boolean }) {
+  const t = await getT();
+  const label = t("My core SaaS focus", "Mein SaaS-Fokus");
   const words = [...coreFocus].reverse(); // Design · Research · Strategy
   const row = (
     <div className="flex shrink-0 items-center">
@@ -16,8 +19,8 @@ export function CoreFocus({ withTag = true }: { withTag?: boolean }) {
     </div>
   );
   return (
-    <section aria-label="My core SaaS focus" className={withTag ? "overflow-hidden pb-16 md:pb-24" : "overflow-hidden"}>
-      {withTag && <SectionTag center>My core SaaS focus</SectionTag>}
+    <section aria-label={label} className={withTag ? "overflow-hidden pb-16 md:pb-24" : "overflow-hidden"}>
+      {withTag && <SectionTag center>{label}</SectionTag>}
       <ul className="sr-only">
         {coreFocus.map((w) => <li key={w}>{w}</li>)}
       </ul>

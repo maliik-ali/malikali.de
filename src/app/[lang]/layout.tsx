@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/plus-jakarta-sans";
+import { SiteNav } from "@/components/site/site-nav";
+import { SiteFooter } from "@/components/site/site-footer";
+import { themeInitScript } from "@/components/site/theme-toggle";
+import { LangProvider } from "@/components/site/lang";
+import { CookieConsent } from "@/components/site/cookie-consent";
+import { site, siteText } from "@/content/site";
+import { getLang } from "@/lib/i18n-server";
+import { locales, tr } from "@/lib/i18n";
+import "./globals.css";
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const { title, description } = siteText(tr(lang));
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: title, template: "%s — Malik Ali" },
+    description,
+    openGraph: { type: "website", siteName: site.name, title, description, locale: lang === "de" ? "de_DE" : "en_US" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const lang = await getLang();
+  return (
+    <html lang={lang} className="antialiased" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col">
+        <LangProvider lang={lang}>
+          <SiteNav />
+          <main id="main" className="flex-1">{children}</main>
+          <SiteFooter />
+          <CookieConsent />
+        </LangProvider>
+      </body>
+    </html>
+  );
+}

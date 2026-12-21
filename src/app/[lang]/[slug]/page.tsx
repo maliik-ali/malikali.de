@@ -7,21 +7,25 @@ import { SectionTag } from "@/components/site/section-tag";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { StackGallery } from "@/components/sections/stack-gallery";
 import { getProject, getProjects } from "@/lib/content";
+import { getLang, pageMeta } from "@/lib/i18n-server";
+import { tr } from "@/lib/i18n";
 
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
-  const p = await getProject((await params).slug);
-  return p ? { title: p.card, description: p.summary, openGraph: { images: [p.cover] } } : {};
+export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">): Promise<Metadata> {
+  const p = await getProject((await params).slug, await getLang());
+  return p ? pageMeta(`/${p.slug}`, { title: p.card, description: p.summary, openGraph: { images: [p.cover] } }) : {};
 }
 
 /* eslint-disable @next/next/no-img-element */
-export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
-  const p = await getProject((await params).slug);
+export default async function CaseStudyPage({ params }: PageProps<"/[lang]/[slug]">) {
+  const lang = await getLang();
+  const t = tr(lang);
+  const p = await getProject((await params).slug, lang);
   if (!p) notFound();
-  const all = await getProjects();
+  const all = await getProjects(lang);
   const related = p.related.map((s) => all.find((x) => x.slug === s)).filter((x) => x !== undefined);
 
   return (
@@ -45,10 +49,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
           </Reveal>
           <aside className="lg:pt-15">
             <Reveal className="relative overflow-hidden border border-foreground/10 bg-[radial-gradient(120%_80%_at_100%_0%,rgba(201,243,29,0.14),transparent_60%),var(--card)] p-10 lg:sticky lg:top-32">
-              <h2 className="t-h4 text-foreground">Project Information</h2>
+              <h2 className="t-h4 text-foreground">{t("Project Information", "Projektinformationen")}</h2>
               <dl className="mt-6 space-y-4">
                 <div>
-                  <dt className="font-sans text-base text-muted-foreground">Deliverables:</dt>
+                  <dt className="font-sans text-base text-muted-foreground">{t("Deliverables:", "Leistungen:")}</dt>
                   <dd className="t-h4 text-foreground">UX/UI Design</dd>
                 </div>
                 {p.info.map((i) => (
@@ -65,15 +69,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
 
       <section className="relative px-4 pb-10 md:px-[50px]">
         <div aria-hidden className="glow -left-[70px] -top-[200px] size-[150px]" />
-        <StackGallery images={p.gallery} title={p.card} />
+        <StackGallery images={p.gallery} title={p.card} screenLabel={t("screen", "Screen")} />
       </section>
 
       <section className="py-24 md:py-40">
         <div className="container-site">
           <Reveal className="flex items-start justify-between gap-6">
             <div>
-              <SectionTag>Latest Case Studies</SectionTag>
-              <h2 className="t-h2 mt-4 text-foreground">Related Works</h2>
+              <SectionTag>{t("Latest Case Studies", "Weitere Fallstudien")}</SectionTag>
+              <h2 className="t-h2 mt-4 text-foreground">{t("Related Works", "Ähnliche Projekte")}</h2>
             </div>
             <Sparkle className="hidden size-[134px] shrink-0 animate-float md:block" />
           </Reveal>

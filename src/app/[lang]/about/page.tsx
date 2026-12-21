@@ -9,30 +9,35 @@ import { Services } from "@/components/sections/services";
 import { TestimonialTicker } from "@/components/sections/testimonials";
 import { aboutImage, experience, process, site, skills, tools } from "@/content/site";
 import { cn, framer } from "@/lib/utils";
+import { getT, pageMeta } from "@/lib/i18n-server";
 
-export const metadata: Metadata = { title: "About" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return pageMeta("/about", { title: t("About", "Über mich") });
+}
 
 /* eslint-disable @next/next/no-img-element */
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getT();
   return (
     <>
-      <PageBanner tag="Product Design Expert" lines={["Malik", "Ali"]} aside={<ArcBadge />} />
+      <PageBanner tag={t("Product Design Expert", "Experte für Produktdesign")} lines={["Malik", "Ali"]} aside={<ArcBadge />} />
 
       {/* About */}
       <section className="relative overflow-hidden py-24 md:py-40">
         <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_502px]">
           <Reveal>
-            <SectionTag>About Me</SectionTag>
-            <h2 className="t-h2 mt-4 text-foreground">Product Designer based in Germany</h2>
+            <SectionTag>{t("About Me", "Über mich")}</SectionTag>
+            <h2 className="t-h2 mt-4 text-foreground">{t("Product Designer based in Germany", "Product Designer in Deutschland")}</h2>
             <div className="t-body mt-6 max-w-[596px] space-y-4">
-              <p>Hey Friends — I design SaaS, AI products, and web platforms for startups and founders who want their product to be understood and loved by users.</p>
-              <p>I&apos;ve spent the past several years helping founders turn complex ideas into clean, simple, and scaleable products — dashboards, platforms, marketplaces, and AI-powered tools across Fintech, Edtech, SaaS, and beyond.</p>
-              <p>My goal is simple: design products users understand, and developers can build with confidence.</p>
+              <p>{t("Hey Friends — I design SaaS, AI products, and web platforms for startups and founders who want their product to be understood and loved by users.", "Hallo zusammen, ich gestalte SaaS, KI-Produkte und Webplattformen für Startups und Gründer, die wollen, dass Nutzer ihr Produkt verstehen und lieben.")}</p>
+              <p>{t("I’ve spent the past several years helping founders turn complex ideas into clean, simple, and scaleable products — dashboards, platforms, marketplaces, and AI-powered tools across Fintech, Edtech, SaaS, and beyond.", "Seit vielen Jahren helfe ich Gründern, komplexe Ideen in klare, einfache und skalierbare Produkte zu verwandeln: Dashboards, Plattformen, Marktplätze und KI-gestützte Tools in Fintech, Edtech, SaaS und darüber hinaus.")}</p>
+              <p>{t("My goal is simple: design products users understand, and developers can build with confidence.", "Mein Ziel ist einfach: Produkte gestalten, die Nutzer verstehen und die Entwickler mit Sicherheit umsetzen können.")}</p>
             </div>
             <a href={`mailto:${site.email}`} className="group mt-10 flex items-center gap-6">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary"><Mail className="h-[18px] w-5" /></span>
               <span>
-                <span className="block font-sans text-base text-muted-foreground">Email me</span>
+                <span className="block font-sans text-base text-muted-foreground">{t("Email me", "Schreiben Sie mir")}</span>
                 <span className="t-h4 block text-foreground transition-colors group-hover:text-accent">{site.email}</span>
               </span>
             </a>
@@ -51,11 +56,11 @@ export default function AboutPage() {
         <div aria-hidden className="glow -right-[122px] top-1/2 size-[192px]" />
         <div className="container-site">
           <Reveal>
-            <SectionTag>My End-to-End</SectionTag>
-            <h2 className="t-h2 mt-4 text-foreground">Work Process</h2>
+            <SectionTag>{t("My End-to-End", "Von Anfang bis Ende")}</SectionTag>
+            <h2 className="t-h2 mt-4 text-foreground">{t("Work Process", "Arbeitsprozess")}</h2>
           </Reveal>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {process.map((p, i) => (
+            {process(t).map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.08} className="group h-full border border-foreground/5 bg-background p-8 transition-colors hover:border-accent/40 md:min-h-[467px]">
                   <img src={p.icon} alt="" width={62} height={61} className="h-[61px] w-[62px] transition-transform duration-500 group-hover:rotate-12" />
@@ -72,17 +77,17 @@ export default function AboutPage() {
       <section className="bg-card py-24 md:py-40">
         <div className="container-site grid items-center gap-14 lg:grid-cols-[600px_1fr]">
           <Reveal>
-            <SectionTag>Professional Skills</SectionTag>
-            <h2 className="t-h2 mt-4 text-foreground">Tools &amp; Tech</h2>
+            <SectionTag>{t("Professional Skills", "Fachliche Kompetenzen")}</SectionTag>
+            <h2 className="t-h2 mt-4 text-foreground">{t("Tools & Tech", "Tools & Technik")}</h2>
             <ul className="mt-6 grid gap-x-15 gap-y-6 sm:grid-cols-2">
-              {skills.map((s) => (
+              {skills(t).map((s) => (
                 <li key={s} className="t-h4 flex items-center gap-4 text-foreground">
                   <Check className="h-5 w-6 shrink-0" />
                   {s}
                 </li>
               ))}
             </ul>
-            <CircleButton href="/contact" className="mt-10">Contact</CircleButton>
+            <CircleButton href="/contact" className="mt-10">{t("Contact", "Kontakt")}</CircleButton>
           </Reveal>
           <ul className="grid grid-cols-3 gap-4 justify-self-center sm:gap-14 lg:justify-self-end">
             {tools.map((t, i) => (
@@ -102,12 +107,12 @@ export default function AboutPage() {
         <div aria-hidden className="glow -left-12 top-[577px] size-24" />
         <div className="container-site">
           <Reveal>
-            <SectionTag>Teams I Worked With</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[808px] text-foreground">Education and Experience</h2>
+            <SectionTag>{t("Teams I Worked With", "Teams, mit denen ich gearbeitet habe")}</SectionTag>
+            <h2 className="t-h2 mt-4 max-w-[808px] text-foreground">{t("Education and Experience", "Ausbildung und Erfahrung")}</h2>
           </Reveal>
           <ol className="relative mt-14 space-y-4 md:pl-24">
             <span aria-hidden className="absolute bottom-8 left-[15px] top-8 hidden w-px bg-foreground/10 md:block" />
-            {experience.map((e, i) => (
+            {experience(t).map((e, i) => (
               <li key={e.title} className="relative">
                 <span aria-hidden className="absolute -left-24 top-1/2 hidden size-8 -translate-y-1/2 rounded-full border border-accent bg-background p-2 md:block">
                   <span className="block size-full rounded-full bg-primary" />

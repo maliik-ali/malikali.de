@@ -1,12 +1,14 @@
-import Link from "next/link";
+import { Link } from "@/components/site/lang";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { offers } from "@/content/offers";
 import { cn } from "@/lib/utils";
+import { getT } from "@/lib/i18n-server";
 
 /** Three productized services shown like product cards. */
-export function ProductCards({ className }: { className?: string }) {
+export async function ProductCards({ className }: { className?: string }) {
+  const t = await getT();
   return (
     <section
       id="products"
@@ -16,18 +18,18 @@ export function ProductCards({ className }: { className?: string }) {
       <div className="container-site">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionTag>For SaaS founders</SectionTag>
+            <SectionTag>{t("For SaaS founders", "Für SaaS-Gründer")}</SectionTag>
             <h2 className="t-h2 mt-4 max-w-[900px] text-foreground">
-              Pick the result you want. Fixed price. No sales calls.
+              {t("Pick the result you want. Fixed price. No sales calls.", "Wählen Sie Ihr Ergebnis. Festpreis. Keine Verkaufsgespräche.")}
             </h2>
           </div>
           <p className="t-body max-w-[380px]">
-            Pick a result. Pay online. Get it in days, not months.
+            {t("Pick a result. Pay online. Get it in days, not months.", "Ergebnis wählen. Online bezahlen. In Tagen statt Monaten geliefert.")}
           </p>
         </Reveal>
 
         <div className="mt-12 grid gap-5 md:mt-20 lg:grid-cols-3 lg:grid-rows-[repeat(4,auto)] lg:gap-y-0">
-          {offers.map((o, i) => (
+          {offers(t).map((o, i) => (
             <Reveal
               key={o.slug}
               delay={0.08 * i}

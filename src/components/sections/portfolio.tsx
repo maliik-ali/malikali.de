@@ -1,15 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/site/lang";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
+import { useT } from "@/components/site/lang";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
 /** Project card: on hover the lime title slides up and a lime "View" bubble follows the cursor (as on Framer). */
 export function PortfolioCard({ project, className }: { project: Project; className?: string }) {
+  const t = useT();
   const ref = useRef<HTMLAnchorElement>(null);
   const [hover, setHover] = useState(false);
   const x = useMotionValue(0);
@@ -49,7 +51,7 @@ export function PortfolioCard({ project, className }: { project: Project; classN
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
             className="t-btn pointer-events-none absolute z-20 hidden size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-0.5 rounded-full bg-primary text-[14px] text-primary-foreground md:flex"
           >
-            View <ArrowUpRight className="size-4" />
+            {t("View", "Ansehen")} <ArrowUpRight className="size-4" />
           </motion.span>
         )}
       </AnimatePresence>

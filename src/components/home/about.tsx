@@ -3,15 +3,17 @@ import { ZMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { aboutImage, stats } from "@/content/site";
+import { getT } from "@/lib/i18n-server";
 
-export function HomeAbout() {
+export async function HomeAbout() {
+  const t = await getT();
   return (
     <section className="pb-24 md:pb-40">
       <div className="container-site">
         <Reveal className="flex items-start justify-between gap-8">
           <div>
-            <SectionTag>About Me</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[1116px] text-foreground">Product Designer based in Stuttgart, Germany</h2>
+            <SectionTag>{t("About Me", "Über mich")}</SectionTag>
+            <h2 className="t-h2 mt-4 max-w-[1116px] text-foreground">{t("Product Designer based in Stuttgart, Germany", "Product Designer aus Stuttgart")}</h2>
           </div>
           <ZMark className="hidden size-[98px] shrink-0 md:block" />
         </Reveal>
@@ -25,16 +27,29 @@ export function HomeAbout() {
           </Reveal>
           <Reveal delay={0.1} className="lg:pt-6">
             <div className="t-body space-y-4">
-              <p>Hey Friends — I&apos;m Malik Ali. I design SaaS, AI products, and web platforms for startups and founders who want their product to be understood and loved by users.</p>
-              <p>
-                I&apos;ve spent the past several years helping founders turn complex ideas into <strong className="font-bold">clean, simple, and scaleable products</strong> — dashboards, platforms, marketplaces, and AI-powered tools across Fintech, Edtech, SaaS, and beyond.
-              </p>
-              <p>
-                My goal is simple: <strong className="font-bold">design products users understand, and developers can build with confidence.</strong>
-              </p>
+              {t(
+                <>
+                  <p>Hey Friends — I&apos;m Malik Ali. I design SaaS, AI products, and web platforms for startups and founders who want their product to be understood and loved by users.</p>
+                  <p>
+                    I&apos;ve spent the past several years helping founders turn complex ideas into <strong className="font-bold">clean, simple, and scaleable products</strong> — dashboards, platforms, marketplaces, and AI-powered tools across Fintech, Edtech, SaaS, and beyond.
+                  </p>
+                  <p>
+                    My goal is simple: <strong className="font-bold">design products users understand, and developers can build with confidence.</strong>
+                  </p>
+                </>,
+                <>
+                  <p>Hallo zusammen, ich bin Malik Ali. Ich gestalte SaaS, KI-Produkte und Webplattformen für Startups und Gründer, die wollen, dass Nutzer ihr Produkt verstehen und lieben.</p>
+                  <p>
+                    Seit vielen Jahren helfe ich Gründern, komplexe Ideen in <strong className="font-bold">klare, einfache und skalierbare Produkte</strong> zu verwandeln: Dashboards, Plattformen, Marktplätze und KI-gestützte Tools in Fintech, Edtech, SaaS und darüber hinaus.
+                  </p>
+                  <p>
+                    Mein Ziel ist einfach: <strong className="font-bold">Produkte gestalten, die Nutzer verstehen und die Entwickler mit Sicherheit umsetzen können.</strong>
+                  </p>
+                </>
+              )}
             </div>
             <dl className="mt-10 grid grid-cols-3 gap-4 divide-x divide-foreground/10">
-              {stats.map((s) => (
+              {stats(t).map((s) => (
                 <div key={s.label} className="pl-4 first:pl-0">
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-accent">{s.value.endsWith("★") ? (
@@ -51,7 +66,7 @@ export function HomeAbout() {
                 </div>
               ))}
             </dl>
-            <CircleButton href="/contact" className="mt-10">Contact me</CircleButton>
+            <CircleButton href="/contact" className="mt-10">{t("Contact me", "Kontakt")}</CircleButton>
           </Reveal>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "./lang";
 
 export const THEME_KEY = "theme";
 
@@ -25,6 +26,8 @@ function applyTheme(next: "light" | "dark") {
  * server HTML matches whatever theme the init script picked (no hydration flash).
  */
 export function ThemeToggle({ className }: { className?: string }) {
+  const t = useT();
+  const label = t("Switch between light and dark mode", "Zwischen hellem und dunklem Modus wechseln");
   const toggle = () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,8 +40,8 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch between light and dark mode"
-      title="Switch between light and dark mode"
+      aria-label={label}
+      title={label}
       className={cn(
         "grid size-11 shrink-0 place-items-center rounded-full border border-foreground/15 text-foreground transition-colors hover:border-accent hover:text-accent",
         className

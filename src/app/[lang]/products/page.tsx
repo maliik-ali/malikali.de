@@ -4,10 +4,19 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { products } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { getT, pageMeta } from "@/lib/i18n-server";
 
-export const metadata: Metadata = { title: "Products", description: "Tools Malik Ali designed and launched for learners and builders: Deutli and WerkUI." };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return pageMeta("/products", {
+    title: t("Products", "Produkte"),
+    description: t("Tools Malik Ali designed and launched for learners and builders: Deutli and WerkUI.", "Tools, die Malik Ali für Lernende und Entwickler gestaltet und gelauncht hat: Deutli und WerkUI."),
+  });
+}
 
-function Screenshot({ p }: { p: (typeof products)[number] }) {
+type Product = ReturnType<typeof products>[number];
+
+function Screenshot({ p, alt }: { p: Product; alt: string }) {
   const dark = p.theme === "dark";
   return (
     <div
@@ -29,27 +38,28 @@ function Screenshot({ p }: { p: (typeof products)[number] }) {
           <span className="w-[27px]" />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.screenshot} alt={`${p.name} website screenshot`} loading="lazy" className="aspect-[612/317] w-full object-cover object-top" />
+        <img src={p.screenshot} alt={alt} loading="lazy" className="aspect-[612/317] w-full object-cover object-top" />
       </div>
     </div>
   );
 }
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const t = await getT();
   return (
     <section className="py-20 md:pt-[150px] md:pb-[150px]">
       <div className="container-site">
         <Reveal>
-          <SectionTag>PRODUCTS</SectionTag>
-          <h1 className="t-h2 mt-4 text-foreground">Products I’ve built</h1>
-          <p className="mt-4 font-sans text-lg text-muted-foreground">Tools I designed and launched for learners and builders.</p>
+          <SectionTag>{t("PRODUCTS", "PRODUKTE")}</SectionTag>
+          <h1 className="t-h2 mt-4 text-foreground">{t("Products I’ve built", "Meine eigenen Produkte")}</h1>
+          <p className="mt-4 font-sans text-lg text-muted-foreground">{t("Tools I designed and launched for learners and builders.", "Tools, die ich für Lernende und Entwickler gestaltet und gelauncht habe.")}</p>
         </Reveal>
         <div className="mt-14 space-y-7">
-          {products.map((p, i) => (
+          {products(t).map((p, i) => (
             <Reveal key={p.name}>
               <article className={cn("group grid items-center gap-6 rounded-[18px] bg-card p-4 md:p-4 lg:grid-cols-[656px_1fr] lg:gap-6", i % 2 === 1 && "lg:grid-cols-[1fr_656px]")}>
                 <div className={cn(i % 2 === 1 && "lg:order-2")}>
-                  <Screenshot p={p} />
+                  <Screenshot p={p} alt={t(`${p.name} website screenshot`, `Screenshot der Website von ${p.name}`)} />
                 </div>
                 <div className="px-3 pb-6 lg:px-7 lg:py-8">
                   <h2 className="t-h3 text-foreground">{p.name}</h2>

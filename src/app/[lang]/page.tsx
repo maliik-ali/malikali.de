@@ -11,9 +11,15 @@ import { Awards } from "@/components/sections/awards";
 import { CircleButton } from "@/components/site/buttons";
 import { Sparkle } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
+import { getLang, pageMeta } from "@/lib/i18n-server";
+import { tr } from "@/lib/i18n";
+
+export const generateMetadata = () => pageMeta("/");
 
 export default async function HomePage() {
-  const projects = await getProjects();
+  const lang = await getLang();
+  const t = tr(lang);
+  const projects = await getProjects(lang);
   return (
     <>
       <HomeHero />
@@ -24,14 +30,14 @@ export default async function HomePage() {
       <section className="bg-card py-24 md:py-40">
         <div className="container-site">
           <Reveal className="flex items-center justify-center gap-6">
-            <h2 className="t-giant text-foreground">Portfolio</h2>
+            <h2 className="t-giant text-foreground">{t("Portfolio", "Portfolio")}</h2>
             <Sparkle className="hidden size-[100px] shrink-0 animate-float md:block md:size-[134px]" />
           </Reveal>
           <div className="mt-14 md:mt-20">
             <PortfolioGrid list={projects} />
           </div>
           <div className="mt-20 flex justify-center">
-            <CircleButton href="/project">All Projects</CircleButton>
+            <CircleButton href="/project">{t("All Projects", "Alle Projekte")}</CircleButton>
           </div>
         </div>
       </section>

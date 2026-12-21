@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/site/lang";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Reveal } from "@/components/site/reveal";
+import { useT } from "@/components/site/lang";
 import { SectionTag } from "@/components/site/section-tag";
 import { services } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -11,16 +12,17 @@ import { cn } from "@/lib/utils";
 /** "Expertise Solutions" list; hovering a row floats its image to the right. */
 export function Services({ className }: { className?: string }) {
   const [hover, setHover] = useState<number | null>(null);
+  const t = useT();
   return (
     <section className={cn("relative overflow-hidden py-24 md:py-40", className)}>
       <div aria-hidden className="glow -right-[75px] top-1/2 size-[150px]" />
       <div className="container-site">
         <Reveal>
-          <SectionTag>Services</SectionTag>
-          <h2 className="t-h2 mt-4 text-foreground">Expertise Solutions</h2>
+          <SectionTag>{t("Services", "Leistungen")}</SectionTag>
+          <h2 className="t-h2 mt-4 text-foreground">{t("Expertise Solutions", "Meine Expertise")}</h2>
         </Reveal>
         <ul className="relative mt-10 md:mt-16" onMouseLeave={() => setHover(null)}>
-          {services.map((s, i) => (
+          {services(t).map((s, i) => (
             <li key={s.title} className="relative">
               <Link
                 href="/contact"
