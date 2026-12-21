@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import { QuoteMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
@@ -51,10 +52,20 @@ export async function TestimonialTicker() {
       {testimonials(t).map((q, i) => (
         <figure key={i} className="w-[min(808px,85vw)] shrink-0 text-center">
           <QuoteMark className="mx-auto h-[99px] w-[129px]" />
-          <blockquote lang="en" className="t-h4 mt-10 text-muted-foreground">{q.quote}</blockquote>
-          <figcaption className="mt-8">
-            <p className="t-h4 text-soft">{q.name}</p>
-            <p className="font-sans text-base text-muted-foreground">{q.role}</p>
+          <p className="mt-8 flex items-center justify-center gap-1 text-primary" aria-label={t(`Rated ${q.rating} out of 5`, `Bewertet mit ${q.rating} von 5`)}>
+            {Array.from({ length: q.rating }, (_, s) => (
+              <Star key={s} aria-hidden className="size-5 fill-current" />
+            ))}
+          </p>
+          <blockquote lang="en" className="t-h4 mt-6 text-muted-foreground">{q.quote}</blockquote>
+          <figcaption className="mt-8 flex items-center justify-center gap-4 text-left">
+            <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-base font-semibold text-primary-foreground">
+              {q.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+            </span>
+            <span>
+              <span className="t-h4 block text-foreground">{q.name}</span>
+              <span className="block font-sans text-base text-muted-foreground">{q.role}</span>
+            </span>
           </figcaption>
         </figure>
       ))}
@@ -69,7 +80,7 @@ export async function TestimonialTicker() {
         </Reveal>
       </div>
       <div className="mt-16 [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]">
-        <div className="flex w-max animate-[marquee_60s_linear_infinite] hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-[marquee_160s_linear_infinite] hover:[animation-play-state:paused]">
           {row}
           <div aria-hidden className="flex">{row}</div>
         </div>

@@ -5,7 +5,6 @@ import { CircleButton } from "@/components/site/buttons";
 import { Calendar, Check, Mail, ZMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
-import { Services } from "@/components/sections/services";
 import { TestimonialTicker } from "@/components/sections/testimonials";
 import { aboutImage, experience, process, site, skills, tools } from "@/content/site";
 import { cn, framer } from "@/lib/utils";
@@ -134,7 +133,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <Services className="bg-card" />
       <TestimonialTicker />
     </>
   );

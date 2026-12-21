@@ -1,3 +1,4 @@
+import reviews from "./testimonials.json";
 import { ASSETS, framer } from "@/lib/utils";
 import type { T } from "@/lib/i18n";
 
@@ -78,26 +79,8 @@ export const featuredTestimonial = (t: T) => ({
   image: framer("ga0yDXNgJGOLg45RM3JIEPPOnZo.jpeg"),
 });
 
-export const testimonials = (t: T) => [
-  {
-    quote:
-      "Malik is a great designer. I worked with him over the course of a month and a half to come up with new UI for our app, and he was great to work with. His English is great and he communicates really well. His designs are neat and well organized, and I really like his creative style. Sometimes slow to respond but he was moving at the time so very understandable.",
-    name: "Jhon Fig",
-    role: t("🚀 Co-Founder & CEO", "🚀 Mitgründer & CEO"),
-  },
-  {
-    quote:
-      "This was the second time I hired Malik and it wasn't the last time. He is definitely my favorite UX/UI designer on Upwork. Malik is very passionate about his work and he loves to solve complex tasks. I am surprised by his speed: I have no idea how someone can come up with so many good ideas in such a short amount of time. Malik is a true talent.",
-    name: "Andreas",
-    role: t("Founder", "Gründer"),
-  },
-  {
-    quote:
-      "Malik is a highly talented UX/UI designer. His designs are modern and clean. But what I liked most working with Malik was his perfectionism: He's very detail-oriented and passionate. The communication was great and I am looking forward to work with him again in the future. If you want someone extraordinary in your team, he's your man!",
-    name: "Ismail Metaich",
-    role: t("Founder", "Gründer"),
-  },
-];
+export const testimonials = (t: T) =>
+  reviews.map((r) => ({ ...r, role: t(r.role.en, r.role.de) }));
 
 export const process = (t: T) => [
   {

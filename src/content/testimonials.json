@@ -1,0 +1,71 @@
+[
+  {
+    "quote": "Ali is an exceptional UX designer! He delivered an extremely thorough and insightful UX audit of our landing page in less than 24 hours. He identified critical conversion friction points that we hadn't noticed and provided very clear, practical solutions. The roadmap he provided made it super easy for our team to start fixing issues right away. Highly recommended for anyone looking to optimize their SaaS landing page!",
+    "name": "Andrew Bennet",
+    "role": {
+      "en": "SaaS landing page audit",
+      "de": "Audit einer SaaS-Landingpage"
+    },
+    "rating": 5,
+    "date": "2026-09"
+  },
+  {
+    "quote": "This was the second time I hired Malik and it wasn't the last time. He is definitely my favorite UX/UI designer on Upwork. Malik is very passionate about his work and he loves to solve complex tasks. I am surprised by his speed: I have no idea how someone can come up with so many good ideas in such a short amount of time. Malik is a true talent.",
+    "name": "Andreas Schneider",
+    "role": {
+      "en": "Founder · education website",
+      "de": "Gründer · Bildungswebsite"
+    },
+    "rating": 5,
+    "date": "2020-11"
+  },
+  {
+    "quote": "Ali has a very good taste and could solve finally our Factsheet. He was able what 5 designers could not do... find a really good final design for an old school B2B industry. He was fast and very detail oriented.",
+    "name": "Alexander Mueller",
+    "role": {
+      "en": "Matika · B2B industry",
+      "de": "Matika · B2B-Industrie"
+    },
+    "rating": 5,
+    "date": "2022-11"
+  },
+  {
+    "quote": "Malik is a highly talented UX/UI designer. His designs are modern and clean. But what I liked most working with Malik was his perfectionism: He's very detail-oriented and passionate. The communication was great and I am looking forward to work with him again in the future. If you want someone extraordinary in your team, he's your man!",
+    "name": "Ismail Metaich",
+    "role": {
+      "en": "Founder",
+      "de": "Gründer"
+    },
+    "rating": 5
+  },
+  {
+    "quote": "Malik is awesome! He always wants to learn and improve and it was such a pleasure working with him. I loved working with him and hope to work together in the future!",
+    "name": "John Figueiredo",
+    "role": {
+      "en": "🚀 Co-Founder & CEO, Plaito",
+      "de": "🚀 Mitgründer & CEO, Plaito"
+    },
+    "rating": 5,
+    "date": "2023-07"
+  },
+  {
+    "quote": "Malik is a great designer. I worked with him over the course of a month and a half to come up with new UI for our app, and he was great to work with. His English is great and he communicates really well. His designs are neat and well organized, and I really like his creative style.",
+    "name": "Daniel Pantuso",
+    "role": {
+      "en": "EatUP · app UI design",
+      "de": "EatUP · App-UI-Design"
+    },
+    "rating": 5,
+    "date": "2020-10"
+  },
+  {
+    "quote": "Malik is an excellent UI designer with great experience and communication skills.",
+    "name": "Torsten Daerr",
+    "role": {
+      "en": "Long-term UI/UX project",
+      "de": "Langfristiges UI/UX-Projekt"
+    },
+    "rating": 5,
+    "date": "2020-10"
+  }
+]
