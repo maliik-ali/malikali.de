@@ -36,12 +36,12 @@ export async function ArcBadge({
       {/* Lime circle; on hover it grows, turns dark, and the arrow flies out top-right while a new one comes in from bottom-left */}
       <span className="relative grid size-[70px] place-items-center overflow-hidden rounded-full bg-primary text-primary-foreground transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110 group-hover:bg-ink group-hover:text-primary group-focus-visible:scale-110 md:size-[93px]">
         <ArrowUpRight
-          className="size-9 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-[150%] group-hover:-translate-y-[150%] md:size-11"
+          className="size-6 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-[150%] group-hover:-translate-y-[150%] md:size-7"
           strokeWidth={1.8}
         />
         <ArrowUpRight
           aria-hidden
-          className="absolute size-9 -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 md:size-11"
+          className="absolute size-6 -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 md:size-7"
           strokeWidth={1.8}
         />
       </span>
