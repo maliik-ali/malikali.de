@@ -31,23 +31,24 @@
   --scrim: 13 13 13;                /* rgb triple for hero readability scrim */
   --ribbon: 201 243 29;             /* rgb triple for the canvas ribbon lines */
   --glow-opacity: 0.55;
+  --shape-thin: #c9f31d;            /* thin brand shapes (star) */
   color-scheme: dark;
 }
 
 /*
  * Light theme. Lime stays the brand fill (buttons, badges, highlight cards);
  * lime used as text or thin strokes switches to a deep olive so it passes
- * WCAG AA on the light surfaces (#4b6a00: 5.8:1 on background, 6.3:1 on white).
+ * WCAG AA on the light surfaces (#4b6a00: 6.3:1 on white, 5.8:1 on the grey cards).
  */
 [data-theme="light"] {
-  --background: #f5f6f1;
+  --background: #ffffff;
   --foreground: #0d0d0d;
-  --card: #ffffff;
+  --card: #f5f5f5;
   --card-foreground: #0d0d0d;
-  --muted: #d6d9cf;
-  --muted-foreground: #45483f;      /* 8.6:1 on background */
-  --soft: #1f211b;
-  --nav: #3a3d35;
+  --muted: #e0e0e0;
+  --muted-foreground: #525252;      /* neutral grey, 7.8:1 on white */
+  --soft: #262626;
+  --nav: #404040;
   --border: rgb(13 13 13 / 0.1);
   --input: rgb(13 13 13 / 0.12);
   --ring: #4b6a00;
@@ -55,9 +56,10 @@
   --accent: #4b6a00;
   --primary-hover: #0d0d0d;
   --primary-hover-foreground: #c9f31d;
-  --scrim: 245 246 241;
+  --scrim: 255 255 255;
   --ribbon: 75 106 0;
   --glow-opacity: 0.35;
+  --shape-thin: #4b6a00;
   color-scheme: light;
 }
 

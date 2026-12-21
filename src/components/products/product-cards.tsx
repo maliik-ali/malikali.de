@@ -104,7 +104,7 @@ export async function ProductCards({ className }: { className?: string }) {
                     </p>
                   )}
                   {o.save && (
-                    <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-accent">
+                    <p className={cn("mt-3 inline-block px-3 py-1 font-sans text-sm font-semibold", o.highlight ? "bg-ink text-primary" : "bg-background text-accent light:bg-primary/25")}>
                       {o.save}
                     </p>
                   )}

@@ -23,7 +23,7 @@ export async function Awards() {
                   {a.year}
                 </span>
                 <div>
-                  <span className="grid size-[88px] place-items-center rounded-full bg-muted/20">
+                  <span className="grid size-[88px] place-items-center rounded-full bg-muted/20 light:bg-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={awardIcon} alt="" width={56} height={56} loading="lazy" className="size-14" />
                   </span>
