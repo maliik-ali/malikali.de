@@ -61,7 +61,7 @@ export function SiteNav() {
                   {l.label}
                 </Link>
                 {lit === l.href && (
-                  <motion.span layoutId="nav-underline" className="absolute inset-x-2 -bottom-px z-10 h-0.5 bg-primary" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  <motion.span layoutId="nav-underline" className="absolute inset-x-2 -bottom-px z-10 h-0.5 bg-primary light:bg-foreground" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                 )}
               </li>
             ))}
