@@ -38,10 +38,10 @@ export async function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="grid size-10 place-items-center rounded-full bg-background transition-colors hover:bg-primary/20 light:bg-ink light:hover:bg-ink/80"
+                      className="group grid size-10 place-items-center rounded-full bg-background transition-colors duration-300 hover:bg-primary focus-visible:bg-primary light:bg-ink light:hover:bg-primary"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.icon} alt="" width={16} height={15} className="h-[15px] w-auto" />
+                      <img src={s.icon} alt="" width={16} height={15} className="h-[15px] w-auto transition-[filter] duration-300 group-hover:invert group-focus-visible:invert" />
                     </a>
                   </li>
                 ))}
