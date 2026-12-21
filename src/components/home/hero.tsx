@@ -1,6 +1,7 @@
 import { CircleButton } from "@/components/site/buttons";
 import { Rings, StarBurst } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
+import { Ribbon } from "@/components/site/ribbon";
 import { SectionTag } from "@/components/site/section-tag";
 import { heroVideo } from "@/content/site";
 
@@ -15,6 +16,8 @@ export function HomeHero() {
         <div className="absolute inset-0 light:hidden bg-[linear-gradient(90deg,rgb(var(--scrim)/0.82)_0%,rgb(var(--scrim)/0.5)_50%,rgb(var(--scrim)/0.15)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-transparent to-background light:hidden" />
       </div>
+      {/* Light mode: the About page ribbon animation instead of the video */}
+      <Ribbon className="-z-10 hidden opacity-90 light:block" />
       <div aria-hidden className="glow -left-20 top-[325px] -z-10 size-40" />
 
       <div className="container-site">
