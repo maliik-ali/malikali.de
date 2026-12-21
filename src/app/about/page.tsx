@@ -40,7 +40,7 @@ export default function AboutPage() {
           <Reveal delay={0.1} className="relative">
             <img src={framer("tRj01KExPucMbMBTjGK8pbKGw.png")} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
             <img src={aboutImage} alt="Malik Ali" loading="lazy" className="relative aspect-[502/802] w-full object-cover" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-background" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-background light:hidden" />
             <ZMark className="absolute bottom-0 right-0 size-[100px]" />
           </Reveal>
         </div>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             {process.map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.08} className="group h-full border border-foreground/5 bg-background p-8 transition-colors hover:border-accent/40 md:min-h-[467px]">
-                  <img src={p.icon} alt="" width={62} height={61} className="h-[61px] w-[62px] transition-transform duration-500 group-hover:rotate-12" />
+                  <img src={p.icon} alt="" width={62} height={61} className="h-[61px] w-[62px] transition-transform duration-500 group-hover:rotate-12 light:rounded-2xl light:bg-ink light:p-2.5" />
                   <h3 className="t-h4 mt-14 text-soft">{p.title}</h3>
                   <p className="t-body mt-6">{p.text}</p>
                 </Reveal>
@@ -87,7 +87,7 @@ export default function AboutPage() {
           <ul className="grid grid-cols-3 gap-4 justify-self-center sm:gap-14 lg:justify-self-end">
             {tools.map((t, i) => (
               <li key={t.name}>
-                <Reveal delay={i * 0.05} className="group flex h-[180px] w-[100px] flex-col items-center justify-center gap-3 rounded-full bg-background transition-colors hover:bg-muted/40 light:bg-ink light:hover:bg-ink/85 sm:h-[207px] sm:w-[146px]">
+                <Reveal delay={i * 0.05} className="group flex h-[180px] w-[100px] flex-col items-center justify-center gap-3 rounded-full bg-background transition-colors hover:bg-muted/40 light:bg-background light:ring-1 light:ring-foreground/10 light:hover:ring-accent/40 sm:h-[207px] sm:w-[146px]">
                   <img src={t.icon} alt="" width={65} height={65} loading="lazy" className="size-12 transition-transform duration-500 group-hover:-translate-y-1 sm:size-[65px]" />
                   <span className="font-sans text-base text-foreground">{t.name}</span>
                 </Reveal>

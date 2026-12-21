@@ -9,10 +9,11 @@ export function HomeHero() {
     <section className="relative isolate overflow-hidden pb-24 pt-20 md:min-h-[1190px] md:pt-[246px] md:pb-40">
       {/* Background video, lime tint, readability scrim, bottom fade */}
       <div aria-hidden className="absolute inset-0 -z-10 isolate bg-background">
-        <video src={heroVideo} autoPlay muted loop playsInline preload="metadata" className="size-full object-cover opacity-90" />
-        <div className="absolute inset-0 bg-primary opacity-90 mix-blend-color" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--scrim)/0.82)_0%,rgb(var(--scrim)/0.5)_50%,rgb(var(--scrim)/0.15)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-transparent to-background" />
+        {/* Video + tint + scrim are dark-mode only; light mode keeps a clean white hero */}
+        <video src={heroVideo} autoPlay muted loop playsInline preload="metadata" className="size-full object-cover opacity-90 light:hidden" />
+        <div className="absolute inset-0 bg-primary opacity-90 mix-blend-color light:hidden" />
+        <div className="absolute inset-0 light:hidden bg-[linear-gradient(90deg,rgb(var(--scrim)/0.82)_0%,rgb(var(--scrim)/0.5)_50%,rgb(var(--scrim)/0.15)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-transparent to-background light:hidden" />
       </div>
       <div aria-hidden className="glow -left-20 top-[325px] -z-10 size-40" />
 
