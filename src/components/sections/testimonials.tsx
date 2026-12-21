@@ -58,12 +58,14 @@ export async function TestimonialTicker() {
             ))}
           </p>
           <blockquote lang="en" className="t-h4 mt-6 text-muted-foreground">{q.quote}</blockquote>
-          <figcaption className="mt-8">
-            <p className="t-h4 text-foreground">{q.name === "Upwork client" ? t("Upwork client", "Upwork-Kunde") : q.name}</p>
-            <p className="font-sans text-base text-muted-foreground">{q.role}</p>
-            {q.source === "Upwork" && (
-              <p className="mt-2 font-sans text-sm text-muted-foreground/80">{t("Verified review on Upwork", "Verifizierte Bewertung auf Upwork")}</p>
-            )}
+          <figcaption className="mt-8 flex items-center justify-center gap-4 text-left">
+            <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-base font-semibold text-primary-foreground">
+              {q.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+            </span>
+            <span>
+              <span className="t-h4 block text-foreground">{q.name}</span>
+              <span className="block font-sans text-base text-muted-foreground">{q.role}</span>
+            </span>
           </figcaption>
         </figure>
       ))}
