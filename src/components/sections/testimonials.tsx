@@ -1,24 +1,27 @@
 import { QuoteMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
-import { featuredTestimonial as t, testimonials } from "@/content/site";
+import { featuredTestimonial, testimonials } from "@/content/site";
+import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
 
 /** Single big testimonial with the client photo (home + projects). */
-export function FeaturedTestimonial({ className, tag = "Testimonials" }: { className?: string; tag?: string }) {
+export async function FeaturedTestimonial({ className, tag }: { className?: string; tag?: string }) {
+  const tx = await getT();
+  const t = featuredTestimonial(tx);
   return (
     <section className={cn("relative overflow-hidden bg-muted/20 py-24 md:py-40", className)}>
       <div aria-hidden className="glow -right-[96px] top-[146px] size-[192px]" />
       <div className="container-site">
         <Reveal>
-          <SectionTag>{tag}</SectionTag>
-          <h2 className="t-h2 mt-4 text-foreground">What my clients say</h2>
+          <SectionTag>{tag ?? tx("Testimonials", "Kundenstimmen")}</SectionTag>
+          <h2 className="t-h2 mt-4 text-foreground">{tx("What my clients say", "Was meine Kunden sagen")}</h2>
         </Reveal>
         <div className="mt-12 grid items-start gap-10 md:mt-20 lg:grid-cols-[1fr_318px] lg:gap-12">
           <Reveal>
             <figure>
               <QuoteMark className="h-[94px] w-[131px]" />
-              <blockquote className="t-h3 mt-10 text-muted-foreground">{t.quote}</blockquote>
+              <blockquote lang="en" className="t-h3 mt-10 text-muted-foreground">{t.quote}</blockquote>
               <figcaption className="mt-12">
                 <p className="t-h4 text-foreground">{t.name}</p>
                 <p className="mt-1 font-sans text-base uppercase text-muted-foreground">{t.role}</p>
@@ -41,13 +44,14 @@ export function FeaturedTestimonial({ className, tag = "Testimonials" }: { class
 }
 
 /** Scrolling testimonial ticker (about page). */
-export function TestimonialTicker() {
+export async function TestimonialTicker() {
+  const t = await getT();
   const row = (
     <div className="flex shrink-0 gap-20 pr-20">
-      {testimonials.map((q, i) => (
+      {testimonials(t).map((q, i) => (
         <figure key={i} className="w-[min(808px,85vw)] shrink-0 text-center">
           <QuoteMark className="mx-auto h-[99px] w-[129px]" />
-          <blockquote className="t-h4 mt-10 text-muted-foreground">{q.quote}</blockquote>
+          <blockquote lang="en" className="t-h4 mt-10 text-muted-foreground">{q.quote}</blockquote>
           <figcaption className="mt-8">
             <p className="t-h4 text-soft">{q.name}</p>
             <p className="font-sans text-base text-muted-foreground">{q.role}</p>
@@ -60,8 +64,8 @@ export function TestimonialTicker() {
     <section className="overflow-hidden bg-background py-24 md:py-40">
       <div className="container-site">
         <Reveal>
-          <SectionTag>Testimonial</SectionTag>
-          <h2 className="t-h2 mt-4 text-foreground">What my clients say</h2>
+          <SectionTag>{t("Testimonial", "Kundenstimmen")}</SectionTag>
+          <h2 className="t-h2 mt-4 text-foreground">{t("What my clients say", "Was meine Kunden sagen")}</h2>
         </Reveal>
       </div>
       <div className="mt-16 [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]">

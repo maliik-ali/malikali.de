@@ -20,11 +20,11 @@ function StackItem({ src, alt, index, total }: { src: string; alt: string; index
   );
 }
 
-export function StackGallery({ images, title }: { images: string[]; title: string }) {
+export function StackGallery({ images, title, screenLabel = "screen" }: { images: string[]; title: string; screenLabel?: string }) {
   return (
     <div className="flex flex-col gap-10">
       {images.map((src, i) => (
-        <StackItem key={src} src={src} alt={`${title} screen ${i + 1}`} index={i} total={images.length} />
+        <StackItem key={src} src={src} alt={`${title} ${screenLabel} ${i + 1}`} index={i} total={images.length} />
       ))}
     </div>
   );

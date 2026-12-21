@@ -1,6 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { projects as seedProjects, type Project } from "@/content/projects";
+import { toGerman } from "@/content/projects-de";
+import type { Lang } from "@/lib/i18n";
 
 /**
  * Content access, same pattern as malik-ali.com. Uses Supabase when configured
@@ -43,7 +45,13 @@ const toProject = (r: Row): Project => ({
   related: r.related ?? [],
 });
 
-export async function getProjects(): Promise<Project[]> {
+/** Case studies in the given language (German text from src/content/projects-de.ts). */
+export async function getProjects(lang: Lang = "en"): Promise<Project[]> {
+  const list = await getProjectsEn();
+  return lang === "de" ? list.map(toGerman) : list;
+}
+
+async function getProjectsEn(): Promise<Project[]> {
   "use cache";
   cacheLife("hours");
   cacheTag("case_studies");
@@ -57,6 +65,6 @@ export async function getProjects(): Promise<Project[]> {
   return data?.length ? (data as Row[]).map(toProject) : seedProjects;
 }
 
-export async function getProject(slug: string): Promise<Project | null> {
-  return (await getProjects()).find((p) => p.slug === slug) ?? null;
+export async function getProject(slug: string, lang: Lang = "en"): Promise<Project | null> {
+  return (await getProjects(lang)).find((p) => p.slug === slug) ?? null;
 }

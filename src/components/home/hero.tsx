@@ -4,8 +4,10 @@ import { Reveal } from "@/components/site/reveal";
 import { Ribbon } from "@/components/site/ribbon";
 import { SectionTag } from "@/components/site/section-tag";
 import { heroVideo } from "@/content/site";
+import { getT } from "@/lib/i18n-server";
 
-export function HomeHero() {
+export async function HomeHero() {
+  const t = await getT();
   return (
     <section className="relative isolate overflow-hidden pb-24 pt-20 md:min-h-[1190px] md:pt-[246px] md:pb-40">
       {/* Background video, lime tint, readability scrim, bottom fade */}
@@ -22,25 +24,28 @@ export function HomeHero() {
 
       <div className="container-site">
         <Reveal>
-          <SectionTag>Hey There! I&apos;m Malik</SectionTag>
+          <SectionTag>{t("Hey There! I’m Malik", "Hallo! Ich bin Malik")}</SectionTag>
           <h1 className="t-giant mt-4 text-foreground">
             <span className="flex items-center gap-6">
-              Your SaaS
+              {t("Your SaaS", "Ihr SaaS-")}
               <StarBurst className="hidden size-[80px] shrink-0 animate-[spin_18s_linear_infinite] sm:block md:size-[113px]" />
             </span>
             <span className="flex items-center gap-4 md:gap-5">
               <Rings className="hidden h-[64px] w-[290px] shrink-0 sm:block md:h-[82px] md:w-[372px]" />
-              Partner
+              {t("Partner", "Partner")}
             </span>
           </h1>
         </Reveal>
         <Reveal delay={0.15}>
           <p className="t-lead mt-10 max-w-[1126px]">
-            I help startups and founders to redesign SaaS apps to turn more visitors into paying customers and keep existing users longer. Fixed price, delivered in days. From complex flows to scalable design systems, I make products easier to use, faster to understand, and built to grow.
+            {t(
+              "I help startups and founders to redesign SaaS apps to turn more visitors into paying customers and keep existing users longer. Fixed price, delivered in days. From complex flows to scalable design systems, I make products easier to use, faster to understand, and built to grow.",
+              "Ich helfe Startups und Gründern, ihre SaaS-Apps neu zu gestalten, damit mehr Besucher zu zahlenden Kunden werden und bestehende Nutzer länger bleiben. Zum Festpreis, geliefert in Tagen. Von komplexen Abläufen bis zu skalierbaren Design-Systemen: Ich mache Produkte einfacher zu bedienen, schneller zu verstehen und bereit für Wachstum."
+            )}
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-14">
-          <CircleButton href="/contact">Let’s talk</CircleButton>
+          <CircleButton href="/contact">{t("Let’s talk", "Sprechen wir")}</CircleButton>
         </Reveal>
       </div>
     </section>

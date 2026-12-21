@@ -6,13 +6,21 @@ import { PortfolioGrid } from "@/components/sections/portfolio";
 import { CoreFocus } from "@/components/sections/core-focus";
 import { FeaturedTestimonial } from "@/components/sections/testimonials";
 
-export const metadata: Metadata = { title: "Projects" };
+import { getLang, getT, pageMeta } from "@/lib/i18n-server";
+import { tr } from "@/lib/i18n";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return pageMeta("/project", { title: t("Projects", "Projekte") });
+}
 
 export default async function ProjectsPage() {
-  const projects = await getProjects();
+  const lang = await getLang();
+  const t = tr(lang);
+  const projects = await getProjects(lang);
   return (
     <>
-      <PageBanner tag="Case Studies" lines={["Selected", "work"]} aside={<ArcBadge />}>
+      <PageBanner tag={t("Case Studies", "Fallstudien")} lines={t(["Selected", "work"], ["Ausgewählte", "Arbeiten"])} aside={<ArcBadge />}>
         <div className="mt-14 md:mt-20">
           <PortfolioGrid list={projects} />
         </div>

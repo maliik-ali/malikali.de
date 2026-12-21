@@ -1,12 +1,13 @@
-import Link from "next/link";
+import { Link } from "@/components/site/lang";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getT } from "@/lib/i18n-server";
 
 /** Rotating text badge that links to the products section. */
-export function ArcBadge({
+export async function ArcBadge({
   href = "/#products",
-  text = "See products · Pick your result · ",
-  label = "See products",
+  text,
+  label,
   className,
 }: {
   href?: string;
@@ -14,6 +15,9 @@ export function ArcBadge({
   label?: string;
   className?: string;
 }) {
+  const t = await getT();
+  text ??= t("See products · Pick your result · ", "Produkte ansehen · Ergebnis wählen · ");
+  label ??= t("See products", "Produkte ansehen");
   return (
     <Link
       href={href}

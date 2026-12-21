@@ -161,3 +161,15 @@
 
 /* Smooth cross-fade when the theme toggle uses the View Transitions API */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+
+/* German has long compound words: never let them overflow, and hyphenate on phones */
+@layer base {
+  :lang(de) :is(p, li, dd, dt, blockquote, summary) {
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 767px) {
+    :lang(de) :is(p, li, dd, dt, blockquote, summary) {
+      hyphens: auto;
+    }
+  }
+}
