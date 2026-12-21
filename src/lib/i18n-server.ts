@@ -1,7 +1,7 @@
 import { lang as langParam } from "next/root-params";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { defaultLang, isLang, locales, localePath, tr, type Lang } from "./i18n";
+import { defaultLang, isEnglishOnly, isLang, locales, localePath, tr, type Lang } from "./i18n";
 import { site } from "@/content/site";
 
 /** Current language in any Server Component (from the [lang] root segment). */
@@ -19,7 +19,7 @@ export async function getT() {
 /** Page metadata with canonical + hreflang links for both languages. `path` is the English path, e.g. "/about". */
 export async function pageMeta(path: string, meta: Metadata = {}): Promise<Metadata> {
   const lang = await getLang();
-  const languages = Object.fromEntries(locales.map((l) => [l, localePath(l, path)]));
+  const languages = isEnglishOnly(path) ? { en: path } : Object.fromEntries(locales.map((l) => [l, localePath(l, path)]));
   return {
     ...meta,
     alternates: { canonical: localePath(lang, path), languages: { ...languages, "x-default": localePath(defaultLang, path) } },

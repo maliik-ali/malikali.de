@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
-import { locales, localePath } from "@/lib/i18n";
+import { isEnglishOnly, locales, localePath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useBarePath, useLang } from "./lang";
 
@@ -11,6 +11,7 @@ const names = { en: "English", de: "Deutsch" } as const;
 export function LangSwitch({ className }: { className?: string }) {
   const lang = useLang();
   const path = useBarePath();
+  if (isEnglishOnly(path)) return null;
   return (
     <nav
       aria-label={lang === "de" ? "Sprache" : "Language"}

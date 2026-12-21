@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isEnglishOnly } from "@/lib/i18n";
 
 /**
  * English is the default and has no prefix (/about), German lives under /de (/de/about).
@@ -8,7 +9,15 @@ import { NextResponse, type NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (pathname === "/de" || pathname.startsWith("/de/")) return NextResponse.next();
+  if (pathname === "/de" || pathname.startsWith("/de/")) {
+    const bare = pathname.slice(3) || "/";
+    if (isEnglishOnly(bare)) {
+      const url = request.nextUrl.clone();
+      url.pathname = bare;
+      return NextResponse.redirect(url, 307);
+    }
+    return NextResponse.next();
+  }
 
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const url = request.nextUrl.clone();
