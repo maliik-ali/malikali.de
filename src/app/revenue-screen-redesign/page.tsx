@@ -63,16 +63,16 @@ export default function RevenueScreenRedesignPage() {
             Turn the visitors and trials you already have into paying customers. Pick the result you want, and I redesign the screens behind it in 5–7 days. Fixed price, no sales calls.
           </p>
         </Reveal>
-        <Reveal delay={0.2} className="mt-12 grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
+        <Reveal delay={0.2} className="mt-12 grid grid-cols-2 gap-px border border-foreground/10 bg-foreground/10 md:grid-cols-4">
           {facts.map(([v, l]) => (
             <div key={v} className="bg-background p-6">
-              <p className="font-display text-2xl font-bold text-primary md:text-3xl">{v}</p>
-              <p className="mt-1 font-sans text-sm text-white/70">{l}</p>
+              <p className="font-display text-2xl font-bold text-accent md:text-3xl">{v}</p>
+              <p className="mt-1 font-sans text-sm text-foreground/70">{l}</p>
             </div>
           ))}
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <a href="#calculator" className="t-btn inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-white">Choose your result</a>
+          <a href="#calculator" className="t-btn inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">Choose your result</a>
         </Reveal>
       </PageBanner>
 
@@ -84,9 +84,9 @@ export default function RevenueScreenRedesignPage() {
               {forYou.map((t) => <li key={t} className="flex gap-3"><Check className="mt-1 size-4 shrink-0" strokeWidth={3} />{t}</li>)}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="border border-white/10 bg-card p-8 md:p-10">
-            <h2 className="t-h3 text-white">It’s not for you if…</h2>
-            <ul className="mt-6 space-y-3 font-sans text-base text-white/70">
+          <Reveal delay={0.1} className="border border-foreground/10 bg-card p-8 md:p-10">
+            <h2 className="t-h3 text-foreground">It’s not for you if…</h2>
+            <ul className="mt-6 space-y-3 font-sans text-base text-foreground/70">
               {notForYou.map((t) => <li key={t} className="flex gap-3"><span aria-hidden className="text-[#ff6b5e]">✕</span>{t}</li>)}
             </ul>
           </Reveal>
@@ -97,7 +97,7 @@ export default function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Price calculator</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Which result do you want first?</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Which result do you want first?</h2>
             <p className="t-body mt-4 max-w-[640px]">Each result is one module with its own screens and fixed price. Pick one or combine them.</p>
           </Reveal>
           <div className="mt-12 md:mt-16"><ModuleCalculator /></div>
@@ -108,12 +108,12 @@ export default function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Included in every module</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">What you get</h2>
+            <h2 className="t-h2 mt-4 text-foreground">What you get</h2>
           </Reveal>
-          <div className="mt-12 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px border border-foreground/10 bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
             {everyModule.map(([t, d]) => (
               <Reveal key={t} className="bg-background p-8">
-                <h3 className="font-display text-xl font-bold text-white">{t}</h3>
+                <h3 className="font-display text-xl font-bold text-foreground">{t}</h3>
                 <p className="t-body mt-2">{d}</p>
               </Reveal>
             ))}
@@ -125,13 +125,13 @@ export default function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>How it works</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Four steps. No meetings.</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Four steps. No meetings.</h2>
           </Reveal>
           <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {steps.map(([t, d], i) => (
-              <Reveal key={t} delay={0.06 * i} className="border-t-2 border-primary pt-6">
-                <p className="font-display text-5xl font-bold text-white/15">0{i + 1}</p>
-                <h3 className="mt-4 font-display text-xl font-bold text-white">{t}</h3>
+              <Reveal key={t} delay={0.06 * i} className="border-t-2 border-accent pt-6">
+                <p className="font-display text-5xl font-bold text-foreground/15">0{i + 1}</p>
+                <h3 className="mt-4 font-display text-xl font-bold text-foreground">{t}</h3>
                 <p className="t-body mt-2">{d}</p>
               </Reveal>
             ))}
@@ -141,15 +141,15 @@ export default function RevenueScreenRedesignPage() {
 
       <section className="py-20 md:py-32">
         <div className="container-site grid gap-5 lg:grid-cols-2">
-          <Reveal className="border border-white/10 bg-card p-8 md:p-12">
+          <Reveal className="border border-foreground/10 bg-card p-8 md:p-12">
             <SectionTag>Proof</SectionTag>
-            <h2 className="t-h3 mt-6 text-white">EdTech platform with 1M+ users</h2>
+            <h2 className="t-h3 mt-6 text-foreground">EdTech platform with 1M+ users</h2>
             <p className="t-body mt-3">Cluttered pages, popups and confusing navigation made students leave. The redesign made content readable and opened a new premium revenue stream.</p>
             <div className="mt-8 grid grid-cols-2 gap-6">
-              <div><p className="font-display text-5xl font-bold text-primary">+15%</p><p className="font-sans text-sm text-white/70">conversion rate</p></div>
-              <div><p className="font-display text-5xl font-bold text-primary">−30%</p><p className="font-sans text-sm text-white/70">bounce rate</p></div>
+              <div><p className="font-display text-5xl font-bold text-accent">+15%</p><p className="font-sans text-sm text-foreground/70">conversion rate</p></div>
+              <div><p className="font-display text-5xl font-bold text-accent">−30%</p><p className="font-sans text-sm text-foreground/70">bounce rate</p></div>
             </div>
-            <Link href="/mtb" className="mt-8 inline-block font-sans font-semibold text-primary underline underline-offset-4">Read the case study</Link>
+            <Link href="/mtb" className="mt-8 inline-block font-sans font-semibold text-accent underline underline-offset-4">Read the case study</Link>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col justify-center bg-primary p-8 text-primary-foreground md:p-12">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">Guarantee</p>
@@ -163,14 +163,14 @@ export default function RevenueScreenRedesignPage() {
         <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <SectionTag>FAQ</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Questions</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Questions</h2>
           </Reveal>
-          <div className="border-t border-white/10">
+          <div className="border-t border-foreground/10">
             {faq.map(([q, a]) => (
-              <details key={q} className="group border-b border-white/10">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold text-white md:text-xl [&::-webkit-details-marker]:hidden">
+              <details key={q} className="group border-b border-foreground/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold text-foreground md:text-xl [&::-webkit-details-marker]:hidden">
                   {q}
-                  <span aria-hidden className="text-2xl text-primary transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden className="text-2xl text-accent transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="t-body pb-6 pr-10">{a}</p>
               </details>
@@ -182,8 +182,8 @@ export default function RevenueScreenRedesignPage() {
       <section className="py-24 text-center md:py-36">
         <div className="container-site">
           <Reveal>
-            <h2 className="t-h2 mx-auto max-w-[900px] text-white">Fix the screens that cost you customers.</h2>
-            <a href="#calculator" className="t-btn mt-10 inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-white">Choose your result</a>
+            <h2 className="t-h2 mx-auto max-w-[900px] text-foreground">Fix the screens that cost you customers.</h2>
+            <a href="#calculator" className="t-btn mt-10 inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">Choose your result</a>
           </Reveal>
         </div>
       </section>

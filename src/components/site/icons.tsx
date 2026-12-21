@@ -11,10 +11,10 @@ export const StarBurst = (p: P) => (
 /** Three outlined circles + hairline ("hero-shape") */
 export const Rings = (p: P) => (
   <svg viewBox="0 0 392 86" fill="none" aria-hidden {...p}>
-    <circle cx="43" cy="43" r="42.5" stroke="#C9F31D" />
-    <circle cx="91" cy="43" r="42.5" stroke="#C9F31D" />
-    <circle cx="139" cy="43" r="42.5" stroke="#C9F31D" />
-    <path stroke="#F3F5F2" d="M27 42.5h365" opacity=".3" />
+    <circle cx="43" cy="43" r="42.5" style={{ stroke: "var(--accent)" }} />
+    <circle cx="91" cy="43" r="42.5" style={{ stroke: "var(--accent)" }} />
+    <circle cx="139" cy="43" r="42.5" style={{ stroke: "var(--accent)" }} />
+    <path style={{ stroke: "var(--soft)" }} d="M27 42.5h365" opacity=".3" />
   </svg>
 );
 
@@ -32,34 +32,34 @@ export const Sparkle = (p: P) => (
   </svg>
 );
 
-/** Thin off-white star used between marquee words */
+/** Thin star (off-white, dark in light mode) used between marquee words */
 export const ThinStar = (p: P) => (
   <svg viewBox="0 0 58 58" fill="none" aria-hidden {...p}>
-    <path fill="#F3F5F2" d="M29 58C28.1604 30.526 27.474 29.8439 0 29C27.474 28.1604 28.1562 27.474 29 0C29.8396 27.474 30.526 28.1562 58 29C30.526 29.8439 29.8439 30.5176 29 58Z" />
+    <path style={{ fill: "var(--soft)" }} d="M29 58C28.1604 30.526 27.474 29.8439 0 29C27.474 28.1604 28.1562 27.474 29 0C29.8396 27.474 30.526 28.1562 58 29C30.526 29.8439 29.8439 30.5176 29 58Z" />
   </svg>
 );
 
-/** Outlined quote marks with lime→dark gradient */
+/** Outlined quote marks with accent → background gradient */
 export const QuoteMark = (p: P) => (
   <svg viewBox="0 0 136 103" fill="none" aria-hidden {...p}>
     <path stroke="url(#qa)" strokeWidth="2" d="M1.61 53.087v.32l.187.261 30.652 42.913 1.814 2.54V55.109h20.522a4 4 0 0 0 4-4V12c0-6.075-4.925-11-11-11H5.61a4 4 0 0 0-4 4z" />
     <path stroke="url(#qb)" strokeWidth="2" d="M77.216 53.087v.32l.186.261 30.652 42.913 1.814 2.54V55.109h20.522a4 4 0 0 0 4-4V12c0-6.075-4.925-11-11-11H81.216a4 4 0 0 0-4 4z" />
     <defs>
-      <linearGradient id="qa" x1="25.838" x2="25.838" y1="8.497" y2="92.544" gradientUnits="userSpaceOnUse"><stop stopColor="#C9F31D" /><stop offset=".84" stopColor="#0D0D0D" /></linearGradient>
-      <linearGradient id="qb" x1="101.443" x2="101.443" y1="8.497" y2="92.544" gradientUnits="userSpaceOnUse"><stop stopColor="#C9F31D" /><stop offset=".84" stopColor="#0D0D0D" /></linearGradient>
+      <linearGradient id="qa" x1="25.838" x2="25.838" y1="8.497" y2="92.544" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--accent)" }} /><stop offset=".84" style={{ stopColor: "var(--background)" }} /></linearGradient>
+      <linearGradient id="qb" x1="101.443" x2="101.443" y1="8.497" y2="92.544" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--accent)" }} /><stop offset=".84" style={{ stopColor: "var(--background)" }} /></linearGradient>
     </defs>
   </svg>
 );
 
 export const Check = (p: P) => (
   <svg viewBox="0 0 22 18" fill="none" aria-hidden {...p}>
-    <path fill="#C9F31D" d="M19.39.938c.235-.235.61-.235.797 0l1.36 1.312c.187.234.187.61 0 .797L7.484 17.109a.54.54 0 0 1-.796 0L.405 10.875c-.187-.234-.187-.61 0-.797l1.36-1.36c.187-.187.562-.187.796 0l4.5 4.548L19.392.937Z" />
+    <path style={{ fill: "var(--accent)" }} d="M19.39.938c.235-.235.61-.235.797 0l1.36 1.312c.187.234.187.61 0 .797L7.484 17.109a.54.54 0 0 1-.796 0L.405 10.875c-.187-.234-.187-.61 0-.797l1.36-1.36c.187-.187.562-.187.796 0l4.5 4.548L19.392.937Z" />
   </svg>
 );
 
 export const Calendar = (p: P) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden {...p}>
-    <path fill="#C9F31D" d="M9 2a1 1 0 0 1 1 1v1h4V3a1 1 0 1 1 2 0v1h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V3a1 1 0 0 1 1-1M8 6H5v3h14V6h-3v1a1 1 0 1 1-2 0V6h-4v1a1 1 0 0 1-2 0zm11 5H5v8h14z" />
+    <path style={{ fill: "var(--accent)" }} d="M9 2a1 1 0 0 1 1 1v1h4V3a1 1 0 1 1 2 0v1h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V3a1 1 0 0 1 1-1M8 6H5v3h14V6h-3v1a1 1 0 1 1-2 0V6h-4v1a1 1 0 0 1-2 0zm11 5H5v8h14z" />
   </svg>
 );
 

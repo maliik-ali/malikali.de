@@ -11,7 +11,7 @@ export function HomeAbout() {
         <Reveal className="flex items-start justify-between gap-8">
           <div>
             <SectionTag>About Me</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[1116px] text-white">Product Designer based in Stuttgart, Germany</h2>
+            <h2 className="t-h2 mt-4 max-w-[1116px] text-foreground">Product Designer based in Stuttgart, Germany</h2>
           </div>
           <ZMark className="hidden size-[98px] shrink-0 md:block" />
         </Reveal>
@@ -33,11 +33,11 @@ export function HomeAbout() {
                 My goal is simple: <strong className="font-bold">design products users understand, and developers can build with confidence.</strong>
               </p>
             </div>
-            <dl className="mt-10 grid grid-cols-3 gap-4 divide-x divide-white/10">
+            <dl className="mt-10 grid grid-cols-3 gap-4 divide-x divide-foreground/10">
               {stats.map((s) => (
                 <div key={s.label} className="pl-4 first:pl-0">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-primary">{s.value.endsWith("★") ? (
+                  <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-accent">{s.value.endsWith("★") ? (
                       <>
                         {s.value.slice(0, -1)}
                         <svg viewBox="0 0 24 24" aria-hidden className="ml-0.5 inline-block size-[0.55em] -translate-y-[0.3em] fill-current">
@@ -47,7 +47,7 @@ export function HomeAbout() {
                     ) : (
                       s.value
                     )}</dd>
-                  <dd className="font-sans text-sm text-white md:text-base">{s.label}</dd>
+                  <dd className="font-sans text-sm text-foreground md:text-base">{s.label}</dd>
                 </div>
               ))}
             </dl>

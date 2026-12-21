@@ -11,7 +11,7 @@ export function HomeHero() {
       <div aria-hidden className="absolute inset-0 -z-10 isolate bg-background">
         <video src={heroVideo} autoPlay muted loop playsInline preload="metadata" className="size-full object-cover opacity-90" />
         <div className="absolute inset-0 bg-primary opacity-90 mix-blend-color" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,13,13,0.82)_0%,rgba(13,13,13,0.5)_50%,rgba(13,13,13,0.15)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--scrim)/0.82)_0%,rgb(var(--scrim)/0.5)_50%,rgb(var(--scrim)/0.15)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-[260px] bg-gradient-to-b from-transparent to-background" />
       </div>
       <div aria-hidden className="glow -left-20 top-[325px] -z-10 size-40" />
@@ -19,7 +19,7 @@ export function HomeHero() {
       <div className="container-site">
         <Reveal>
           <SectionTag>Hey There! I&apos;m Malik</SectionTag>
-          <h1 className="t-giant mt-4 text-white">
+          <h1 className="t-giant mt-4 text-foreground">
             <span className="flex items-center gap-6">
               Your SaaS
               <StarBurst className="hidden size-[80px] shrink-0 animate-[spin_18s_linear_infinite] sm:block md:size-[113px]" />

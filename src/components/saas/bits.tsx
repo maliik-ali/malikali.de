@@ -10,14 +10,14 @@ export function BuyCta({ href, label, note = "On time, or your money back", clas
         href={href}
         className={cn(
           "t-btn group inline-flex h-16 items-center gap-2 px-8 transition-colors",
-          dark ? "bg-background text-white hover:bg-black" : "bg-primary text-primary-foreground hover:bg-white"
+          dark ? "bg-ink text-white hover:bg-black" : "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-hover-foreground"
         )}
       >
         {label}
         <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
       </Link>
       {note && (
-        <p className={cn("flex items-center gap-2 font-sans text-sm", dark ? "opacity-75" : "text-white/70")}>
+        <p className={cn("flex items-center gap-2 font-sans text-sm", dark ? "opacity-75" : "text-foreground/70")}>
           <ShieldCheck className="size-4" /> {note}
         </p>
       )}
@@ -28,14 +28,14 @@ export function BuyCta({ href, label, note = "On time, or your money back", clas
 /** Thin bar with trust numbers. */
 export function TrustBar() {
   return (
-    <div className="border-b border-white/10 bg-card">
-      <div className="container-site flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-3 font-sans text-sm text-white/70">
-        <span className="flex items-center gap-1 text-primary">
+    <div className="border-b border-foreground/10 bg-card">
+      <div className="container-site flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-3 font-sans text-sm text-foreground/70">
+        <span className="flex items-center gap-1 text-accent">
           {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-4 fill-current" />)}
         </span>
-        <span><strong className="text-white">132+</strong> products designed</span>
-        <span><strong className="text-white">1M+</strong> users reached</span>
-        <span><strong className="text-white">Top Rated Plus</strong> on Upwork</span>
+        <span><strong className="text-foreground">132+</strong> products designed</span>
+        <span><strong className="text-foreground">1M+</strong> users reached</span>
+        <span><strong className="text-foreground">Top Rated Plus</strong> on Upwork</span>
       </div>
     </div>
   );
@@ -44,11 +44,11 @@ export function TrustBar() {
 /** Dashed box that says what real content goes here. */
 export function Placeholder({ title, text, className }: { title: string; text: string; className?: string }) {
   return (
-    <div className={cn("grid place-items-center border border-dashed border-primary/50 bg-primary/5 p-8 text-center", className)}>
+    <div className={cn("grid place-items-center border border-dashed border-accent/50 bg-primary/5 p-8 text-center", className)}>
       <div>
-        <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-primary">Placeholder</p>
-        <p className="mt-2 font-display text-lg font-bold text-white">{title}</p>
-        <p className="mt-1 max-w-[420px] font-sans text-sm text-white/60">{text}</p>
+        <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent">Placeholder</p>
+        <p className="mt-2 font-display text-lg font-bold text-foreground">{title}</p>
+        <p className="mt-1 max-w-[420px] font-sans text-sm text-foreground/60">{text}</p>
       </div>
     </div>
   );
@@ -60,14 +60,14 @@ export function ReviewWall({ reviews }: { reviews: Review[] }) {
   return (
     <div className="columns-1 gap-5 md:columns-2 lg:columns-3">
       {reviews.map((r, i) => (
-        <figure key={i} className={cn("mb-5 break-inside-avoid border p-7", r.placeholder ? "border-dashed border-white/20" : "border-white/10 bg-card")}>
+        <figure key={i} className={cn("mb-5 break-inside-avoid border p-7", r.placeholder ? "border-dashed border-foreground/20" : "border-foreground/10 bg-card")}>
           <div className="flex items-center justify-between gap-3">
-            <span className="flex text-primary">{[0, 1, 2, 3, 4].map((s) => <Star key={s} className="size-4 fill-current" />)}</span>
-            <span className="bg-white/10 px-2 py-1 font-sans text-xs text-white/80">{r.product}</span>
+            <span className="flex text-accent">{[0, 1, 2, 3, 4].map((s) => <Star key={s} className="size-4 fill-current" />)}</span>
+            <span className="bg-foreground/10 px-2 py-1 font-sans text-xs text-foreground/80">{r.product}</span>
           </div>
-          <blockquote className={cn("mt-4 font-sans text-base leading-relaxed", r.placeholder ? "text-white/40" : "text-white/85")}>“{r.quote}”</blockquote>
+          <blockquote className={cn("mt-4 font-sans text-base leading-relaxed", r.placeholder ? "text-foreground/40" : "text-foreground/85")}>“{r.quote}”</blockquote>
           <figcaption className="mt-4 font-sans text-sm">
-            <span className="font-semibold text-white">{r.name}</span> <span className="text-white/50">· {r.role}</span>
+            <span className="font-semibold text-foreground">{r.name}</span> <span className="text-foreground/50">· {r.role}</span>
           </figcaption>
         </figure>
       ))}

@@ -29,7 +29,7 @@ export function ArcBadge({
           </textPath>
         </text>
       </svg>
-      <span className="grid size-[70px] place-items-center rounded-full text-white transition-colors duration-300 group-hover:bg-primary group-hover:text-background md:size-[93px]">
+      <span className="grid size-[70px] place-items-center rounded-full text-foreground transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:size-[93px]">
         <ArrowUpRight className="w-10 md:w-[52px]" strokeWidth={1.5} />
       </span>
     </Link>

@@ -17,7 +17,7 @@ export function ProductCards({ className }: { className?: string }) {
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionTag>For SaaS founders</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[900px] text-white">
+            <h2 className="t-h2 mt-4 max-w-[900px] text-foreground">
               Pick the result you want. Fixed price. No sales calls.
             </h2>
           </div>
@@ -37,8 +37,8 @@ export function ProductCards({ className }: { className?: string }) {
                 className={cn(
                   "flex h-full flex-col border p-8 md:p-10 lg:row-span-4 lg:grid lg:grid-rows-subgrid",
                   o.highlight
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-white/10 bg-card text-white",
+                    ? "border-accent bg-primary text-primary-foreground"
+                    : "border-foreground/10 bg-card text-foreground",
                 )}
               >
                 <div>
@@ -46,7 +46,7 @@ export function ProductCards({ className }: { className?: string }) {
                     <span
                       className={cn(
                         "font-display text-sm font-semibold uppercase tracking-[0.2em]",
-                        o.highlight ? "opacity-70" : "text-primary",
+                        o.highlight ? "opacity-70" : "text-accent",
                       )}
                     >
                       {o.label}
@@ -56,7 +56,7 @@ export function ProductCards({ className }: { className?: string }) {
                         className={cn(
                           "px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]",
                           o.highlight
-                            ? "bg-background text-primary"
+                            ? "bg-ink text-primary"
                             : "bg-primary text-primary-foreground",
                         )}
                       >
@@ -68,7 +68,7 @@ export function ProductCards({ className }: { className?: string }) {
                   <p
                     className={cn(
                       "mt-1 font-sans text-sm font-semibold uppercase tracking-[0.08em]",
-                      o.highlight ? "opacity-70" : "text-white/50",
+                      o.highlight ? "opacity-70" : "text-foreground/50",
                     )}
                   >
                     {o.what}
@@ -76,7 +76,7 @@ export function ProductCards({ className }: { className?: string }) {
                   <p
                     className={cn(
                       "mt-4 font-sans text-lg leading-snug",
-                      o.highlight ? "" : "text-white/80",
+                      o.highlight ? "" : "text-foreground/80",
                     )}
                   >
                     {o.outcome}
@@ -85,7 +85,7 @@ export function ProductCards({ className }: { className?: string }) {
                 <div
                   className={cn(
                     "mt-8 border-t pt-6",
-                    o.highlight ? "border-black/15" : "border-white/10",
+                    o.highlight ? "border-black/15" : "border-foreground/10",
                   )}
                 >
                   <p className="font-display text-[44px] font-bold leading-none">
@@ -95,14 +95,14 @@ export function ProductCards({ className }: { className?: string }) {
                     <p
                       className={cn(
                         "mt-2 font-sans text-sm",
-                        o.highlight ? "opacity-70" : "text-white/60",
+                        o.highlight ? "opacity-70" : "text-foreground/60",
                       )}
                     >
                       {o.time}
                     </p>
                   )}
                   {o.save && (
-                    <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-primary">
+                    <p className="mt-3 inline-block bg-background px-3 py-1 font-sans text-sm font-semibold text-accent">
                       {o.save}
                     </p>
                   )}
@@ -112,7 +112,7 @@ export function ProductCards({ className }: { className?: string }) {
                     <p
                       className={cn(
                         "mb-3 font-display text-base font-semibold",
-                        o.highlight ? "" : "text-white",
+                        o.highlight ? "" : "text-foreground",
                       )}
                     >
                       {o.listTitle}
@@ -124,13 +124,13 @@ export function ProductCards({ className }: { className?: string }) {
                         key={b}
                         className={cn(
                           "flex gap-3 font-sans text-base",
-                          o.highlight ? "" : "text-white/85",
+                          o.highlight ? "" : "text-foreground/85",
                         )}
                       >
                         <Check
                           className={cn(
                             "mt-1 size-4 shrink-0",
-                            o.highlight ? "" : "text-primary",
+                            o.highlight ? "" : "text-accent",
                           )}
                           strokeWidth={3}
                         />
@@ -149,8 +149,8 @@ export function ProductCards({ className }: { className?: string }) {
                   className={cn(
                     "t-btn group mt-10 inline-flex h-14 items-center justify-center gap-1 px-6 transition-colors",
                     o.highlight
-                      ? "bg-background text-white hover:bg-black"
-                      : "border border-white/20 text-white hover:border-primary hover:text-primary",
+                      ? "bg-ink text-white hover:bg-black"
+                      : "border border-foreground/20 text-foreground hover:border-accent hover:text-accent",
                   )}
                 >
                   {o.cta}

@@ -15,7 +15,7 @@ export default function ContactPage() {
         <Reveal className="container-site flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionTag>Estimate Your Project</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Get in touch</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Get in touch</h2>
           </div>
           <LimeButton href={site.contactForm}>Contact</LimeButton>
         </Reveal>

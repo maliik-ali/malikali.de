@@ -61,8 +61,8 @@ export default function MorePayingCustomersPage() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
             <SectionTag>For SaaS founders</SectionTag>
-            <h1 className="mt-6 font-display text-[clamp(44px,5.6vw,84px)] font-bold leading-[1.02] text-white">
-              Turn more trials into paying customers. <span className="text-primary">New screens in 5 days.</span>
+            <h1 className="mt-6 font-display text-[clamp(44px,5.6vw,84px)] font-bold leading-[1.02] text-foreground">
+              Turn more trials into paying customers. <span className="text-accent">New screens in 5 days.</span>
             </h1>
             <p className="t-lead mt-6">No sales calls. No 3-month agency project. One fixed price.</p>
             <BuyCta href={BUY} label="Choose your result" className="mt-10" />
@@ -74,12 +74,12 @@ export default function MorePayingCustomersPage() {
       </section>
 
       {/* 5 Proof numbers */}
-      <section className="border-y border-white/10 bg-card">
+      <section className="border-y border-foreground/10 bg-card">
         <div className="container-site grid grid-cols-2 md:grid-cols-4">
           {[["+15%", "conversion after my EdTech redesign"], ["−30%", "bounce rate, same project"], ["132+", "products designed"], ["10+ yrs", "senior product design"]].map(([v, l]) => (
-            <div key={v} className="border-white/10 py-8 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0">
-              <p className="font-display text-4xl font-bold text-primary md:text-5xl">{v}</p>
-              <p className="mt-1 font-sans text-sm text-white/70">{l}</p>
+            <div key={v} className="border-foreground/10 py-8 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0">
+              <p className="font-display text-4xl font-bold text-accent md:text-5xl">{v}</p>
+              <p className="mt-1 font-sans text-sm text-foreground/70">{l}</p>
             </div>
           ))}
         </div>
@@ -90,13 +90,13 @@ export default function MorePayingCustomersPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Sound familiar?</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[1000px] text-white">You don’t have a traffic problem. You have a screen problem.</h2>
+            <h2 className="t-h2 mt-4 max-w-[1000px] text-foreground">You don’t have a traffic problem. You have a screen problem.</h2>
           </Reveal>
-          <div className="mt-12 border-t border-white/10">
+          <div className="mt-12 border-t border-foreground/10">
             {pains.map(([t, d], i) => (
-              <Reveal key={t} className="grid gap-3 border-b border-white/10 py-8 md:grid-cols-[80px_1fr_1.2fr] md:gap-8">
-                <span className="font-display text-4xl font-bold text-primary">0{i + 1}</span>
-                <h3 className="font-display text-2xl font-bold text-white">{t}</h3>
+              <Reveal key={t} className="grid gap-3 border-b border-foreground/10 py-8 md:grid-cols-[80px_1fr_1.2fr] md:gap-8">
+                <span className="font-display text-4xl font-bold text-accent">0{i + 1}</span>
+                <h3 className="font-display text-2xl font-bold text-foreground">{t}</h3>
                 <p className="t-body">{d}</p>
               </Reveal>
             ))}
@@ -110,20 +110,20 @@ export default function MorePayingCustomersPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Everything you get</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">In every result you order</h2>
+            <h2 className="t-h2 mt-4 text-foreground">In every result you order</h2>
           </Reveal>
           <div className="mt-12 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-            <ul className="border border-white/10 bg-background">
+            <ul className="border border-foreground/10 bg-background">
               {stack.map(([t, d, v]) => (
-                <li key={t} className="flex items-start justify-between gap-6 border-b border-white/10 p-6 last:border-b-0">
+                <li key={t} className="flex items-start justify-between gap-6 border-b border-foreground/10 p-6 last:border-b-0">
                   <span className="flex gap-3">
-                    <Check className="mt-1 size-5 shrink-0 text-primary" strokeWidth={3} />
+                    <Check className="mt-1 size-5 shrink-0 text-accent" strokeWidth={3} />
                     <span>
-                      <span className="block font-display text-lg font-bold text-white">{t}</span>
-                      <span className="block font-sans text-sm text-white/60">{d}</span>
+                      <span className="block font-display text-lg font-bold text-foreground">{t}</span>
+                      <span className="block font-sans text-sm text-foreground/60">{d}</span>
                     </span>
                   </span>
-                  <span className="shrink-0 font-sans text-xs uppercase tracking-[0.15em] text-white/50">{v}</span>
+                  <span className="shrink-0 font-sans text-xs uppercase tracking-[0.15em] text-foreground/50">{v}</span>
                 </li>
               ))}
             </ul>
@@ -148,7 +148,7 @@ export default function MorePayingCustomersPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Choose your result</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Which result do you want first?</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Which result do you want first?</h2>
             <p className="t-body mt-4 max-w-[640px]">Each result is a fixed set of screens with a fixed price. Pick one, or combine them and save.</p>
           </Reveal>
           <div className="mt-12"><ModuleCalculator /></div>
@@ -160,14 +160,14 @@ export default function MorePayingCustomersPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Before &amp; after</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Same product. A different first impression.</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Same product. A different first impression.</h2>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             <Placeholder className="aspect-[4/3]" title="Before / after 1" text="EdTech content page: cluttered vs. readability-first." />
             <Placeholder className="aspect-[4/3]" title="Before / after 2" text="Onboarding or dashboard from a SaaS project." />
             <Placeholder className="aspect-[4/3]" title="Before / after 3" text="Pricing page or signup flow." />
           </div>
-          <Link href="/mtb" className="mt-8 inline-block font-sans font-semibold text-primary underline underline-offset-4">Read the EdTech case study (+15% conversion)</Link>
+          <Link href="/mtb" className="mt-8 inline-block font-sans font-semibold text-accent underline underline-offset-4">Read the EdTech case study (+15% conversion)</Link>
         </div>
       </section>
 
@@ -182,9 +182,9 @@ export default function MorePayingCustomersPage() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="border border-white/10 bg-card p-8 md:p-10">
-            <h2 className="t-h3 text-white">It’s not for you if…</h2>
-            <ul className="mt-6 space-y-3 font-sans text-base text-white/70">
+          <Reveal delay={0.1} className="border border-foreground/10 bg-card p-8 md:p-10">
+            <h2 className="t-h3 text-foreground">It’s not for you if…</h2>
+            <ul className="mt-6 space-y-3 font-sans text-base text-foreground/70">
               {["You don’t have a product yet", "You want the cheapest designer you can find", "You need someone full-time for months"].map((t) => (
                 <li key={t} className="flex gap-3"><X className="mt-1 size-4 shrink-0 text-[#ff6b5e]" strokeWidth={3} />{t}</li>
               ))}
@@ -198,13 +198,13 @@ export default function MorePayingCustomersPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>How it works</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Four steps. No meetings.</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Four steps. No meetings.</h2>
           </Reveal>
           <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {steps.map(([t, d], i) => (
-              <Reveal key={t} delay={0.06 * i} className="border-t-2 border-primary pt-6">
-                <p className="font-display text-5xl font-bold text-white/15">0{i + 1}</p>
-                <h3 className="mt-4 font-display text-xl font-bold text-white">{t}</h3>
+              <Reveal key={t} delay={0.06 * i} className="border-t-2 border-accent pt-6">
+                <p className="font-display text-5xl font-bold text-foreground/15">0{i + 1}</p>
+                <h3 className="mt-4 font-display text-xl font-bold text-foreground">{t}</h3>
                 <p className="t-body mt-2">{d}</p>
               </Reveal>
             ))}
@@ -218,7 +218,7 @@ export default function MorePayingCustomersPage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>Reviews</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">What founders say</h2>
+            <h2 className="t-h2 mt-4 text-foreground">What founders say</h2>
           </Reveal>
           <div className="mt-12"><ReviewWall reviews={reviews} /></div>
         </div>
@@ -243,15 +243,15 @@ export default function MorePayingCustomersPage() {
         <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <SectionTag>FAQ</SectionTag>
-            <h2 className="t-h2 mt-4 text-white">Questions</h2>
+            <h2 className="t-h2 mt-4 text-foreground">Questions</h2>
             <BuyCta href={BUY} label="Choose your result" className="mt-10" />
           </Reveal>
-          <div className="border-t border-white/10">
+          <div className="border-t border-foreground/10">
             {faq.map(([q, a]) => (
-              <details key={q} className="group border-b border-white/10">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold text-white md:text-xl [&::-webkit-details-marker]:hidden">
+              <details key={q} className="group border-b border-foreground/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold text-foreground md:text-xl [&::-webkit-details-marker]:hidden">
                   {q}
-                  <span aria-hidden className="text-2xl text-primary transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden className="text-2xl text-accent transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="t-body pb-6 pr-10">{a}</p>
               </details>
@@ -263,7 +263,7 @@ export default function MorePayingCustomersPage() {
       {/* Final CTA */}
       <section className="py-24 md:py-36">
         <div className="container-site flex flex-col items-center text-center">
-          <h2 className="t-h2 max-w-[1000px] text-white">Every week you wait, trials leave without paying.</h2>
+          <h2 className="t-h2 max-w-[1000px] text-foreground">Every week you wait, trials leave without paying.</h2>
           <BuyCta href={BUY} label="Choose your result" className="mt-10 items-center" />
         </div>
       </section>

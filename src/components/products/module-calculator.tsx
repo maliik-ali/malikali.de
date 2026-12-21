@@ -40,39 +40,39 @@ export function ModuleCalculator() {
               key={m.id}
               className={cn(
                 "flex cursor-pointer gap-5 border p-6 transition-colors md:p-7",
-                on ? "border-primary bg-primary/10" : "border-white/10 bg-card hover:border-white/30"
+                on ? "border-accent bg-primary/10" : "border-foreground/10 bg-card hover:border-foreground/30"
               )}
             >
               <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(m.id)} />
               <span
                 aria-hidden
-                className={cn("mt-1 grid size-6 shrink-0 place-items-center border peer-focus-visible:ring-2 peer-focus-visible:ring-primary", on ? "border-primary bg-primary text-primary-foreground" : "border-white/30")}
+                className={cn("mt-1 grid size-6 shrink-0 place-items-center border peer-focus-visible:ring-2 peer-focus-visible:ring-accent", on ? "border-accent bg-primary text-primary-foreground" : "border-foreground/30")}
               >
                 {on && <Check className="size-4" strokeWidth={3} />}
               </span>
               <span className="flex-1">
                 <span className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-display text-xl font-bold text-white">{m.name}</span>
-                  <span className="font-display text-xl font-bold text-white">{eur(m.price)}</span>
+                  <span className="font-display text-xl font-bold text-foreground">{m.name}</span>
+                  <span className="font-display text-xl font-bold text-foreground">{eur(m.price)}</span>
                 </span>
-                <span className="mt-1 block font-sans text-base text-primary">{m.outcome}</span>
-                <span className="mt-2 block font-sans text-sm text-white/60">{m.screen}: {m.includes} · {m.days} days</span>
+                <span className="mt-1 block font-sans text-base text-accent">{m.outcome}</span>
+                <span className="mt-2 block font-sans text-sm text-foreground/60">{m.screen}: {m.includes} · {m.days} days</span>
               </span>
             </label>
           );
         })}
-        <label className={cn("flex cursor-pointer gap-5 border border-dashed p-6 transition-colors md:p-7", demo ? "border-primary" : "border-white/20 hover:border-white/40")}>
+        <label className={cn("flex cursor-pointer gap-5 border border-dashed p-6 transition-colors md:p-7", demo ? "border-accent" : "border-foreground/20 hover:border-foreground/40")}>
           <input type="checkbox" className="peer sr-only" checked={demo} onChange={() => setDemo((d) => !d)} />
-          <span aria-hidden className={cn("mt-1 grid size-6 shrink-0 place-items-center border peer-focus-visible:ring-2 peer-focus-visible:ring-primary", demo ? "border-primary bg-primary text-primary-foreground" : "border-white/30")}>
+          <span aria-hidden className={cn("mt-1 grid size-6 shrink-0 place-items-center border peer-focus-visible:ring-2 peer-focus-visible:ring-accent", demo ? "border-accent bg-primary text-primary-foreground" : "border-foreground/30")}>
             {demo && <Check className="size-4" strokeWidth={3} />}
           </span>
           <span className="flex-1">
             <span className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-xl font-bold text-white">Add-on: {addOn.name}</span>
-              <span className="font-display text-xl font-bold text-white">+{eur(addOn.price)}</span>
+              <span className="font-display text-xl font-bold text-foreground">Add-on: {addOn.name}</span>
+              <span className="font-display text-xl font-bold text-foreground">+{eur(addOn.price)}</span>
             </span>
-            <span className="mt-1 block font-sans text-base text-primary">{addOn.outcome}</span>
-            <span className="mt-2 block font-sans text-sm text-white/60">{addOn.screen}: {addOn.includes}</span>
+            <span className="mt-1 block font-sans text-base text-accent">{addOn.outcome}</span>
+            <span className="mt-2 block font-sans text-sm text-foreground/60">{addOn.screen}: {addOn.includes}</span>
           </span>
         </label>
       </fieldset>
@@ -93,7 +93,7 @@ export function ModuleCalculator() {
           {demo && <div className="flex justify-between"><dt>{addOn.name}</dt><dd>{eur(addOn.price)}</dd></div>}
         </dl>
         {chosen.length > 0 && chosen.length < modules.length && (
-          <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 bg-background p-4 text-left font-sans text-sm text-white">
+          <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 bg-ink p-4 text-left font-sans text-sm text-white">
             Want all 4 results? <strong className="text-primary">Get the bundle for {eur(ALL_FOUR_PRICE)}</strong> and save {eur(modules.reduce((a, m) => a + m.price, 0) - ALL_FOUR_PRICE)}.
           </button>
         )}
@@ -101,7 +101,7 @@ export function ModuleCalculator() {
         <a
           href={chosen.length ? mail : undefined}
           aria-disabled={!chosen.length}
-          className={cn("t-btn group mt-8 inline-flex h-14 items-center justify-center gap-1 bg-background px-6 text-white transition-colors hover:bg-black", !chosen.length && "pointer-events-none opacity-40")}
+          className={cn("t-btn group mt-8 inline-flex h-14 items-center justify-center gap-1 bg-ink px-6 text-white transition-colors hover:bg-black", !chosen.length && "pointer-events-none opacity-40")}
         >
           Book now
           <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
