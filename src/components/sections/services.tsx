@@ -17,7 +17,7 @@ export function Services({ className }: { className?: string }) {
       <div className="container-site">
         <Reveal>
           <SectionTag>Services</SectionTag>
-          <h2 className="t-h2 mt-4 text-white">Expertise Solutions</h2>
+          <h2 className="t-h2 mt-4 text-foreground">Expertise Solutions</h2>
         </Reveal>
         <ul className="relative mt-10 md:mt-16" onMouseLeave={() => setHover(null)}>
           {services.map((s, i) => (
@@ -27,7 +27,7 @@ export function Services({ className }: { className?: string }) {
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="t-h3 flex gap-4 border-b border-transparent py-6 text-white transition-colors duration-300 hover:border-white/40 focus-visible:border-white/40"
+                className="t-h3 flex gap-4 border-b border-transparent py-6 text-foreground transition-colors duration-300 hover:border-foreground/40 focus-visible:border-foreground/40"
               >
                 <span>{String(i + 1).padStart(2, "0")}.</span>
                 <span>{s.title}</span>

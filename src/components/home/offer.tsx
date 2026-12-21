@@ -18,21 +18,21 @@ export function HomeOffer() {
       <div className="container-site">
         <Reveal>
           <SectionTag>Service</SectionTag>
-          <h2 className="t-h2 mt-4 max-w-[1000px] text-white">One clear offer. Fixed scope, fixed price.</h2>
+          <h2 className="t-h2 mt-4 max-w-[1000px] text-foreground">One clear offer. Fixed scope, fixed price.</h2>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12 md:mt-20">
-          <div className="grid gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 lg:grid-cols-[1.4fr_1fr]">
             <div className="bg-card p-8 md:p-12">
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary">For B2B SaaS with paying users</p>
-              <h3 className="t-h3 mt-4 text-white">Conversion Redesign Sprint</h3>
+              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">For B2B SaaS with paying users</p>
+              <h3 className="t-h3 mt-4 text-foreground">Conversion Redesign Sprint</h3>
               <p className="t-body mt-4 max-w-[560px]">
                 Turn more trials into paying customers. I find where users drop off, redesign the screens that drive revenue and test them with real users, in 14 days.
               </p>
               <ul className="mt-8 space-y-4">
                 {included.map((item) => (
-                  <li key={item} className="flex gap-3 font-sans text-base text-white md:text-lg">
-                    <Check className="mt-1 size-5 shrink-0 text-primary" strokeWidth={3} />
+                  <li key={item} className="flex gap-3 font-sans text-base text-foreground md:text-lg">
+                    <Check className="mt-1 size-5 shrink-0 text-accent" strokeWidth={3} />
                     {item}
                   </li>
                 ))}
@@ -50,7 +50,7 @@ export function HomeOffer() {
               <div className="flex flex-col gap-4">
                 <Link
                   href="/offer"
-                  className="t-btn group inline-flex h-14 items-center justify-center gap-1 bg-background px-8 text-white transition-colors hover:bg-black"
+                  className="t-btn group inline-flex h-14 items-center justify-center gap-1 bg-ink px-8 text-white transition-colors hover:bg-black"
                 >
                   See the offer
                   <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
@@ -66,7 +66,7 @@ export function HomeOffer() {
         <Reveal delay={0.15}>
           <p className="t-body mt-8">
             Need a new product or an MVP instead?{" "}
-            <Link href="/contact" className="font-semibold text-white underline underline-offset-4">Full product design and MVPs on request.</Link>
+            <Link href="/contact" className="font-semibold text-foreground underline underline-offset-4">Full product design and MVPs on request.</Link>
           </p>
         </Reveal>
       </div>

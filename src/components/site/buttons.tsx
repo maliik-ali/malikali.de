@@ -30,11 +30,11 @@ export function LimeButton({ href, children, className, arrow = true }: LinkProp
         className
       )}
     >
-      <span className="relative z-10">{children}</span>
+      <span className="relative z-10 transition-colors duration-300 group-hover:text-primary-hover-foreground">{children}</span>
       {arrow && (
-        <ArrowUpRight className="relative z-10 size-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45" strokeWidth={2} />
+        <ArrowUpRight className="relative z-10 size-6 transition-[transform,color] duration-300 group-hover:text-primary-hover-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45" strokeWidth={2} />
       )}
-      <span aria-hidden className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0" />
+      <span aria-hidden className="absolute inset-0 -translate-x-full bg-primary-hover transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0" />
     </SmartLink>
   );
 }
@@ -44,13 +44,13 @@ export function CircleButton({ href, children, className }: LinkProps) {
   return (
     <SmartLink
       href={href}
-      className={cn("group relative grid size-[130px] shrink-0 place-items-center rounded-full border border-white/20 md:size-[150px]", className)}
+      className={cn("group relative grid size-[130px] shrink-0 place-items-center rounded-full border border-foreground/20 md:size-[150px]", className)}
     >
       <span
         aria-hidden
         className="absolute bottom-0 left-0 size-10 rounded-full bg-primary transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:size-full"
       />
-      <span className="t-btn relative z-10 flex items-center gap-1 text-white transition-colors duration-300 group-hover:text-primary-foreground">
+      <span className="t-btn relative z-10 flex items-center gap-1 text-foreground transition-colors duration-300 group-hover:text-primary-foreground">
         {children}
         <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
       </span>

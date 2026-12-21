@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { LimeButton } from "./buttons";
+import { ThemeToggle } from "./theme-toggle";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { cn, framer } from "@/lib/utils";
@@ -42,7 +43,7 @@ export function SiteNav() {
       <div className="container-site flex h-[80px] items-center justify-between gap-6 md:h-[98px]">
         <Link href="/" aria-label="Malik Ali, home" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="h-8 w-auto md:h-10" />
+          <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="theme-invert h-8 w-auto md:h-10" />
         </Link>
 
         <nav aria-label="Main" className="relative hidden lg:block" onMouseLeave={() => setHover(null)}>
@@ -53,7 +54,7 @@ export function SiteNav() {
                   href={l.href}
                   onMouseEnter={() => setHover(l.href)}
                   aria-current={active(l.href) ? "page" : undefined}
-                  className={cn("block px-4 pb-3 pt-0 font-display text-base font-medium transition-colors", lit === l.href ? "text-primary" : "text-nav hover:text-primary")}
+                  className={cn("block px-4 pb-3 pt-0 font-display text-base font-medium transition-colors", lit === l.href ? "text-accent" : "text-nav hover:text-accent")}
                 >
                   {l.label}
                 </Link>
@@ -67,10 +68,11 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <LimeButton href="/contact" className="hidden sm:inline-flex">Contact</LimeButton>
           <button
             type="button"
-            className="grid size-11 place-items-center text-white lg:hidden"
+            className="grid size-11 place-items-center text-foreground lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -94,15 +96,18 @@ export function SiteNav() {
           >
             <div className="container-site flex h-[80px] items-center justify-between">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="h-8 w-auto" />
-              <button type="button" className="grid size-11 place-items-center text-white" aria-label="Close menu" onClick={() => setOpen(false)}>
-                <X className="size-7" />
-              </button>
+              <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="theme-invert h-8 w-auto" />
+              <div className="flex items-center gap-3">
+                <ThemeToggle />
+                <button type="button" className="grid size-11 place-items-center text-foreground" aria-label="Close menu" onClick={() => setOpen(false)}>
+                  <X className="size-7" />
+                </button>
+              </div>
             </div>
             <ul className="container-site flex flex-col gap-2 pt-6">
               {[...site.nav, { href: "/contact", label: "Contact" }].map((l) => (
-                <li key={l.href} className="border-b border-white/10">
-                  <Link href={l.href} className={cn("block py-5 font-display text-3xl font-semibold", active(l.href) ? "text-primary" : "text-white")}>
+                <li key={l.href} className="border-b border-foreground/10">
+                  <Link href={l.href} className={cn("block py-5 font-display text-3xl font-semibold", active(l.href) ? "text-accent" : "text-foreground")}>
                     {l.label}
                   </Link>
                 </li>

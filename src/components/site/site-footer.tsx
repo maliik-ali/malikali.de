@@ -10,8 +10,8 @@ export function SiteFooter() {
       <div className="container-site">
         <div className="mx-auto max-w-[1084px]">
           <Reveal className="flex flex-col items-center text-center">
-            <p className="t-giant text-primary">Let’s Talk</p>
-            <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,80px)] font-semibold leading-[1.1] text-white transition-colors hover:text-primary">
+            <p className="t-giant text-accent">Let’s Talk</p>
+            <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,80px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
               {site.email}
             </a>
             <CircleButton href={site.contactForm} className="mt-14">Contact</CircleButton>
@@ -19,7 +19,7 @@ export function SiteFooter() {
 
           <div className="mt-24 grid gap-12 md:grid-cols-[282px_1fr_auto] md:gap-8">
             <div>
-              <p className="t-h4 text-white">About me</p>
+              <p className="t-h4 text-foreground">About me</p>
               <p className="mt-8 font-sans text-base leading-[1.875] text-soft">
                 Digital Product Designer. I help startups &amp; founders turn their ideas into clean, scalable digital products.
               </p>
@@ -31,7 +31,7 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="grid size-10 place-items-center rounded-full bg-background transition-colors hover:bg-primary/20"
+                      className="grid size-10 place-items-center rounded-full bg-background transition-colors hover:bg-primary/20 light:bg-ink light:hover:bg-ink/80"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={s.icon} alt="" width={16} height={15} className="h-[15px] w-auto" />
@@ -41,11 +41,11 @@ export function SiteFooter() {
               </ul>
             </div>
             <nav aria-label="Footer" className="md:justify-self-center">
-              <p className="t-h4 text-white">Navigation</p>
+              <p className="t-h4 text-foreground">Navigation</p>
               <ul className="mt-8 space-y-3">
                 {site.footerNav.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="font-sans text-base text-muted-foreground/80 transition-colors hover:text-primary">
+                    <Link href={l.href} className="font-sans text-base text-muted-foreground/80 transition-colors hover:text-accent">
                       {l.label}
                     </Link>
                   </li>
@@ -55,15 +55,15 @@ export function SiteFooter() {
             <ArcBadge />
           </div>
 
-          <Link href="/" aria-label="Malik Ali, home" className="mt-10 block select-none text-center font-display text-[clamp(96px,21vw,310px)] font-bold uppercase leading-[1.2] text-white">
-            Malik<span className="text-primary">.</span>
+          <Link href="/" aria-label="Malik Ali, home" className="mt-10 block select-none text-center font-display text-[clamp(96px,21vw,310px)] font-bold uppercase leading-[1.2] text-foreground light:text-accent">
+            Malik<span className="text-accent">.</span>
           </Link>
 
-          <div className="flex flex-col gap-4 border-t border-white/10 pt-6 font-sans text-base text-nav sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-foreground/10 pt-6 font-sans text-base text-nav sm:flex-row sm:items-center sm:justify-between">
             <p>♥ Designed by Malik — © <Year /> All Rights Reserved</p>
             <div className="flex gap-8 text-muted-foreground">
-              <Link href="/imprint" className="hover:text-primary">Imprint</Link>
-              <Link href="/privacy" className="hover:text-primary">Data Protection</Link>
+              <Link href="/imprint" className="hover:text-accent">Imprint</Link>
+              <Link href="/privacy" className="hover:text-accent">Data Protection</Link>
             </div>
           </div>
         </div>

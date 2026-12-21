@@ -30,7 +30,7 @@ export function PageBanner({
         <div className="flex items-start justify-between gap-8">
           <Reveal className="min-w-0 flex-1">
             <SectionTag>{tag}</SectionTag>
-            <h1 className="t-giant mt-4 text-white">
+            <h1 className="t-giant mt-4 text-foreground">
               <span className="block">{lines[0]}</span>
               {lines[1] && (
                 <span className="flex items-center gap-4 md:gap-5">

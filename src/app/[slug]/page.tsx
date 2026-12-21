@@ -28,7 +28,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
     <>
       <PageBanner tag={p.eyebrow} lines={p.title} className="md:pt-[150px]">
         <Reveal delay={0.15}>
-          <p className="t-h4 mt-4 max-w-[1224px] text-white">{p.summary}</p>
+          <p className="t-h4 mt-4 max-w-[1224px] text-foreground">{p.summary}</p>
         </Reveal>
         <div className="h-20" />
       </PageBanner>
@@ -44,17 +44,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
             <div className="prose-case max-w-[796px]" dangerouslySetInnerHTML={{ __html: p.body }} />
           </Reveal>
           <aside className="lg:pt-15">
-            <Reveal className="relative overflow-hidden border border-white/10 bg-[radial-gradient(120%_80%_at_100%_0%,rgba(201,243,29,0.14),transparent_60%),#020202] p-10 lg:sticky lg:top-32">
-              <h2 className="t-h4 text-white">Project Information</h2>
+            <Reveal className="relative overflow-hidden border border-foreground/10 bg-[radial-gradient(120%_80%_at_100%_0%,rgba(201,243,29,0.14),transparent_60%),var(--card)] p-10 lg:sticky lg:top-32">
+              <h2 className="t-h4 text-foreground">Project Information</h2>
               <dl className="mt-6 space-y-4">
                 <div>
                   <dt className="font-sans text-base text-muted-foreground">Deliverables:</dt>
-                  <dd className="t-h4 text-white">UX/UI Design</dd>
+                  <dd className="t-h4 text-foreground">UX/UI Design</dd>
                 </div>
                 {p.info.map((i) => (
                   <div key={i.label} className="flex flex-col-reverse">
                     <dt className="font-sans text-base text-muted-foreground">{i.label}</dt>
-                    <dd className="t-h4 text-white">{i.value}</dd>
+                    <dd className="t-h4 text-foreground">{i.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -73,7 +73,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[slug]">) {
           <Reveal className="flex items-start justify-between gap-6">
             <div>
               <SectionTag>Latest Case Studies</SectionTag>
-              <h2 className="t-h2 mt-4 text-white">Related Works</h2>
+              <h2 className="t-h2 mt-4 text-foreground">Related Works</h2>
             </div>
             <Sparkle className="hidden size-[134px] shrink-0 animate-float md:block" />
           </Reveal>

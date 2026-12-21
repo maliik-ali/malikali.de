@@ -29,6 +29,8 @@ export function Ribbon({ className }: { className?: string }) {
 
     const LINES = 64;
     const draw = (t: number) => {
+      // Line colour follows the theme (lime on dark, olive on light)
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue("--ribbon").trim().replace(/\s+/g, ", ") || "201, 243, 29";
       ctx.clearRect(0, 0, w, h);
       const mid = h * 0.42;
       const amp = Math.min(h * 0.22, 160);
@@ -47,7 +49,7 @@ export function Ribbon({ className }: { className?: string }) {
           else ctx.lineTo(x, y);
         }
         const edge = 1 - Math.abs(k - 0.5) * 1.6;
-        ctx.strokeStyle = `rgba(201, 243, 29, ${0.08 + 0.22 * Math.max(edge, 0)})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${0.08 + 0.22 * Math.max(edge, 0)})`;
         ctx.lineWidth = 0.8;
         ctx.stroke();
       }

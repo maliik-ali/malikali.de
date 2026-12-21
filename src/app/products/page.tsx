@@ -41,7 +41,7 @@ export default function ProductsPage() {
       <div className="container-site">
         <Reveal>
           <SectionTag>PRODUCTS</SectionTag>
-          <h1 className="t-h2 mt-4 text-white">Products I’ve built</h1>
+          <h1 className="t-h2 mt-4 text-foreground">Products I’ve built</h1>
           <p className="mt-4 font-sans text-lg text-muted-foreground">Tools I designed and launched for learners and builders.</p>
         </Reveal>
         <div className="mt-14 space-y-7">
@@ -52,14 +52,14 @@ export default function ProductsPage() {
                   <Screenshot p={p} />
                 </div>
                 <div className="px-3 pb-6 lg:px-7 lg:py-8">
-                  <h2 className="t-h3 text-white">{p.name}</h2>
-                  <p className="mt-4 font-sans text-base font-medium text-white">{p.subtitle}</p>
+                  <h2 className="t-h3 text-foreground">{p.name}</h2>
+                  <p className="mt-4 font-sans text-base font-medium text-foreground">{p.subtitle}</p>
                   <div className="mt-4 space-y-4 font-sans text-lg leading-[1.75] text-muted-foreground">
                     {p.body.map((b) => <p key={b}>{b}</p>)}
                   </div>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-sans text-[13px] font-medium text-muted-foreground">{t}</li>
+                      <li key={t} className="rounded-full border border-foreground/10 bg-foreground/[0.04] px-3 py-1.5 font-sans text-[13px] font-medium text-muted-foreground">{t}</li>
                     ))}
                   </ul>
                   <LimeButton href={p.href} arrow={false} className="mt-5 normal-case">{p.cta}</LimeButton>

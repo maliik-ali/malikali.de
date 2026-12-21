@@ -24,7 +24,7 @@ export default async function HomePage() {
       <section className="bg-card py-24 md:py-40">
         <div className="container-site">
           <Reveal className="flex items-center justify-center gap-6">
-            <h2 className="t-giant text-white">Portfolio</h2>
+            <h2 className="t-giant text-foreground">Portfolio</h2>
             <Sparkle className="hidden size-[100px] shrink-0 animate-float md:block md:size-[134px]" />
           </Reveal>
           <div className="mt-14 md:mt-20">

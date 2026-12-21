@@ -12,7 +12,7 @@ export function FeaturedTestimonial({ className, tag = "Testimonials" }: { class
       <div className="container-site">
         <Reveal>
           <SectionTag>{tag}</SectionTag>
-          <h2 className="t-h2 mt-4 text-white">What my clients say</h2>
+          <h2 className="t-h2 mt-4 text-foreground">What my clients say</h2>
         </Reveal>
         <div className="mt-12 grid items-start gap-10 md:mt-20 lg:grid-cols-[1fr_318px] lg:gap-12">
           <Reveal>
@@ -20,7 +20,7 @@ export function FeaturedTestimonial({ className, tag = "Testimonials" }: { class
               <QuoteMark className="h-[94px] w-[131px]" />
               <blockquote className="t-h3 mt-10 text-muted-foreground">{t.quote}</blockquote>
               <figcaption className="mt-12">
-                <p className="t-h4 text-white">{t.name}</p>
+                <p className="t-h4 text-foreground">{t.name}</p>
                 <p className="mt-1 font-sans text-base uppercase text-muted-foreground">{t.role}</p>
               </figcaption>
             </figure>
@@ -31,7 +31,7 @@ export function FeaturedTestimonial({ className, tag = "Testimonials" }: { class
               src={t.image}
               alt={`${t.name}, ${t.role}`}
               loading="lazy"
-              className="size-[201px] rotate-[8deg] border-[6px] border-white object-cover shadow-2xl transition-transform duration-500 hover:rotate-0"
+              className="size-[201px] rotate-[8deg] border-[6px] border-foreground object-cover shadow-2xl transition-transform duration-500 hover:rotate-0"
             />
           </Reveal>
         </div>
@@ -61,7 +61,7 @@ export function TestimonialTicker() {
       <div className="container-site">
         <Reveal>
           <SectionTag>Testimonial</SectionTag>
-          <h2 className="t-h2 mt-4 text-white">What my clients say</h2>
+          <h2 className="t-h2 mt-4 text-foreground">What my clients say</h2>
         </Reveal>
       </div>
       <div className="mt-16 [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]">

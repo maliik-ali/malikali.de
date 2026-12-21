@@ -9,7 +9,7 @@ export function CoreFocus({ withTag = true }: { withTag?: boolean }) {
     <div className="flex shrink-0 items-center">
       {[...words, ...words].map((w, i) => (
         <span key={i} className="flex items-center gap-6 pr-6 md:gap-6 md:pr-6">
-          <span className="font-display text-[clamp(64px,8vw,115px)] font-semibold leading-[1.7] text-white">{w}</span>
+          <span className="font-display text-[clamp(64px,8vw,115px)] font-semibold leading-[1.7] text-foreground">{w}</span>
           <ThinStar className="size-10 md:size-[58px]" />
         </span>
       ))}
