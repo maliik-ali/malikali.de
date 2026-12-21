@@ -14,7 +14,7 @@ export async function SiteFooter() {
       <div className="container-site">
         <div className="mx-auto max-w-[1084px]">
           <Reveal className="flex flex-col items-center text-center">
-            <p className="t-giant text-accent">{t("Let’s Talk", "Sprechen wir")}</p>
+            <p className="t-giant text-primary">{t("Let’s Talk", "Sprechen wir")}</p>
             <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,80px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
               {site.email}
             </a>
@@ -63,7 +63,7 @@ export async function SiteFooter() {
           </div>
 
           <Link href="/" aria-label={t("Malik Ali, home", "Malik Ali, Startseite")} className="mt-10 block select-none text-center font-display text-[clamp(96px,21vw,310px)] font-bold uppercase leading-[1.2] text-foreground">
-            Malik<span className="text-accent">.</span>
+            Malik<span className="text-primary">.</span>
           </Link>
 
           <div className="flex flex-col gap-4 border-t border-foreground/10 pt-6 font-sans text-base text-nav sm:flex-row sm:items-center sm:justify-between">
