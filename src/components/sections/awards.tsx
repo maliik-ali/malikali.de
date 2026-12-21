@@ -25,7 +25,13 @@ export async function Awards() {
                 <div>
                   <span className="grid size-[88px] place-items-center rounded-full bg-muted/20 light:bg-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={awardIcon} alt="" width={56} height={56} loading="lazy" className="size-14" />
+                    <img src={awardIcon} alt="" width={56} height={56} loading="lazy" className="size-14 light:hidden" />
+                    {/* light mode: same icon shape, painted lime */}
+                    <span
+                      aria-hidden
+                      className="hidden size-14 bg-primary light:block"
+                      style={{ mask: `url(${awardIcon}) center / contain no-repeat`, WebkitMask: `url(${awardIcon}) center / contain no-repeat` }}
+                    />
                   </span>
                   <h3 className="t-h4 mt-2 text-foreground">
                     <span className="sr-only">{a.year}: </span>

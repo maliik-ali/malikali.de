@@ -1,7 +1,7 @@
 /* Brand shapes from the Framer project, inlined so they never depend on a CDN. */
 type P = React.SVGProps<SVGSVGElement>;
 
-/** 16-point lime star ("Star Shape"); olive in light mode, thin rays vanish in lime on white */
+/** 16-point lime star ("Star Shape"), lime in both themes */
 export const StarBurst = (p: P) => (
   <svg viewBox="0 0 116 116" fill="none" aria-hidden {...p}>
     <path style={{ fill: "var(--shape-thin)" }} d="m58 0 1.865 53.499 39.147-36.511-36.51 39.148L116 58l-53.499 1.865 36.511 39.147-39.147-36.51L58 116l-1.864-53.499-39.148 36.511 36.51-39.147L0 58l53.499-1.864-36.511-39.148 39.148 36.51z" />
@@ -11,9 +11,9 @@ export const StarBurst = (p: P) => (
 /** Three outlined circles + hairline ("hero-shape") */
 export const Rings = (p: P) => (
   <svg viewBox="0 0 392 86" fill="none" aria-hidden {...p}>
-    <circle cx="43" cy="43" r="42.5" style={{ stroke: "var(--accent)" }} />
-    <circle cx="91" cy="43" r="42.5" style={{ stroke: "var(--accent)" }} />
-    <circle cx="139" cy="43" r="42.5" style={{ stroke: "var(--accent)" }} />
+    <circle cx="43" cy="43" r="42.5" style={{ stroke: "var(--primary)" }} />
+    <circle cx="91" cy="43" r="42.5" style={{ stroke: "var(--primary)" }} />
+    <circle cx="139" cy="43" r="42.5" style={{ stroke: "var(--primary)" }} />
     <path style={{ stroke: "var(--soft)" }} d="M27 42.5h365" opacity=".3" />
   </svg>
 );

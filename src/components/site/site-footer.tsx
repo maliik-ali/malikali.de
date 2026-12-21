@@ -14,7 +14,7 @@ export async function SiteFooter() {
       <div className="container-site">
         <div className="mx-auto max-w-[1084px]">
           <Reveal className="flex flex-col items-center text-center">
-            <p className="t-giant text-primary">{t("Let’s Talk", "Sprechen wir")}</p>
+            <p className="t-giant text-primary light:text-foreground">{t("Let’s Talk", "Sprechen wir")}</p>
             <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,80px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
               {site.email}
             </a>
