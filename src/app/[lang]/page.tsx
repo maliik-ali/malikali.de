@@ -25,6 +25,12 @@ const personJsonLd = {
   jobTitle: "Senior UX/UI Designer",
   url: site.url,
   address: { "@type": "PostalAddress", addressLocality: "Stuttgart", addressCountry: "DE" },
+  sameAs: [
+    "https://www.malik-ali.com",
+    "https://www.linkedin.com/in/maliik-ali/",
+    "https://www.toptal.com/designers/resume/malik-ali",
+    "https://www.figma.com/@malik_ali",
+  ],
 };
 
 export default async function HomePage() {
