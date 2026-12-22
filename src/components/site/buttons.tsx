@@ -1,11 +1,11 @@
 import { Link } from "@/components/site/lang";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Magnetic } from "./motion-bits";
 import { cn } from "@/lib/utils";
 
 type LinkProps = { href: string; children: React.ReactNode; className?: string };
 
-const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);
+const isExternal = (href: string) => /^(https?:|mailto:|#)/.test(href);
 
 function SmartLink({ href, className, children, ...rest }: LinkProps & { "aria-label"?: string }) {
   if (isExternal(href))
@@ -21,23 +21,83 @@ function SmartLink({ href, className, children, ...rest }: LinkProps & { "aria-l
   );
 }
 
-/** Lime pill button with arrow ("Header Button" / "Visit Deutli"). */
-export function LimeButton({ href, children, className, arrow = true }: LinkProps & { arrow?: boolean }) {
-  return (
-    <SmartLink
-      href={href}
-      className={cn(
-        "t-btn group relative inline-flex h-12 items-center gap-1 overflow-hidden bg-primary px-8 text-primary-foreground transition-colors",
-        className
-      )}
-    >
-      <span className="relative z-10 transition-colors duration-300 group-hover:text-primary-hover-foreground">{children}</span>
-      {arrow && (
-        <ArrowUpRight className="relative z-10 size-6 transition-[transform,color] duration-300 group-hover:text-primary-hover-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45" strokeWidth={2} />
-      )}
-      <span aria-hidden className="absolute inset-0 -translate-x-full bg-primary-hover transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0" />
-    </SmartLink>
+const FLOOD = "duration-[400ms] ease-[cubic-bezier(.23,1,.32,1)]";
+
+const PILL = {
+  /** White pill in the dark theme, black pill in the light theme; fills lime. */
+  default: {
+    pill: "bg-foreground text-background hover:bg-primary focus-visible:bg-primary",
+    dot: "bg-background group-hover/pill:bg-primary group-focus-visible/pill:bg-primary",
+    arrow: "text-foreground",
+    active: "group-hover/pill:text-primary-foreground group-focus-visible/pill:text-primary-foreground",
+  },
+  /** Black pill for lime panels; fills white. */
+  ink: {
+    pill: "bg-ink text-white hover:bg-white focus-visible:bg-white",
+    dot: "bg-white",
+    arrow: "text-ink",
+    active: "group-hover/pill:text-ink group-focus-visible/pill:text-ink",
+  },
+  /** Quiet second choice; fills lime. */
+  outline: {
+    pill: "inset-ring inset-ring-foreground/25 text-foreground hover:bg-primary focus-visible:bg-primary",
+    dot: "bg-foreground group-hover/pill:bg-primary group-focus-visible/pill:bg-primary",
+    arrow: "text-background",
+    active: "group-hover/pill:text-primary-foreground group-focus-visible/pill:text-primary-foreground",
+  },
+};
+
+/**
+ * Pill button with an arrow in a small circle. On hover the circle grows into the button's fill
+ * and the arrow turns to point up-right.
+ */
+export function PillButton({
+  href,
+  children,
+  className,
+  tone = "default",
+  size = "md",
+  disabled = false,
+}: LinkProps & { tone?: keyof typeof PILL; size?: "md" | "lg"; disabled?: boolean }) {
+  const c = PILL[tone];
+  const lg = size === "lg";
+  const cls = cn(
+    "t-btn group/pill relative inline-flex items-center justify-between gap-3 overflow-hidden rounded-full pr-1.5 transition-colors duration-100 hover:delay-300 focus-visible:delay-300",
+    lg ? "h-14 pl-7" : "h-12 pl-6",
+    c.pill,
+    disabled && "pointer-events-none opacity-40",
+    className
   );
+  const inner = (
+    <>
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-y-1.5 right-1.5 rounded-full transition-[inset,width,background-color]",
+          "group-hover/pill:inset-y-0 group-hover/pill:right-0 group-hover/pill:w-full",
+          "group-focus-visible/pill:inset-y-0 group-focus-visible/pill:right-0 group-focus-visible/pill:w-full",
+          lg ? "w-11" : "w-9",
+          c.dot,
+          FLOOD
+        )}
+      />
+      <span className={cn("relative transition-colors", c.active, FLOOD)}>{children}</span>
+      <span
+        aria-hidden
+        className={cn(
+          "relative grid shrink-0 place-items-center transition-[rotate,color] group-hover/pill:-rotate-45 group-focus-visible/pill:-rotate-45",
+          lg ? "size-11" : "size-9",
+          c.arrow,
+          c.active,
+          FLOOD
+        )}
+      >
+        <ArrowRight className={lg ? "size-5" : "size-[18px]"} strokeWidth={2.25} />
+      </span>
+    </>
+  );
+  if (disabled) return <a aria-disabled className={cls}>{inner}</a>;
+  return <SmartLink href={href} className={cls}>{inner}</SmartLink>;
 }
 
 /** 150px outlined circle with a lime dot that floods the circle on hover ("Default - Outline"). */

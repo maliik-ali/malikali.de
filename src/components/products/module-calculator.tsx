@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { addOn as addOnText, ALL_FOUR_PRICE, BUNDLE_DISCOUNT, modules as modulesText, quickWins } from "@/content/offers";
 import { useLang } from "@/components/site/lang";
 import { eur as formatEur, tr } from "@/lib/i18n";
@@ -46,14 +47,14 @@ export function ModuleCalculator() {
             <label
               key={m.id}
               className={cn(
-                "flex cursor-pointer gap-5 border p-6 transition-colors md:p-7",
+                "r-card flex cursor-pointer gap-5 border p-6 transition-colors md:p-7",
                 on ? "border-accent bg-primary/10" : "border-foreground/10 bg-card hover:border-foreground/30"
               )}
             >
               <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(m.id)} />
               <span
                 aria-hidden
-                className={cn("mt-1 grid size-6 shrink-0 place-items-center border peer-focus-visible:ring-2 peer-focus-visible:ring-accent", on ? "border-accent bg-primary text-primary-foreground" : "border-foreground/30")}
+                className={cn("mt-1 grid size-6 shrink-0 place-items-center rounded-[7px] border peer-focus-visible:ring-2 peer-focus-visible:ring-accent", on ? "border-accent bg-primary text-primary-foreground" : "border-foreground/30")}
               >
                 {on && <Check className="size-4" strokeWidth={3} />}
               </span>
@@ -68,9 +69,9 @@ export function ModuleCalculator() {
             </label>
           );
         })}
-        <label className={cn("flex cursor-pointer gap-5 border border-dashed p-6 transition-colors md:p-7", demo ? "border-accent" : "border-foreground/20 hover:border-foreground/40")}>
+        <label className={cn("r-card flex cursor-pointer gap-5 border border-dashed p-6 transition-colors md:p-7", demo ? "border-accent" : "border-foreground/20 hover:border-foreground/40")}>
           <input type="checkbox" className="peer sr-only" checked={demo} onChange={() => setDemo((d) => !d)} />
-          <span aria-hidden className={cn("mt-1 grid size-6 shrink-0 place-items-center border peer-focus-visible:ring-2 peer-focus-visible:ring-accent", demo ? "border-accent bg-primary text-primary-foreground" : "border-foreground/30")}>
+          <span aria-hidden className={cn("mt-1 grid size-6 shrink-0 place-items-center rounded-[7px] border peer-focus-visible:ring-2 peer-focus-visible:ring-accent", demo ? "border-accent bg-primary text-primary-foreground" : "border-foreground/30")}>
             {demo && <Check className="size-4" strokeWidth={3} />}
           </span>
           <span className="flex-1">
@@ -84,7 +85,7 @@ export function ModuleCalculator() {
         </label>
       </fieldset>
 
-      <aside className="flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
+      <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
         <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">{t("Your fixed price", "Ihr Festpreis")}</p>
         <p className="mt-4 font-display text-[clamp(56px,6vw,80px)] font-bold leading-none">{eur(total)}</p>
         <p className="mt-3 font-sans text-sm opacity-75">{t("plus VAT", "zzgl. MwSt.")} · {chosen.length ? t(`delivered in about ${days} working days`, `Lieferung in ca. ${days} Werktagen`) : t("choose at least one module", "mindestens ein Modul wählen")}</p>
@@ -100,21 +101,14 @@ export function ModuleCalculator() {
           {demo && <div className="flex justify-between"><dt>{addOn.name}</dt><dd>{eur(addOn.price)}</dd></div>}
         </dl>
         {chosen.length > 0 && chosen.length < modules.length && (
-          <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 bg-ink p-4 text-left font-sans text-sm text-white">
+          <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="r-inner mt-6 bg-ink p-4 text-left font-sans text-sm text-white">
             {t("Want all 4 results?", "Alle 4 Ergebnisse?")}{" "}
             <strong className="text-primary">{t(`Get the bundle for ${eur(ALL_FOUR_PRICE)}`, `Das Paket für ${eur(ALL_FOUR_PRICE)}`)}</strong>{" "}
             {t("and save", "und sparen Sie")} {eur(modules.reduce((a, m) => a + m.price, 0) - ALL_FOUR_PRICE)}.
           </button>
         )}
         {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">{t(`Add one more result to get the ${QUICK_WINS.name} free.`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie die ${QUICK_WINS.name} gratis.`)}</p>}
-        <a
-          href={chosen.length ? mail : undefined}
-          aria-disabled={!chosen.length}
-          className={cn("t-btn group mt-8 inline-flex h-14 items-center justify-center gap-1 bg-ink px-6 text-white transition-colors hover:bg-black", !chosen.length && "pointer-events-none opacity-40")}
-        >
-          {t("Book now", "Jetzt buchen")}
-          <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
-        </a>
+        <PillButton href={mail} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
         <p className="mt-4 font-sans text-xs opacity-70">{t("You’ll get a short intake form and an invoice. Work starts when it’s paid.", "Sie erhalten ein kurzes Formular und eine Rechnung. Die Arbeit beginnt nach Zahlungseingang.")}</p>
       </aside>
     </div>

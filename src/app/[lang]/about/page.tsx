@@ -42,8 +42,8 @@ export default async function AboutPage() {
             </a>
           </Reveal>
           <Reveal delay={0.1} className="relative">
-            <img src={framer("tRj01KExPucMbMBTjGK8pbKGw.png")} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
-            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="relative aspect-[502/802] w-full object-cover" />
+            <img src={framer("tRj01KExPucMbMBTjGK8pbKGw.png")} alt="" aria-hidden className="r-card absolute inset-0 size-full object-cover" />
+            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="r-card relative aspect-[502/802] w-full object-cover" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-background light:hidden" />
             <ZMark className="absolute bottom-0 right-0 size-[100px]" />
           </Reveal>
@@ -61,7 +61,7 @@ export default async function AboutPage() {
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {process(t).map((p, i) => (
               <li key={p.title}>
-                <Reveal delay={i * 0.08} className="group h-full border border-foreground/5 bg-background p-8 transition-colors hover:border-accent/40 md:min-h-[467px]">
+                <Reveal delay={i * 0.08} className="r-card group h-full border border-foreground/5 bg-background p-8 transition-colors hover:border-accent/40 md:min-h-[467px]">
                   <img src={p.icon} alt="" width={62} height={61} className="h-[61px] w-[62px] transition-transform duration-500 group-hover:rotate-12 light:rounded-2xl light:bg-ink light:p-2.5" />
                   <h3 className="t-h4 mt-14 text-soft">{p.title}</h3>
                   <p className="t-body mt-6">{p.text}</p>
@@ -116,7 +116,7 @@ export default async function AboutPage() {
                 <span aria-hidden className="absolute -left-24 top-1/2 hidden size-8 -translate-y-1/2 rounded-full border border-accent bg-background p-2 md:block">
                   <span className="block size-full rounded-full bg-primary" />
                 </span>
-                <Reveal delay={i * 0.06} className="flex flex-col gap-4 bg-card p-6 transition-colors hover:bg-muted/30 sm:flex-row sm:items-center sm:gap-6 md:p-10">
+                <Reveal delay={i * 0.06} className="r-card flex flex-col gap-4 bg-card p-6 transition-colors hover:bg-muted/30 sm:flex-row sm:items-center sm:gap-6 md:p-10">
                   <img src={e.icon} alt="" width={56} height={56} loading="lazy" className={cn("size-14 shrink-0 rounded-full bg-white", "padded" in e && e.padded ? "object-contain p-1.5" : "object-cover")} />
                   <div className="min-w-0 flex-1">
                     <h3 className="t-h4 text-foreground">{e.title}</h3>

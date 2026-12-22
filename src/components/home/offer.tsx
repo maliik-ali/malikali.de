@@ -1,5 +1,6 @@
 import { Link } from "@/components/site/lang";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { getT } from "@/lib/i18n-server";
@@ -25,7 +26,7 @@ export async function HomeOffer() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12 md:mt-20">
-          <div className="grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="r-card grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 lg:grid-cols-[1.4fr_1fr]">
             <div className="bg-card p-8 md:p-12">
               <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">{t("For B2B SaaS with paying users", "Für B2B-SaaS mit zahlenden Nutzern")}</p>
               <h3 className="t-h3 mt-4 text-foreground">{t("Conversion Redesign Sprint", "Conversion-Redesign-Sprint")}</h3>
@@ -57,13 +58,7 @@ export async function HomeOffer() {
                 </p>
               </div>
               <div className="flex flex-col gap-4">
-                <Link
-                  href="/offer"
-                  className="t-btn group inline-flex h-14 items-center justify-center gap-1 bg-ink px-8 text-white transition-colors hover:bg-black"
-                >
-                  {t("See the offer", "Zum Angebot")}
-                  <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
-                </Link>
+                <PillButton href="/offer" tone="ink" size="lg">{t("See the offer", "Zum Angebot")}</PillButton>
                 <Link href="/offer#contact" className="text-center font-sans text-base font-semibold underline underline-offset-4">
                   {t("Or get a free conversion leak audit", "Oder kostenlosen Conversion-Check anfordern")}
                 </Link>

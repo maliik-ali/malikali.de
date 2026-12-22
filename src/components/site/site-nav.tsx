@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { LimeButton } from "./buttons";
+import { PillButton } from "./buttons";
 import { ThemeToggle } from "./theme-toggle";
 import { LangSwitch } from "./lang-switch";
 import { Link, useBarePath, useT } from "./lang";
@@ -72,7 +72,7 @@ export function SiteNav() {
         <div className="flex items-center gap-2 sm:gap-3">
           <LangSwitch />
           <ThemeToggle />
-          <LimeButton href="/contact" className="hidden sm:inline-flex">{text.contact}</LimeButton>
+          <PillButton href="/contact" className="hidden sm:inline-flex">{text.contact}</PillButton>
           <button
             type="button"
             className="grid size-11 place-items-center text-foreground lg:hidden"

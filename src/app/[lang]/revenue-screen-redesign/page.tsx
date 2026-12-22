@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/components/site/lang";
 import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { PageBanner } from "@/components/site/page-banner";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
@@ -76,7 +77,7 @@ export default async function RevenueScreenRedesignPage() {
             )}
           </p>
         </Reveal>
-        <Reveal delay={0.2} className="mt-12 grid grid-cols-2 gap-px border border-foreground/10 bg-foreground/10 md:grid-cols-4">
+        <Reveal delay={0.2} className="r-card mt-12 grid grid-cols-2 gap-px overflow-hidden border border-foreground/10 bg-foreground/10 md:grid-cols-4">
           {facts(t).map(([v, l]) => (
             <div key={v} className="bg-background p-6">
               <p className="font-display text-2xl font-bold text-accent md:text-3xl">{v}</p>
@@ -85,19 +86,19 @@ export default async function RevenueScreenRedesignPage() {
           ))}
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <a href="#calculator" className="t-btn inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">{t("Choose your result", "Ergebnis wählen")}</a>
+          <PillButton href="#calculator" size="lg">{t("Choose your result", "Ergebnis wählen")}</PillButton>
         </Reveal>
       </PageBanner>
 
       <section className="py-20 md:py-32">
         <div className="container-site grid gap-5 md:grid-cols-2">
-          <Reveal className="bg-primary p-8 text-primary-foreground md:p-10">
+          <Reveal className="r-card bg-primary p-8 text-primary-foreground md:p-10">
             <h2 className="t-h3">{t("This is for you if…", "Das passt zu Ihnen, wenn…")}</h2>
             <ul className="mt-6 space-y-3 font-sans text-base">
               {forYou(t).map((t) => <li key={t} className="flex gap-3"><Check className="mt-1 size-4 shrink-0" strokeWidth={3} />{t}</li>)}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="border border-foreground/10 bg-card p-8 md:p-10">
+          <Reveal delay={0.1} className="r-card border border-foreground/10 bg-card p-8 md:p-10">
             <h2 className="t-h3 text-foreground">{t("It’s not for you if…", "Das passt nicht, wenn…")}</h2>
             <ul className="mt-6 space-y-3 font-sans text-base text-foreground/70">
               {notForYou(t).map((t) => <li key={t} className="flex gap-3"><span aria-hidden className="text-[#ff6b5e]">✕</span>{t}</li>)}
@@ -123,7 +124,7 @@ export default async function RevenueScreenRedesignPage() {
             <SectionTag>{t("Included in every module", "In jedem Modul enthalten")}</SectionTag>
             <h2 className="t-h2 mt-4 text-foreground">{t("What you get", "Was Sie bekommen")}</h2>
           </Reveal>
-          <div className="mt-12 grid gap-px border border-foreground/10 bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="r-card mt-12 grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
             {everyModule(t).map(([t, d]) => (
               <Reveal key={t} className="bg-background p-8">
                 <h3 className="font-display text-xl font-bold text-foreground">{t}</h3>
@@ -154,7 +155,7 @@ export default async function RevenueScreenRedesignPage() {
 
       <section className="py-20 md:py-32">
         <div className="container-site grid gap-5 lg:grid-cols-2">
-          <Reveal className="border border-foreground/10 bg-card p-8 md:p-12">
+          <Reveal className="r-card border border-foreground/10 bg-card p-8 md:p-12">
             <SectionTag>{t("Proof", "Beleg")}</SectionTag>
             <h2 className="t-h3 mt-6 text-foreground">{t("EdTech platform with 1M+ users", "EdTech-Plattform mit über 1 Mio. Nutzern")}</h2>
             <p className="t-body mt-3">{t("Cluttered pages, popups and confusing navigation made students leave. The redesign made content readable and opened a new premium revenue stream.", "Überladene Seiten, Pop-ups und verwirrende Navigation vertrieben die Schüler. Das Redesign machte die Inhalte lesbar und schuf eine neue Premium-Einnahmequelle.")}</p>
@@ -164,7 +165,7 @@ export default async function RevenueScreenRedesignPage() {
             </div>
             <Link href="/mtb" className="mt-8 inline-block font-sans font-semibold text-accent underline underline-offset-4">{t("Read the case study", "Zur Fallstudie")}</Link>
           </Reveal>
-          <Reveal delay={0.1} className="flex flex-col justify-center bg-primary p-8 text-primary-foreground md:p-12">
+          <Reveal delay={0.1} className="r-card flex flex-col justify-center bg-primary p-8 text-primary-foreground md:p-12">
             <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">{t("Guarantee", "Garantie")}</p>
             <h2 className="t-h3 mt-4">{t("On time, or your money back.", "Pünktlich, oder Geld zurück.")}</h2>
             <p className="mt-4 font-sans text-base">{t("If your designs aren’t delivered within the promised working days after your intake form is complete, you get a full refund. One revision round is always included.", "Wenn Ihre Designs nicht innerhalb der zugesagten Werktage nach vollständigem Formular geliefert werden, erhalten Sie den vollen Betrag zurück. Eine Korrekturrunde ist immer inklusive.")}</p>
@@ -196,7 +197,7 @@ export default async function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <h2 className="t-h2 mx-auto max-w-[900px] text-foreground">{t("Fix the screens that cost you customers.", "Verbessern Sie die Screens, die Sie Kunden kosten.")}</h2>
-            <a href="#calculator" className="t-btn mt-10 inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">{t("Choose your result", "Ergebnis wählen")}</a>
+            <PillButton href="#calculator" size="lg" className="mt-10">{t("Choose your result", "Ergebnis wählen")}</PillButton>
           </Reveal>
         </div>
       </section>
