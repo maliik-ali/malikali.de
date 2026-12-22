@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/site/page-banner";
-import { LimeButton } from "@/components/site/buttons";
+import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { site } from "@/content/site";
@@ -22,7 +22,7 @@ export default async function ContactPage() {
             <SectionTag>{t("Estimate Your Project", "Projekt anfragen")}</SectionTag>
             <h2 className="t-h2 mt-4 text-foreground">{t("Get in touch", "Schreiben Sie mir")}</h2>
           </div>
-          <LimeButton href={site.contactForm}>{t("Contact", "Kontakt")}</LimeButton>
+          <PillButton href={site.contactForm} className="self-start md:self-auto">{t("Contact", "Kontakt")}</PillButton>
         </Reveal>
       </section>
     </>

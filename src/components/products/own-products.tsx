@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { LimeButton } from "@/components/site/buttons";
+import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { products } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
@@ -62,7 +62,7 @@ export async function OwnProducts({ className }: { className?: string }) {
                   <li key={tag} className="rounded-full border border-foreground/10 bg-foreground/[0.04] px-3 py-1.5 font-sans text-[13px] font-medium text-muted-foreground">{tag}</li>
                 ))}
               </ul>
-              <LimeButton href={p.href} arrow={false} className="mt-5 normal-case">{p.cta}</LimeButton>
+              <PillButton href={p.href} className="mt-5 normal-case">{p.cta}</PillButton>
             </div>
           </article>
         </Reveal>

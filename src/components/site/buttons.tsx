@@ -1,5 +1,5 @@
 import { Link } from "@/components/site/lang";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Magnetic } from "./motion-bits";
 import { cn } from "@/lib/utils";
 
@@ -21,21 +21,38 @@ function SmartLink({ href, className, children, ...rest }: LinkProps & { "aria-l
   );
 }
 
-/** Lime pill button with arrow ("Header Button" / "Visit Deutli"). */
-export function LimeButton({ href, children, className, arrow = true }: LinkProps & { arrow?: boolean }) {
+const FLOOD = "duration-[400ms] ease-[cubic-bezier(.23,1,.32,1)]";
+
+/**
+ * Pill button with an arrow in a small circle. On hover the circle grows into a lime fill
+ * and the arrow turns to point up-right. Dark theme: white pill, light theme: black pill.
+ */
+export function PillButton({ href, children, className }: LinkProps) {
   return (
     <SmartLink
       href={href}
-      className={cn(
-        "t-btn group relative inline-flex h-12 items-center gap-1 overflow-hidden bg-primary px-8 text-primary-foreground transition-colors",
-        className
-      )}
+      className={cn("t-btn group/pill relative inline-flex h-12 items-center justify-between gap-3 overflow-hidden rounded-full bg-foreground pl-6 pr-1.5 text-background transition-colors duration-100 hover:bg-primary hover:delay-300 focus-visible:bg-primary focus-visible:delay-300", className)}
     >
-      <span className="relative z-10 transition-colors duration-300 group-hover:text-primary-hover-foreground">{children}</span>
-      {arrow && (
-        <ArrowUpRight className="relative z-10 size-6 transition-[transform,color] duration-300 group-hover:text-primary-hover-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45" strokeWidth={2} />
-      )}
-      <span aria-hidden className="absolute inset-0 -translate-x-full bg-primary-hover transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0" />
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-y-1.5 right-1.5 w-9 rounded-full bg-background transition-[inset,width,background-color]",
+          "group-hover/pill:inset-y-0 group-hover/pill:right-0 group-hover/pill:w-full group-hover/pill:bg-primary",
+          "group-focus-visible/pill:inset-y-0 group-focus-visible/pill:right-0 group-focus-visible/pill:w-full group-focus-visible/pill:bg-primary",
+          FLOOD
+        )}
+      />
+      <span className={cn("relative transition-colors group-hover/pill:text-primary-foreground group-focus-visible/pill:text-primary-foreground", FLOOD)}>{children}</span>
+      <span
+        aria-hidden
+        className={cn(
+          "relative grid size-9 shrink-0 place-items-center text-foreground transition-[rotate,color]",
+          "group-hover/pill:-rotate-45 group-hover/pill:text-primary-foreground group-focus-visible/pill:-rotate-45 group-focus-visible/pill:text-primary-foreground",
+          FLOOD
+        )}
+      >
+        <ArrowRight className="size-[18px]" strokeWidth={2.25} />
+      </span>
     </SmartLink>
   );
 }
