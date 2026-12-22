@@ -15,7 +15,7 @@ export const site = {
 
 /** Every text below comes in English and German: `t("English", "Deutsch")`. */
 export const siteText = (t: T) => ({
-  title: t("✦ Malik Ali – Product UX/UI Designer | Stuttgart Germany", "✦ Malik Ali – Product UX/UI Designer | Stuttgart"),
+  title: t("✦ Malik Ali – Product UX/UI Designer | Stuttgart Germany", "UX/UI Designer Stuttgart | Freelancer für Apps & SaaS – Malik Ali"),
   description: t(
     "Malik Ali is a Product UX/UI Designer in Stuttgart, Germany. I help SaaS founders and startups in Stuttgart, Baden-Württemberg and across Germany with UX audits, product redesign and design systems. Fixed price, delivered in days.",
     "Malik Ali ist Product UX/UI Designer in Stuttgart. Ich unterstütze SaaS-Gründer und Startups in Stuttgart, Baden-Württemberg und ganz Deutschland mit UX-Audits, Produkt-Redesigns und Design-Systemen. Zum Festpreis, geliefert in Tagen."
