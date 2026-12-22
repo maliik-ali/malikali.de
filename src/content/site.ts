@@ -23,7 +23,7 @@ export const siteText = (t: T) => ({
   nav: [
     { href: "/", label: t("Home", "Start") },
     { href: "/about", label: t("About", "Über mich") },
-    { href: "/project", label: t("Projects", "Projekte") },
+    { href: "/project", label: t("Work", "Arbeiten") },
   ],
   contact: t("Contact", "Kontakt"),
 });
