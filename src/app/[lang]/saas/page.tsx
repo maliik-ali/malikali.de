@@ -95,7 +95,7 @@ export default async function SaasStorePage() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-[320px_1fr]">
           <Reveal>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="aspect-[4/5] w-full max-w-[320px] object-cover" />
+            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="r-card aspect-[4/5] w-full max-w-[320px] object-cover" />
           </Reveal>
           <Reveal delay={0.1}>
             <SectionTag>{t("Who you work with", "Mit wem Sie arbeiten")}</SectionTag>
@@ -107,13 +107,13 @@ export default async function SaasStorePage() {
       </section>
 
       <section className="py-16">
-        <div className="container-site flex flex-col items-start justify-between gap-4 border border-foreground/10 p-8 md:flex-row md:items-center">
+        <div className="container-site"><div className="r-card flex flex-col items-start justify-between gap-4 border border-foreground/10 p-8 md:flex-row md:items-center">
           <div>
             <p className="font-display text-xl font-bold text-foreground">{t("Need help choosing?", "Hilfe bei der Auswahl?")}</p>
             <p className="t-body">{t("Email me what you want to improve, and I’ll tell you which product fits. No call needed.", "Schreiben Sie mir, was Sie verbessern möchten, und ich sage Ihnen, welches Produkt passt. Ganz ohne Call.")}</p>
           </div>
           <PillButton href={`mailto:${site.email}?subject=${encodeURIComponent(t("Which product fits my SaaS?", "Welches Produkt passt zu meiner SaaS?"))}`} size="lg" tone="outline" className="shrink-0">{t("Email support", "E-Mail schreiben")}</PillButton>
-        </div>
+        </div></div>
       </section>
     </>
   );

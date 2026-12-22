@@ -22,7 +22,7 @@ export async function HomeAbout() {
         <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-[392px_1fr] lg:gap-[120px]">
           <Reveal className="relative mx-auto w-full max-w-[392px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="aspect-[392/626] w-full object-cover" />
+            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="r-card aspect-[392/626] w-full object-cover" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-[54%] bg-gradient-to-b from-transparent to-background light:hidden" />
             <ZMark className="absolute bottom-0 left-0 size-[55px]" />
           </Reveal>

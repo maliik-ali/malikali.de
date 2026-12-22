@@ -26,7 +26,7 @@ export async function HomeOffer() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12 md:mt-20">
-          <div className="grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="r-card grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 lg:grid-cols-[1.4fr_1fr]">
             <div className="bg-card p-8 md:p-12">
               <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">{t("For B2B SaaS with paying users", "Für B2B-SaaS mit zahlenden Nutzern")}</p>
               <h3 className="t-h3 mt-4 text-foreground">{t("Conversion Redesign Sprint", "Conversion-Redesign-Sprint")}</h3>

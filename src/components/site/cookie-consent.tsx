@@ -62,7 +62,7 @@ export function CookieConsent() {
       aria-modal="false"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-text"
-      className="fixed inset-x-3 bottom-3 z-[70] border border-foreground/15 bg-card p-6 text-foreground shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-[440px] md:p-7"
+      className="r-card fixed inset-x-3 bottom-3 z-[70] border border-foreground/15 bg-card p-6 text-foreground shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-[440px] md:p-7"
     >
       <button
         type="button"

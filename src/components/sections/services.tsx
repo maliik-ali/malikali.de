@@ -45,7 +45,7 @@ export function Services({ className }: { className?: string }) {
                     className="pointer-events-none absolute right-[20%] top-1/2 z-10 hidden size-[269px] -translate-y-1/2 md:block"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.image} alt="" className="size-full object-cover" />
+                    <img src={s.image} alt="" className="r-inner size-full object-cover" />
                   </motion.div>
                 )}
               </AnimatePresence>

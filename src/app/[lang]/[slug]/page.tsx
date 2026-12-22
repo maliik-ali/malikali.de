@@ -48,7 +48,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/[slug
             <div className="prose-case max-w-[796px]" dangerouslySetInnerHTML={{ __html: p.body }} />
           </Reveal>
           <aside className="lg:pt-15">
-            <Reveal className="relative overflow-hidden border border-foreground/10 bg-[radial-gradient(120%_80%_at_100%_0%,rgba(201,243,29,0.14),transparent_60%),var(--card)] p-10 lg:sticky lg:top-32">
+            <Reveal className="r-card relative overflow-hidden border border-foreground/10 bg-[radial-gradient(120%_80%_at_100%_0%,rgba(201,243,29,0.14),transparent_60%),var(--card)] p-10 lg:sticky lg:top-32">
               <h2 className="t-h4 text-foreground">{t("Project Information", "Projektinformationen")}</h2>
               <dl className="mt-6 space-y-4">
                 <div>

@@ -12,13 +12,13 @@ function Screenshot({ p, alt }: { p: Product; alt: string }) {
   return (
     <div
       className={cn(
-        "rounded-[18px] p-4 sm:p-[22px]",
+        "r-inner p-4 sm:p-[22px]",
         dark
           ? "bg-[linear-gradient(135deg,#211142_0%,#5425a0_52%,#172347_100%)]"
           : "bg-[linear-gradient(135deg,#f2f3f5_0%,#e8ecf2_72%,#dae6f5_100%)]"
       )}
     >
-      <div className={cn("overflow-hidden rounded-[14px] shadow-2xl transition-transform duration-700 group-hover:-translate-y-1", dark ? "bg-[#11111b]" : "bg-white")}>
+      <div className={cn("overflow-hidden rounded-[12px] shadow-2xl transition-transform duration-700 group-hover:-translate-y-1", dark ? "bg-[#11111b]" : "bg-white")}>
         <div className="flex h-10 items-center justify-between px-3">
           <span className="flex gap-1.5" aria-hidden>
             <span className="size-[7px] rounded-full bg-[#ff6259]" />
@@ -42,7 +42,7 @@ export async function OwnProducts({ className }: { className?: string }) {
     <div className={cn("space-y-7", className)}>
       {products(t).map((p, i) => (
         <Reveal key={p.name}>
-          <article className={cn("group grid items-center gap-6 rounded-[18px] bg-card p-4 md:p-4 lg:grid-cols-[56%_1fr] lg:gap-6", i % 2 === 1 && "lg:grid-cols-[1fr_56%]")}>
+          <article className={cn("group grid items-center gap-6 r-card bg-card p-4 md:p-4 lg:grid-cols-[56%_1fr] lg:gap-6", i % 2 === 1 && "lg:grid-cols-[1fr_56%]")}>
             <div className={cn(i % 2 === 1 && "lg:order-2")}>
               <Screenshot p={p} alt={t(`${p.name} website screenshot`, `Screenshot der Website von ${p.name}`)} />
             </div>

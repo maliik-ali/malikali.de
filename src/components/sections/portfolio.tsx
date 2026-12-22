@@ -74,7 +74,7 @@ export function PortfolioCard({ project, className }: { project: Project; classN
         x.set(e.clientX - r.left);
         y.set(e.clientY - r.top);
       }}
-      className={cn("group relative block aspect-[584/660] overflow-hidden bg-card md:cursor-none", className)}
+      className={cn("r-card group relative block aspect-[584/660] overflow-hidden bg-card md:cursor-none", className)}
     >
       {/* A little taller than the card, so the drift never shows an edge */}
       <ScrollDrift from={-3.5} to={3.5} className="absolute inset-0 md:motion-safe:-inset-y-[4%]">
@@ -100,7 +100,7 @@ export function PortfolioCard({ project, className }: { project: Project; classN
         )}
       </AnimatePresence>
       <span className="absolute inset-x-0 bottom-8 flex justify-center px-6 md:bottom-12">
-        <span className="t-h3 w-full max-w-[412px] translate-y-[calc(100%+60px)] bg-primary px-3 py-3 text-center text-primary-foreground transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 [@media(hover:none)]:translate-y-0">
+        <span className="r-inner t-h3 w-full max-w-[412px] translate-y-[calc(100%+60px)] bg-primary px-3 py-3 text-center text-primary-foreground transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 [@media(hover:none)]:translate-y-0">
           {project.card}
         </span>
       </span>

@@ -131,7 +131,7 @@ export default async function MorePayingCustomersPage() {
             <h2 className="t-h2 mt-4 text-foreground">{t("In every result you order", "In jedem Ergebnis, das Sie bestellen")}</h2>
           </Reveal>
           <div className="mt-12 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-            <ul className="border border-foreground/10 bg-background">
+            <ul className="r-card border border-foreground/10 bg-background">
               {stack(t).map(([t, d, v]) => (
                 <li key={t} className="flex items-start justify-between gap-6 border-b border-foreground/10 p-6 last:border-b-0">
                   <span className="flex min-w-0 gap-3">
@@ -145,7 +145,7 @@ export default async function MorePayingCustomersPage() {
                 </li>
               ))}
             </ul>
-            <div className="flex flex-col justify-between bg-primary p-8 text-primary-foreground md:p-10">
+            <div className="r-card flex flex-col justify-between bg-primary p-8 text-primary-foreground md:p-10">
               <div>
                 <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">{t("Bonus with 2+ results", "Bonus ab 2 Ergebnissen")}</p>
                 <h3 className="t-h3 mt-4">{QUICK_WINS.name}, {t("free", "gratis")}</h3>
@@ -192,7 +192,7 @@ export default async function MorePayingCustomersPage() {
       {/* Who it's for */}
       <section className="py-20 md:py-32">
         <div className="container-site grid gap-5 md:grid-cols-2">
-          <Reveal className="bg-primary p-8 text-primary-foreground md:p-10">
+          <Reveal className="r-card bg-primary p-8 text-primary-foreground md:p-10">
             <h2 className="t-h3">{t("This is for you if…", "Das passt zu Ihnen, wenn…")}</h2>
             <ul className="mt-6 space-y-3 font-sans text-base">
               {[t("You run a live SaaS with sign-ups and paying users", "Sie betreiben eine live SaaS mit Registrierungen und zahlenden Nutzern"), t("Some screens clearly lose you money", "Einige Screens kosten Sie sichtbar Geld"), t("You have developers to build the new designs", "Sie haben Entwickler, die die neuen Designs umsetzen"), t("You want results in days, not months", "Sie wollen Ergebnisse in Tagen, nicht Monaten")].map((t) => (
@@ -200,7 +200,7 @@ export default async function MorePayingCustomersPage() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="border border-foreground/10 bg-card p-8 md:p-10">
+          <Reveal delay={0.1} className="r-card border border-foreground/10 bg-card p-8 md:p-10">
             <h2 className="t-h3 text-foreground">{t("It’s not for you if…", "Das passt nicht, wenn…")}</h2>
             <ul className="mt-6 space-y-3 font-sans text-base text-foreground/70">
               {[t("You don’t have a product yet", "Sie haben noch kein Produkt"), t("You want the cheapest designer you can find", "Sie suchen den billigsten Designer"), t("You need someone full-time for months", "Sie brauchen jemanden für Monate in Vollzeit")].map((t) => (
@@ -245,7 +245,7 @@ export default async function MorePayingCustomersPage() {
       {/* Guarantee */}
       <section className="pb-20 md:pb-32">
         <div className="container-site">
-          <Reveal className="grid items-center gap-8 bg-primary p-8 text-primary-foreground md:grid-cols-[auto_1fr] md:p-14">
+          <Reveal className="r-card grid items-center gap-8 bg-primary p-8 text-primary-foreground md:grid-cols-[auto_1fr] md:p-14">
             <div className="grid size-36 place-items-center rounded-full border-2 border-black text-center font-display text-sm font-bold uppercase leading-tight">{t(<>On time<br />or money<br />back</>, <>Pünktlich<br />oder Geld<br />zurück</>)}</div>
             <div>
               <h2 className="t-h3">{t("The “On Time or It’s Free” Guarantee", "Die „Pünktlich oder kostenlos“-Garantie")}</h2>

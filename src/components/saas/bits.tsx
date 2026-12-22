@@ -41,7 +41,7 @@ export async function TrustBar() {
 export async function Placeholder({ title, text, className }: { title: string; text: string; className?: string }) {
   const t = await getT();
   return (
-    <div className={cn("grid place-items-center border border-dashed border-accent/50 bg-primary/5 p-8 text-center", className)}>
+    <div className={cn("r-card grid place-items-center border border-dashed border-accent/50 bg-primary/5 p-8 text-center", className)}>
       <div>
         <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent">{t("Placeholder", "Platzhalter")}</p>
         <p className="mt-2 font-display text-lg font-bold text-foreground">{title}</p>
@@ -57,10 +57,10 @@ export function ReviewWall({ reviews }: { reviews: Review[] }) {
   return (
     <div className="columns-1 gap-5 md:columns-2 lg:columns-3">
       {reviews.map((r, i) => (
-        <figure key={i} className={cn("mb-5 break-inside-avoid border p-7", r.placeholder ? "border-dashed border-foreground/20" : "border-foreground/10 bg-card")}>
+        <figure key={i} className={cn("r-card mb-5 break-inside-avoid border p-7", r.placeholder ? "border-dashed border-foreground/20" : "border-foreground/10 bg-card")}>
           <div className="flex items-center justify-between gap-3">
             <span className="flex text-accent">{[0, 1, 2, 3, 4].map((s) => <Star key={s} className="size-4 fill-current" />)}</span>
-            <span className="bg-foreground/10 px-2 py-1 font-sans text-xs text-foreground/80">{r.product}</span>
+            <span className="rounded-full bg-foreground/10 px-3 py-1 font-sans text-xs text-foreground/80">{r.product}</span>
           </div>
           <blockquote lang={r.placeholder ? undefined : "en"} className={cn("mt-4 font-sans text-base leading-relaxed", r.placeholder ? "text-foreground/40" : "text-foreground/85")}>“{r.quote}”</blockquote>
           <figcaption className="mt-4 font-sans text-sm">

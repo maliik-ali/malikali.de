@@ -12,7 +12,7 @@ function StackItem({ src, alt, index, total }: { src: string; alt: string; index
   const scale = useTransform(scrollYProgress, [0, 1], [1, Math.max(end, 0.9)]);
   return (
     <div ref={ref} className="sticky top-[50px]">
-      <motion.div style={reduce ? undefined : { scale }} className="origin-top overflow-hidden rounded-[20px] will-change-transform">
+      <motion.div style={reduce ? undefined : { scale }} className="origin-top r-card overflow-hidden will-change-transform">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} loading={index < 2 ? "eager" : "lazy"} className="w-full" />
       </motion.div>

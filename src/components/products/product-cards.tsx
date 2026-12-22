@@ -37,7 +37,7 @@ export async function ProductCards({ className }: { className?: string }) {
             >
               <article
                 className={cn(
-                  "flex h-full flex-col border p-8 md:p-10 lg:row-span-4 lg:grid lg:grid-rows-subgrid",
+                  "r-card flex h-full flex-col border p-8 md:p-10 lg:row-span-4 lg:grid lg:grid-rows-subgrid",
                   o.highlight
                     ? "border-accent bg-primary text-primary-foreground"
                     : "border-foreground/10 bg-card text-foreground",
@@ -56,7 +56,7 @@ export async function ProductCards({ className }: { className?: string }) {
                     {o.badge && (
                       <span
                         className={cn(
-                          "px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]",
+                          "rounded-full px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]",
                           o.highlight
                             ? "bg-ink text-primary"
                             : "bg-primary text-primary-foreground",
@@ -104,7 +104,7 @@ export async function ProductCards({ className }: { className?: string }) {
                     </p>
                   )}
                   {o.save && (
-                    <p className={cn("mt-3 inline-block px-3 py-1 font-sans text-sm font-semibold", o.highlight ? "bg-ink text-primary" : "bg-background text-accent light:bg-primary/25")}>
+                    <p className={cn("mt-3 inline-block rounded-full px-3 py-1 font-sans text-sm font-semibold", o.highlight ? "bg-ink text-primary" : "bg-background text-accent light:bg-primary/25")}>
                       {o.save}
                     </p>
                   )}

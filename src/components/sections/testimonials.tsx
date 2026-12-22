@@ -35,7 +35,7 @@ export async function FeaturedTestimonial({ className, tag }: { className?: stri
               src={t.image}
               alt={`${t.name}, ${t.role}`}
               loading="lazy"
-              className="size-[201px] rotate-[8deg] border-[6px] border-foreground object-cover shadow-2xl transition-transform duration-500 hover:rotate-0"
+              className="r-card size-[201px] rotate-[8deg] border-[6px] border-foreground object-cover shadow-2xl transition-transform duration-500 hover:rotate-0"
             />
           </Reveal>
         </div>
