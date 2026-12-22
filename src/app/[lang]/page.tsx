@@ -13,8 +13,19 @@ import { Sparkle } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { getLang, pageMeta } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
+import { site } from "@/content/site";
 
 export const generateMetadata = () => pageMeta("/");
+
+/** Tells search engines who the site is about. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Senior UX/UI Designer",
+  url: site.url,
+  address: { "@type": "PostalAddress", addressLocality: "Stuttgart", addressCountry: "DE" },
+};
 
 export default async function HomePage() {
   const lang = await getLang();
@@ -22,6 +33,7 @@ export default async function HomePage() {
   const projects = await getProjects(lang);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <HomeHero />
       <CoreFocus />
       <ProductCards />

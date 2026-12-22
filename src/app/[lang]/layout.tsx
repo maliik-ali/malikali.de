@@ -5,6 +5,7 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { themeInitScript } from "@/components/site/theme-toggle";
 import { LangProvider } from "@/components/site/lang";
+import { Analytics } from "@/components/site/analytics";
 import { CookieConsent } from "@/components/site/cookie-consent";
 import { site, siteText } from "@/content/site";
 import { getLang } from "@/lib/i18n-server";
@@ -22,8 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: title, template: "%s — Malik Ali" },
     description,
-    openGraph: { type: "website", siteName: site.name, title, description, locale: lang === "de" ? "de_DE" : "en_US" },
-    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -41,6 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <main id="main" className="flex-1">{children}</main>
           <SiteFooter />
           <CookieConsent />
+          <Analytics />
         </LangProvider>
       </body>
     </html>
