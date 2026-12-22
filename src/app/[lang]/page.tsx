@@ -30,6 +30,10 @@ const personJsonLd = {
     "https://www.linkedin.com/in/maliik-ali/",
     "https://www.toptal.com/designers/resume/malik-ali",
     "https://www.figma.com/@malik_ali",
+    "https://www.youtube.com/@maliik-ali",
+    "https://www.instagram.com/maliik.asad.ali/",
+    "https://www.tiktok.com/@maliik.ali",
+    "https://www.facebook.com/maliik.asad.ali",
   ],
 };
 
