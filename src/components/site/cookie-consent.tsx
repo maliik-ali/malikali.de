@@ -100,7 +100,7 @@ function ConsentButton({ primary, className, ...rest }: React.ComponentProps<"bu
     <button
       type="button"
       className={cn(
-        "t-btn inline-flex h-12 items-center justify-center px-5 text-sm transition-colors",
+        "t-btn inline-flex h-12 items-center justify-center rounded-full px-5 text-sm transition-colors",
         primary
           ? "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-hover-foreground"
           : "border border-foreground/25 text-foreground hover:border-accent hover:text-accent",

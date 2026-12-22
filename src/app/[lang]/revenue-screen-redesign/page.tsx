@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/components/site/lang";
 import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { PageBanner } from "@/components/site/page-banner";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
@@ -85,7 +86,7 @@ export default async function RevenueScreenRedesignPage() {
           ))}
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <a href="#calculator" className="t-btn inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">{t("Choose your result", "Ergebnis wählen")}</a>
+          <PillButton href="#calculator" size="lg">{t("Choose your result", "Ergebnis wählen")}</PillButton>
         </Reveal>
       </PageBanner>
 
@@ -196,7 +197,7 @@ export default async function RevenueScreenRedesignPage() {
         <div className="container-site">
           <Reveal>
             <h2 className="t-h2 mx-auto max-w-[900px] text-foreground">{t("Fix the screens that cost you customers.", "Verbessern Sie die Screens, die Sie Kunden kosten.")}</h2>
-            <a href="#calculator" className="t-btn mt-10 inline-flex h-14 items-center bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">{t("Choose your result", "Ergebnis wählen")}</a>
+            <PillButton href="#calculator" size="lg" className="mt-10">{t("Choose your result", "Ergebnis wählen")}</PillButton>
           </Reveal>
         </div>
       </section>

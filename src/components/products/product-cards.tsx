@@ -1,5 +1,5 @@
-import { Link } from "@/components/site/lang";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { offers } from "@/content/offers";
@@ -146,21 +146,9 @@ export async function ProductCards({ className }: { className?: string }) {
                     ))}
                   </ul>
                 </div>
-                <Link
-                  href={o.href}
-                  className={cn(
-                    "t-btn group mt-10 inline-flex h-14 items-center justify-center gap-1 px-6 transition-colors",
-                    o.highlight
-                      ? "bg-ink text-white hover:bg-black"
-                      : "border border-foreground/20 text-foreground hover:border-accent hover:text-accent",
-                  )}
-                >
+                <PillButton href={o.href} size="lg" tone={o.highlight ? "ink" : "default"} className="mt-10">
                   {o.cta}
-                  <ArrowUpRight
-                    className="size-5 transition-transform duration-300 group-hover:rotate-45"
-                    strokeWidth={2}
-                  />
-                </Link>
+                </PillButton>
               </article>
             </Reveal>
           ))}

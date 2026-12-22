@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { addOn as addOnText, ALL_FOUR_PRICE, BUNDLE_DISCOUNT, modules as modulesText, quickWins } from "@/content/offers";
 import { useLang } from "@/components/site/lang";
 import { eur as formatEur, tr } from "@/lib/i18n";
@@ -107,14 +108,7 @@ export function ModuleCalculator() {
           </button>
         )}
         {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">{t(`Add one more result to get the ${QUICK_WINS.name} free.`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie die ${QUICK_WINS.name} gratis.`)}</p>}
-        <a
-          href={chosen.length ? mail : undefined}
-          aria-disabled={!chosen.length}
-          className={cn("t-btn group mt-8 inline-flex h-14 items-center justify-center gap-1 bg-ink px-6 text-white transition-colors hover:bg-black", !chosen.length && "pointer-events-none opacity-40")}
-        >
-          {t("Book now", "Jetzt buchen")}
-          <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
-        </a>
+        <PillButton href={mail} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
         <p className="mt-4 font-sans text-xs opacity-70">{t("You’ll get a short intake form and an invoice. Work starts when it’s paid.", "Sie erhalten ein kurzes Formular und eine Rechnung. Die Arbeit beginnt nach Zahlungseingang.")}</p>
       </aside>
     </div>

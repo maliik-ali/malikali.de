@@ -1,5 +1,5 @@
-import { Link } from "@/components/site/lang";
-import { ArrowUpRight, ShieldCheck, Star } from "lucide-react";
+import { ShieldCheck, Star } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { cn } from "@/lib/utils";
 import { getT } from "@/lib/i18n-server";
 import type { T } from "@/lib/i18n";
@@ -10,16 +10,7 @@ export async function BuyCta({ href, label, note, className, dark }: { href: str
   note ??= t("On time, or your money back", "Pünktlich, oder Geld zurück");
   return (
     <div className={cn("flex flex-col items-start gap-3", className)}>
-      <Link
-        href={href}
-        className={cn(
-          "t-btn group inline-flex h-16 items-center gap-2 px-8 transition-colors",
-          dark ? "bg-ink text-white hover:bg-black" : "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-hover-foreground"
-        )}
-      >
-        {label}
-        <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
-      </Link>
+      <PillButton href={href} size="lg" tone={dark ? "ink" : "default"}>{label}</PillButton>
       {note && (
         <p className={cn("flex items-center gap-2 font-sans text-sm", dark ? "opacity-75" : "text-foreground/70")}>
           <ShieldCheck className="size-4" /> {note}

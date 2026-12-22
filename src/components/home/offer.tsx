@@ -1,5 +1,6 @@
 import { Link } from "@/components/site/lang";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { getT } from "@/lib/i18n-server";
@@ -57,13 +58,7 @@ export async function HomeOffer() {
                 </p>
               </div>
               <div className="flex flex-col gap-4">
-                <Link
-                  href="/offer"
-                  className="t-btn group inline-flex h-14 items-center justify-center gap-1 bg-ink px-8 text-white transition-colors hover:bg-black"
-                >
-                  {t("See the offer", "Zum Angebot")}
-                  <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
-                </Link>
+                <PillButton href="/offer" tone="ink" size="lg">{t("See the offer", "Zum Angebot")}</PillButton>
                 <Link href="/offer#contact" className="text-center font-sans text-base font-semibold underline underline-offset-4">
                   {t("Or get a free conversion leak audit", "Oder kostenlosen Conversion-Check anfordern")}
                 </Link>

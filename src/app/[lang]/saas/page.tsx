@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/components/site/lang";
-import { ArrowUpRight, BadgeCheck, Gauge, TrendingUp } from "lucide-react";
+import { BadgeCheck, Gauge, TrendingUp } from "lucide-react";
+import { PillButton } from "@/components/site/buttons";
 import { getProjects } from "@/lib/content";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { ProductCards } from "@/components/products/product-cards";
@@ -48,12 +49,8 @@ export default async function SaasStorePage() {
             <p className="t-lead mt-8 max-w-[860px]">{t("Design products for SaaS founders. Pick the result you want, pay a fixed price, and get your new screens in days. No sales calls, no 3-month agency project.", "Designprodukte für SaaS-Gründer. Wählen Sie Ihr Ergebnis, zahlen Sie einen Festpreis und erhalten Sie Ihre neuen Screens in wenigen Tagen. Keine Verkaufsgespräche, kein dreimonatiges Agenturprojekt.")}</p>
           </Reveal>
           <Reveal delay={0.2} className="mt-12 flex flex-wrap gap-4">
-            <Link href="#products" className="t-btn inline-flex h-16 items-center gap-2 bg-primary px-8 text-primary-foreground transition-colors hover:bg-primary-hover hover:text-primary-hover-foreground">
-              {t("See products", "Produkte ansehen")} <ArrowUpRight className="size-5" />
-            </Link>
-            <Link href="#work" className="t-btn inline-flex h-16 items-center border border-foreground/20 px-8 text-foreground transition-colors hover:border-accent hover:text-accent">
-              {t("View my work", "Meine Arbeiten")}
-            </Link>
+            <PillButton href="#products" size="lg">{t("See products", "Produkte ansehen")}</PillButton>
+            <PillButton href="#work" size="lg" tone="outline">{t("View my work", "Meine Arbeiten")}</PillButton>
           </Reveal>
         </div>
       </section>
@@ -115,7 +112,7 @@ export default async function SaasStorePage() {
             <p className="font-display text-xl font-bold text-foreground">{t("Need help choosing?", "Hilfe bei der Auswahl?")}</p>
             <p className="t-body">{t("Email me what you want to improve, and I’ll tell you which product fits. No call needed.", "Schreiben Sie mir, was Sie verbessern möchten, und ich sage Ihnen, welches Produkt passt. Ganz ohne Call.")}</p>
           </div>
-          <a href={`mailto:${site.email}?subject=${encodeURIComponent(t("Which product fits my SaaS?", "Welches Produkt passt zu meiner SaaS?"))}`} className="t-btn inline-flex h-14 items-center border border-foreground/20 px-6 text-foreground hover:border-accent hover:text-accent">{t("Email support", "E-Mail schreiben")}</a>
+          <PillButton href={`mailto:${site.email}?subject=${encodeURIComponent(t("Which product fits my SaaS?", "Welches Produkt passt zu meiner SaaS?"))}`} size="lg" tone="outline" className="shrink-0">{t("Email support", "E-Mail schreiben")}</PillButton>
         </div>
       </section>
     </>
