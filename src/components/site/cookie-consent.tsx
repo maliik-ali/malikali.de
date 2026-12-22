@@ -7,7 +7,7 @@ import { Link, useT } from "./lang";
 
 export const CONSENT_KEY = "cookie-consent";
 const OPEN_EVENT = "cookie-consent:open";
-export const CONSENT_EVENT = "cookie-consent:change";
+export const CONSENT_EVENT = "cookie-consent-change";
 
 export type Consent = { v: 1; necessary: true; analytics: boolean; at: string };
 
@@ -22,8 +22,8 @@ export function readConsent(): Consent | null {
 }
 
 /**
- * Gate for any optional script added later (analytics, embeds…):
- * `if (hasConsent("analytics")) loadAnalytics()` and listen for CONSENT_EVENT.
+ * Gate for every optional script (see analytics.tsx):
+ * check `hasConsent("analytics")` and listen for CONSENT_EVENT.
  */
 export const hasConsent = (kind: "analytics") => readConsent()?.[kind] === true;
 
@@ -32,7 +32,7 @@ function saveConsent(analytics: boolean) {
   try {
     localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
   } catch {}
-  window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: c }));
+  window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 
 /** Privacy / cookie notice. Shows on the first visit and again from "Cookie settings" in the footer. */
@@ -78,8 +78,8 @@ export function CookieConsent() {
       </p>
       <p id="cookie-text" className="mt-3 pr-2 font-sans text-sm leading-relaxed text-foreground/75">
         {t(
-          "This website only uses technically necessary storage, for example to remember your theme and this choice. No tracking or advertising cookies are set. Optional analytics would only ever run with your consent.",
-          "Diese Website nutzt nur technisch notwendige Speicherung, zum Beispiel für Ihr Farbschema und diese Auswahl. Es werden keine Tracking- oder Werbe-Cookies gesetzt. Optionale Statistik-Dienste würden nur mit Ihrer Einwilligung laufen."
+          "This website uses technically necessary storage, for example to remember your theme and this choice. With your consent, it also uses Google Analytics to count visits and contact clicks. You can withdraw your consent at any time under “Cookie settings” at the bottom of the page.",
+          "Diese Website nutzt technisch notwendige Speicherung, zum Beispiel für Ihr Farbschema und diese Auswahl. Mit Ihrer Einwilligung nutzt sie außerdem Google Analytics, um Besuche und Kontakt-Klicks zu zählen. Ihre Einwilligung können Sie jederzeit unten auf der Seite unter „Cookie-Einstellungen“ widerrufen."
         )}{" "}
         <Link href="/privacy" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
           {t("Privacy policy", "Datenschutzerklärung")}
