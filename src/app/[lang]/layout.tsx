@@ -23,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: title, template: "%s — Malik Ali" },
     description,
+    // Google Search Console ownership; keep it, removing it ends the verification
+    verification: { google: "Bf1DH05IdsAwElbv5SDCodhROnqI9q5SXtl8YGEOAoY" },
   };
 }
 
