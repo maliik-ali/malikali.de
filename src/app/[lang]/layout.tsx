@@ -22,8 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: title, template: "%s — Malik Ali" },
     description,
-    openGraph: { type: "website", siteName: site.name, title, description, locale: lang === "de" ? "de_DE" : "en_US" },
-    twitter: { card: "summary_large_image", title, description },
   };
 }
 

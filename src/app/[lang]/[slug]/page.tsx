@@ -7,6 +7,7 @@ import { SectionTag } from "@/components/site/section-tag";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { StackGallery } from "@/components/sections/stack-gallery";
 import { getProject, getProjects } from "@/lib/content";
+import { caseStudySeo } from "@/content/seo";
 import { getLang, pageMeta } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
 
@@ -15,8 +16,15 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">): Promise<Metadata> {
-  const p = await getProject((await params).slug, await getLang());
-  return p ? pageMeta(`/${p.slug}`, { title: p.card, description: p.summary, openGraph: { images: [p.cover] } }) : {};
+  const lang = await getLang();
+  const p = await getProject((await params).slug, lang);
+  if (!p) return {};
+  const seo = caseStudySeo[p.slug]?.[lang];
+  return pageMeta(`/${p.slug}`, {
+    title: seo ? { absolute: seo.title } : p.card,
+    description: seo?.description ?? p.summary,
+    image: p.banner,
+  });
 }
 
 /* eslint-disable @next/next/no-img-element */

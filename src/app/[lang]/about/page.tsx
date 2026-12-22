@@ -12,7 +12,14 @@ import { getT, pageMeta } from "@/lib/i18n-server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return pageMeta("/about", { title: t("About", "Über mich") });
+  return pageMeta("/about", {
+    title: { absolute: t("About Malik Ali | Senior UX/UI Designer in Stuttgart", "Über Malik Ali | Senior UX/UI Designer in Stuttgart") },
+    description: t(
+      "Malik Ali is a senior UX/UI designer in Stuttgart with an MSc in UX Design, Top Rated Plus on Upwork and vetted by Toptal.",
+      "Malik Ali ist Senior UX/UI Designer in Stuttgart: MSc in UX Design, Top Rated Plus auf Upwork und geprüfter Designer bei Toptal."
+    ),
+    image: aboutImage,
+  });
 }
 
 /* eslint-disable @next/next/no-img-element */

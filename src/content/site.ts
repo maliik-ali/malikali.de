@@ -4,7 +4,7 @@ import type { T } from "@/lib/i18n";
 
 export const site = {
   name: "Malik Ali",
-  url: "https://www.malikali.de",
+  url: "https://malikali.de",
   email: "hello.malikali@gmail.com",
   contactForm: "https://forms.gle/Jn3nLZUcn5d6kyWv7",
   socials: [
@@ -15,10 +15,10 @@ export const site = {
 
 /** Every text below comes in English and German: `t("English", "Deutsch")`. */
 export const siteText = (t: T) => ({
-  title: t("✦ Malik Ali – Product UX/UI Designer | Stuttgart Germany", "UX/UI Designer Stuttgart | Freelancer für Apps & SaaS – Malik Ali"),
+  title: t("Freelance UX/UI Designer in Stuttgart | Malik Ali", "UX/UI Designer Stuttgart | Freelancer – Malik Ali"),
   description: t(
-    "Malik Ali is a Product UX/UI Designer in Stuttgart, Germany. I help SaaS founders and startups in Stuttgart, Baden-Württemberg and across Germany with UX audits, product redesign and design systems. Fixed price, delivered in days.",
-    "Malik Ali ist Product UX/UI Designer in Stuttgart. Ich unterstütze SaaS-Gründer und Startups in Stuttgart, Baden-Württemberg und ganz Deutschland mit UX-Audits, Produkt-Redesigns und Design-Systemen. Zum Festpreis, geliefert in Tagen."
+    "Freelance UX/UI designer in Stuttgart with 10+ years of experience. UX audits, redesigns and app design for SaaS, AI and EdTech products.",
+    "Freiberuflicher UX/UI Designer in Stuttgart mit 10+ Jahren Erfahrung. UX Audit, Redesign und App Design für SaaS, AI und EdTech. Jetzt Projekt anfragen."
   ),
   nav: [
     { href: "/", label: t("Home", "Start") },
@@ -30,6 +30,9 @@ export const siteText = (t: T) => ({
 
 export const heroVideo = `${ASSETS}/assets/IZvIX5B57EIO6pFbqxDXK6hYoXs.mp4`;
 export const aboutImage = framer("IxZBufqSlRqdrHIxGxZ0X7vps.jpeg");
+
+/** Share image for pages without their own (AI-SaaS Platform banner, 16:9). */
+export const shareImage = framer("g9c2gtOieqPd5XEghHVNsLPTaog.png");
 
 export const stats = (t: T) => [
   { value: "10+", label: t("Years designing SaaS products", "Jahre SaaS-Produktdesign") },
