@@ -4,6 +4,7 @@ import { Link } from "@/components/site/lang";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { ScrollDrift } from "@/components/site/motion-bits";
 import { Reveal } from "@/components/site/reveal";
 import { useT } from "@/components/site/lang";
 import type { Project } from "@/content/projects";
@@ -33,13 +34,16 @@ export function PortfolioCard({ project, className }: { project: Project; classN
       }}
       className={cn("group relative block aspect-[584/660] overflow-hidden bg-card md:cursor-none", className)}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`${project.cover}?scale-down-to=1024`}
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
-      />
+      {/* A little taller than the card, so the drift never shows an edge */}
+      <ScrollDrift from={-3.5} to={3.5} className="absolute inset-0 md:motion-safe:-inset-y-[4%]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${project.cover}?scale-down-to=1024`}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+        />
+      </ScrollDrift>
       <AnimatePresence>
         {hover && (
           <motion.span

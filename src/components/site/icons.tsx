@@ -10,7 +10,7 @@ export const StarBurst = (p: P) => (
 
 /** Three outlined circles + hairline ("hero-shape") */
 export const Rings = (p: P) => (
-  <svg viewBox="0 0 392 86" fill="none" aria-hidden {...p}>
+  <svg viewBox="0 0 392 86" fill="none" aria-hidden data-rings {...p}>
     <circle cx="43" cy="43" r="42.5" style={{ stroke: "var(--primary)" }} />
     <circle cx="91" cy="43" r="42.5" style={{ stroke: "var(--primary)" }} />
     <circle cx="139" cy="43" r="42.5" style={{ stroke: "var(--primary)" }} />

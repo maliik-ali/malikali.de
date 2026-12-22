@@ -1,4 +1,5 @@
 import { ThinStar } from "@/components/site/icons";
+import { ScrollBoost } from "@/components/site/motion-bits";
 import { SectionTag } from "@/components/site/section-tag";
 import { coreFocus } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
@@ -25,10 +26,10 @@ export async function CoreFocus({ withTag = true }: { withTag?: boolean }) {
         {coreFocus.map((w) => <li key={w}>{w}</li>)}
       </ul>
       <div aria-hidden className="[mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]">
-        <div className="flex w-max animate-[marquee_40s_linear_infinite]">
+        <ScrollBoost className="flex w-max animate-[marquee_40s_linear_infinite]">
           {row}
           {row}
-        </div>
+        </ScrollBoost>
       </div>
     </section>
   );

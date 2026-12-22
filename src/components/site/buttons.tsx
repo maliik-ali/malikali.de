@@ -1,5 +1,6 @@
 import { Link } from "@/components/site/lang";
 import { ArrowUpRight } from "lucide-react";
+import { Magnetic } from "./motion-bits";
 import { cn } from "@/lib/utils";
 
 type LinkProps = { href: string; children: React.ReactNode; className?: string };
@@ -42,19 +43,18 @@ export function LimeButton({ href, children, className, arrow = true }: LinkProp
 /** 150px outlined circle with a lime dot that floods the circle on hover ("Default - Outline"). */
 export function CircleButton({ href, children, className }: LinkProps) {
   return (
-    <SmartLink
-      href={href}
-      className={cn("group relative grid size-[130px] shrink-0 place-items-center rounded-full border border-foreground/20 md:size-[150px]", className)}
-    >
-      <span
-        aria-hidden
-        className="absolute bottom-0 left-0 size-10 rounded-full bg-primary transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:size-full"
-      />
-      <span className="t-btn relative z-10 flex items-center gap-1 text-foreground transition-colors duration-300 group-hover:text-primary-foreground">
-        {children}
-        <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
-      </span>
-    </SmartLink>
+    <Magnetic className={cn("size-[130px] shrink-0 md:size-[150px]", className)}>
+      <SmartLink href={href} className="group relative grid size-full place-items-center rounded-full border border-foreground/20">
+        <span
+          aria-hidden
+          className="absolute bottom-0 left-0 size-10 rounded-full bg-primary transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:size-full"
+        />
+        <span className="t-btn relative z-10 flex items-center gap-1 text-foreground transition-colors duration-300 group-hover:text-primary-foreground">
+          {children}
+          <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" strokeWidth={2} />
+        </span>
+      </SmartLink>
+    </Magnetic>
   );
 }
 

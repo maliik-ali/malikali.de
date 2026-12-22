@@ -1,5 +1,6 @@
 import { CircleButton } from "@/components/site/buttons";
 import { ZMark } from "@/components/site/icons";
+import { CountUp } from "@/components/site/motion-bits";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { aboutImage, stats } from "@/content/site";
@@ -54,13 +55,13 @@ export async function HomeAbout() {
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-accent">{s.value.endsWith("★") ? (
                       <>
-                        {s.value.slice(0, -1)}
+                        <CountUp value={s.value.slice(0, -1)} />
                         <svg viewBox="0 0 24 24" aria-hidden className="ml-0.5 inline-block size-[0.55em] -translate-y-[0.3em] fill-current">
                           <path d="M12 1.5l2.9 7.6 8.1.5-6.3 5.1 2.1 7.8L12 18l-6.8 4.5 2.1-7.8L1 9.6l8.1-.5z" />
                         </svg>
                       </>
                     ) : (
-                      s.value
+                      <CountUp value={s.value} />
                     )}</dd>
                   <dd className="font-sans text-sm text-foreground md:text-base">{s.label}</dd>
                 </div>
