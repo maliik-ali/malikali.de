@@ -43,8 +43,8 @@ export default async function WorkPage() {
       <section id="own-products" className="pt-16 md:pt-40">
         <div className="container-site">
           <Reveal>
-            <SectionTag>{t("Designed & launched by me", "Von mir gestaltet & gelauncht")}</SectionTag>
-            <h2 className="t-h2 mt-4 text-foreground">{t("My Own Products", "Meine eigenen Produkte")}</h2>
+            <SectionTag>{t("From idea to launch", "Von der Idee bis zum Launch")}</SectionTag>
+            <h2 className="t-h2 mt-4 text-foreground">{t("Products I’ve Built", "Eigene Produkte")}</h2>
           </Reveal>
           <OwnProducts className="mt-10 md:mt-14" />
         </div>
