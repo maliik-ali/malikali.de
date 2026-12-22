@@ -97,4 +97,15 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Short loops that play when a project card is hovered. Animated in Figma (file "Case Studies", page "animations",
+ * frames "Motion / …"); the first and last frame match the cover, so the card changes without a jump.
+ */
+export const hoverVideos: Record<string, string> = {
+  aip: "/videos/work-plaito.mp4",
+  b2b: "/videos/work-homegig.mp4",
+  sag: "/videos/work-doitbig.mp4",
+  mtb: "/videos/work-mathebibel.mp4",
+};
+
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

@@ -1,20 +1,60 @@
 "use client";
 
 import { Link } from "@/components/site/lang";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollDrift } from "@/components/site/motion-bits";
 import { Reveal } from "@/components/site/reveal";
 import { useT } from "@/components/site/lang";
-import type { Project } from "@/content/projects";
+import { hoverVideos, type Project } from "@/content/projects";
+import { MOTION_OK } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
+
+/** Loop over the cover while `active`. Loads on the first hover, fades in once it really plays, rewinds after fading out. */
+function HoverVideo({ src, active }: { src: string; active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (active && window.matchMedia(MOTION_OK).matches) {
+      // Rejected when the pointer leaves before the video has loaded
+      video.play().catch(() => {});
+      return;
+    }
+    const stop = setTimeout(() => {
+      video.pause();
+      video.currentTime = 0;
+      setPlaying(false);
+    }, 350);
+    return () => clearTimeout(stop);
+  }, [active]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden
+      tabIndex={-1}
+      onPlaying={() => setPlaying(true)}
+      className={cn("absolute inset-0 size-full object-cover transition-opacity duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)]", active && playing ? "opacity-100" : "opacity-0")}
+    />
+  );
+}
 
 /** Project card: on hover the lime title slides up and a lime "View" bubble follows the cursor (as on Framer). */
 export function PortfolioCard({ project, className }: { project: Project; className?: string }) {
   const t = useT();
   const ref = useRef<HTMLAnchorElement>(null);
   const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const video = hoverVideos[project.slug];
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 420, damping: 34 });
@@ -27,6 +67,8 @@ export function PortfolioCard({ project, className }: { project: Project; classN
       aria-label={project.card}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      onFocus={(e) => setFocus(e.currentTarget.matches(":focus-visible"))}
+      onBlur={() => setFocus(false)}
       onMouseMove={(e) => {
         const r = ref.current!.getBoundingClientRect();
         x.set(e.clientX - r.left);
@@ -36,13 +78,11 @@ export function PortfolioCard({ project, className }: { project: Project; classN
     >
       {/* A little taller than the card, so the drift never shows an edge */}
       <ScrollDrift from={-3.5} to={3.5} className="absolute inset-0 md:motion-safe:-inset-y-[4%]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`${project.cover}?scale-down-to=1024`}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
-        />
+        <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${project.cover}?scale-down-to=1024`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          {video && <HoverVideo src={video} active={hover || focus} />}
+        </div>
       </ScrollDrift>
       <AnimatePresence>
         {hover && (
