@@ -1,7 +1,7 @@
 # malikali.de
 
 Portfolio site of Malik Ali, rebuilt in code from the Framer project "Malik-Design".
-Same stack as malik-ali.com: Next.js 16 (App Router) · Tailwind CSS v4 · shadcn/ui conventions · motion · lucide-react · Vercel.
+Same stack as malik-ali.com: Next.js 16 (App Router) · Tailwind CSS v4 · shadcn/ui conventions · motion · GSAP (scroll and title animations, see `src/lib/gsap.ts`) · lucide-react · Vercel.
 
 ## Pages
 

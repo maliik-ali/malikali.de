@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 export function SectionTag({ children, className, center }: { children: React.ReactNode; className?: string; center?: boolean }) {
   return (
     <p className={cn("t-h4 flex items-center gap-4 text-foreground", center && "justify-center", className)}>
-      {center && <span aria-hidden className="h-px w-16 bg-foreground/20 md:w-24" />}
+      {center && <span aria-hidden data-hairline className="h-px w-16 bg-foreground/20 md:w-24" />}
       <span>{children}</span>
-      <span aria-hidden className="h-px w-16 bg-foreground/20 md:w-24" />
+      <span aria-hidden data-hairline className="h-px w-16 bg-foreground/20 md:w-24" />
     </p>
   );
 }

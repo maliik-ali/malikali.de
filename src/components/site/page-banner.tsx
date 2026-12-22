@@ -31,11 +31,15 @@ export function PageBanner({
           <Reveal className="min-w-0 flex-1">
             <SectionTag>{tag}</SectionTag>
             <h1 className="t-giant mt-4 text-foreground">
-              <span className="block">{lines[0]}</span>
+              <span className="line-mask">
+                <span data-line className="block">{lines[0]}</span>
+              </span>
               {lines[1] && (
-                <span className="flex items-center gap-4 md:gap-5">
-                  <Rings className="hidden h-[73px] w-[332px] shrink-0 sm:block md:h-[86px] md:w-[392px]" />
-                  <span>{lines[1]}</span>
+                <span className="line-mask">
+                  <span data-line className="flex items-center gap-4 md:gap-5">
+                    <Rings className="hidden h-[73px] w-[332px] shrink-0 sm:block md:h-[86px] md:w-[392px]" />
+                    <span>{lines[1]}</span>
+                  </span>
                 </span>
               )}
             </h1>
