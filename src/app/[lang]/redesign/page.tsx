@@ -28,7 +28,7 @@ import { getT, pageMeta } from "@/lib/i18n-server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return pageMeta("/product-redesign", {
+  return pageMeta("/redesign", {
     title: t("Product Redesign for SaaS: Get More Paying Customers", "Produkt-Redesign für SaaS: Mehr zahlende Kunden"),
     description: t(
       "Fixed-price redesign of the SaaS screens that make you money: landing page, onboarding, pricing & checkout, cancel flow. 5–7 days, no sales calls.",

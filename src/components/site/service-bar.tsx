@@ -4,7 +4,7 @@ import { Link, useBarePath, useT } from "./lang";
 
 /** Service pages that show the bar, and where its link goes on each of them. */
 const targets: Record<string, string> = {
-  "/saas": "/product-redesign#calculator",
+  "/saas": "/redesign#calculator",
   "/saas/more-paying-customers": "#checkout",
 };
 
