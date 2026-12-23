@@ -183,7 +183,6 @@ export function Projects() {
               </div>
             ))}
           </div>
-          <p className="mt-5 text-center font-sans text-sm text-foreground/65">{t("Left: a simple sketch. Right: the real design.", "Links: eine einfache Skizze. Rechts: das echte Design.")}</p>
         </Reveal>
       </div>
     </Sheet>
