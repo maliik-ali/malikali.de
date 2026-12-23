@@ -11,7 +11,7 @@ export async function ProductRedesignHero() {
   return (
     <section data-theme="dark" className="bg-background p-2 text-foreground md:p-3">
       <div className="relative isolate flex flex-col justify-center overflow-hidden rounded-[24px] bg-[#050505] pb-16 pt-32 md:min-h-[min(calc(100dvh-1.5rem),940px)] md:rounded-[32px] md:pb-14 md:pt-28">
-        <Ripple className="-z-10" mainCircleSize={300} mainCircleOpacity={0.16} numCircles={8} gap={150} />
+        <Ripple className="-z-10" mainCircleSize={300} mainCircleOpacity={0.3} numCircles={8} gap={150} />
         <div className="container-site">
           <Reveal className="@container text-center">
             <p className="t-lead text-balance font-semibold text-foreground">

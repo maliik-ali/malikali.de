@@ -97,7 +97,7 @@
   --animate-marquee: marquee 40s linear infinite;
   --animate-spin-slow: spin 20s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
-  --animate-ripple: ripple 5s ease-in-out infinite;
+  --animate-ripple: ripple 3.5s ease-in-out infinite;
   --animate-aurora: aurora 10s ease-in-out infinite alternate;
 
   @keyframes marquee {
@@ -106,7 +106,7 @@
   }
   @keyframes ripple {
     0%, 100% { scale: 1; }
-    50% { scale: 0.92; }
+    50% { scale: 0.9; }
   }
   @keyframes aurora {
     from { background-position: 0% 50%; }
