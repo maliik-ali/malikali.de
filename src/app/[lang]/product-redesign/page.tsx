@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ModuleCalculator } from "@/components/products/module-calculator";
 import { ProductRedesignHero } from "@/components/products/redesign-hero";
-import { BeforeAfterSlider } from "@/components/products/redesign/before-after-slider";
 import { IntroStrip } from "@/components/products/redesign/intro-strip";
 import { LinkForm } from "@/components/products/redesign/link-form";
 import { LostRevenue } from "@/components/products/redesign/lost-revenue";
@@ -9,20 +8,20 @@ import { Offer } from "@/components/products/redesign/offer";
 import { OneDesigner } from "@/components/products/redesign/one-designer";
 import { Problems } from "@/components/products/redesign/problems";
 import { Process } from "@/components/products/redesign/process";
+import { Projects } from "@/components/products/redesign/projects";
 import { Proof } from "@/components/products/redesign/proof";
 import { Head, Sheet } from "@/components/products/redesign/sheet";
 import { Feedback, WhyMe } from "@/components/products/redesign/why";
 import { PillButton } from "@/components/site/buttons";
-import { Link } from "@/components/site/lang";
 import { Reveal } from "@/components/site/reveal";
 import { aboutImage } from "@/content/site";
 import type { T } from "@/lib/i18n";
 import { getT, pageMeta } from "@/lib/i18n-server";
-import { cn } from "@/lib/utils";
 
 /*
  * Sales page: one offer, one action. Order follows the buying decision:
  * result → problem → proof → everything included with its value → what waiting costs → price → steps → trust → questions.
+ * Backgrounds are only black, white and light grey, and dark and light take turns.
  * The section designs come from /offer, picked by Ali; the texts belong to this offer.
  * Only true claims here: no invented deadlines, spots or numbers.
  */
@@ -51,11 +50,6 @@ const faq = (t: T) => [
 
 export default async function ProductRedesignPage() {
   const t = await getT();
-  const caseFacts = [
-    [t("Before", "Vorher"), t("Dense, hard-to-read pages buried under ads and popups. Users left within minutes.", "Dichte, schwer lesbare Seiten voller Werbung und Popups. Nutzer gingen nach wenigen Minuten.")],
-    [t("After", "Nachher"), t("A calm, readability-first layout with clear hierarchy, simple navigation and no popups.", "Ein ruhiges, gut lesbares Layout mit klarer Hierarchie, einfacher Navigation und ohne Popups.")],
-    [t("Result", "Ergebnis"), t("30% lower bounce rate and a 15% higher conversion rate.", "30 % weniger Absprünge und 15 % höhere Conversion-Rate.")],
-  ];
   return (
     <>
       <ProductRedesignHero />
@@ -64,37 +58,11 @@ export default async function ProductRedesignPage() {
       <Problems />
       <Proof />
 
-      <Sheet tone="dark">
-        <div className="container-site">
-          <Head label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
-            {t("Users judge your product in seconds. Drag the slider to see what a redesign changes.", "Nutzer beurteilen Ihr Produkt in Sekunden. Ziehen Sie den Regler und sehen Sie, was ein Redesign verändert.")}
-          </Head>
-          <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
-            <Reveal>
-              <BeforeAfterSlider />
-              <p className="mt-3 font-sans text-sm text-foreground/65">{t("The old page is redrawn as a sketch. The new one is the real design.", "Die alte Seite ist als Skizze nachgezeichnet. Die neue ist das echte Design.")}</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="t-label text-foreground/65">{t("EdTech Platform, 1M+ Users", "EdTech-Plattform, über 1 Mio. Nutzer")}</p>
-              <h3 className="t-h3 mt-4 text-balance">{t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen")}</h3>
-              <dl className="mt-7 grid grid-cols-[88px_1fr] gap-x-4 gap-y-5 border-t border-foreground/15 pt-6 font-sans text-base leading-relaxed text-foreground/70">
-                {caseFacts.map(([k, v], i) => (
-                  <div key={k} className={cn("contents", i === caseFacts.length - 1 && "font-semibold text-foreground")}>
-                    <dt className="t-label leading-[1.625rem]">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link href="/mtb" target="_blank" className="mt-6 inline-block py-1 font-sans font-semibold text-accent underline-offset-4 hover:underline">{t("Read the case study", "Zur Fallstudie")} <span aria-hidden>→</span></Link>
-            </Reveal>
-          </div>
-        </div>
-      </Sheet>
-
+      <Projects />
       <Offer />
       <OneDesigner />
 
-      <Sheet tone="paper">
+      <Sheet tone="dark">
         <div className="container-site">
           <Head label={t("Lost Revenue Calculator", "Umsatzrechner")} title={t("What Is a Confusing Product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("Costing You Every Month?", "jeden Monat?")}>
             {t("Enter your own numbers. The calculation uses a +15% lift, the result of my EdTech case study.", "Geben Sie Ihre Zahlen ein. Die Rechnung nutzt +15 % Conversion, das Ergebnis meiner EdTech-Fallstudie.")}
@@ -103,7 +71,7 @@ export default async function ProductRedesignPage() {
         </div>
       </Sheet>
 
-      <Sheet tone="dark" id="calculator">
+      <Sheet tone="grey" id="calculator">
         <div className="container-site">
           <Head label={t("Choose Your Result", "Ergebnis wählen")} title={t("Which Result", "Welches Ergebnis")} tone={t("Do You Want First?", "möchten Sie zuerst?")}>
             {t("Take the one that hurts most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}
@@ -120,7 +88,7 @@ export default async function ProductRedesignPage() {
       </Sheet>
 
       {/* Questions, then the form for visitors who can't decide */}
-      <Sheet tone="paper" className="md:pb-32">
+      <Sheet tone="grey" className="md:pb-32">
         <div className="container-site">
           <Head label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("Before You Book.", "vor der Buchung.")} />
           <div className="mx-auto max-w-[860px] border-t border-foreground/15">

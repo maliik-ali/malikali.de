@@ -18,7 +18,7 @@ export async function OneDesigner() {
     [t("If it’s late", "Bei Verspätung"), t("You wait", "Sie warten"), t("You get your money back", "Sie bekommen Ihr Geld zurück")],
   ];
   return (
-    <Sheet tone="dark">
+    <Sheet tone="white">
       <div className="container-site">
         <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From First Sketch to Handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("One Point of Contact.", "ein Ansprechpartner.")}>
           {t("No agency layers, no junior hand-offs. You work directly with the designer who does the work.", "Keine Agentur-Ebenen, keine Weitergabe an Junioren. Sie arbeiten direkt mit dem Designer, der die Arbeit macht.")}

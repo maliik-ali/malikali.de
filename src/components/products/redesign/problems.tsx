@@ -38,7 +38,7 @@ export async function Problems() {
         <div className="grid gap-3.5 md:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p.title} delay={0.08 * i} className="h-full">
-              <article className="r-card flex h-full flex-col bg-[#f1f3ef] p-3 md:p-4">
+              <article className="r-card flex h-full flex-col bg-card p-3 md:p-4">
                 {p.flow}
                 <div className="flex flex-1 flex-col px-3 pb-3 pt-7 md:px-6 md:pb-6 md:pt-9">
                   <h3 className="t-h3">{p.title}</h3>

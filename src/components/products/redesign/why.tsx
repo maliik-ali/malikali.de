@@ -20,7 +20,7 @@ export async function WhyMe() {
     ["10+", t("years", "Jahre"), t("Designing SaaS products", "SaaS-Produktdesign")],
   ];
   return (
-    <Sheet tone="paper">
+    <Sheet tone="white">
       <div className="container-site">
         <Head label={t("Why Work With Me", "Warum mit mir")} title={t("Senior Expertise.", "Senior-Erfahrung.")} tone={t("Low Risk.", "Wenig Risiko.")} />
         <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
