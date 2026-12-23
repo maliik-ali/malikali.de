@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Link } from "@/components/site/lang";
 import { Check } from "lucide-react";
 import { PillButton } from "@/components/site/buttons";
-import { PageBanner } from "@/components/site/page-banner";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
+import { ProductRedesignHero } from "@/components/products/redesign-hero";
 import { ModuleCalculator } from "@/components/products/module-calculator";
 
 import { getT, pageMeta } from "@/lib/i18n-server";
@@ -12,8 +12,8 @@ import type { T } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return pageMeta("/revenue-screen-redesign", {
-    title: t("Get More Paying Customers: SaaS screen redesign", "Mehr zahlende Kunden: SaaS-Screen-Redesign"),
+  return pageMeta("/product-redesign", {
+    title: t("Product Redesign for SaaS: Get More Paying Customers", "Produkt-Redesign für SaaS: Mehr zahlende Kunden"),
     description: t(
       "Fixed-price redesign of the SaaS screens that make you money: landing page, onboarding, pricing & checkout, cancel flow. 5–7 days, no sales calls.",
       "Redesign zum Festpreis für die SaaS-Screens, die Umsatz bringen: Landingpage, Onboarding, Preise & Checkout, Kündigungsprozess. 5–7 Tage, keine Verkaufsgespräche."
@@ -21,13 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: false, follow: false }, // hidden until Ali launches it
   });
 }
-
-const facts = (t: T) => [
-  [t("From €690", "Ab 690 €"), t("per module, fixed", "pro Modul, fest")],
-  [t("5–7 days", "5–7 Tage"), t("per module", "pro Modul")],
-  [t("0 calls", "0 Calls"), t("needed to start", "nötig für den Start")],
-  [t("On time", "Pünktlich"), t("or your money back", "oder Geld zurück")],
-];
 
 const forYou = (t: T) => [
   t("You run a live SaaS with real users and sign-ups", "Sie betreiben eine live SaaS mit echten Nutzern und Registrierungen"),
@@ -64,31 +57,11 @@ const faq = (t: T) => [
   [t("Can you sign an NDA?", "Unterschreiben Sie eine NDA?"), t("Yes. Send it with the intake form.", "Ja. Schicken Sie sie einfach mit dem Formular.")],
 ];
 
-export default async function RevenueScreenRedesignPage() {
+export default async function ProductRedesignPage() {
   const t = await getT();
   return (
     <>
-      <PageBanner tag={t("Product 01 · For SaaS founders", "Produkt 01 · Für SaaS-Gründer")} lines={t(["More paying", "customers"], ["Mehr zahlende", "Kunden"])} className="md:pb-20">
-        <Reveal delay={0.15}>
-          <p className="t-lead mt-10 max-w-[900px]">
-            {t(
-              "Turn the visitors and trials you already have into paying customers. Pick the result you want, and I redesign the screens behind it in 5–7 days. Fixed price, no sales calls.",
-              "Machen Sie aus Ihren bestehenden Besuchern und Testnutzern zahlende Kunden. Wählen Sie das gewünschte Ergebnis, und ich gestalte die Screens dahinter in 5–7 Tagen neu. Festpreis, keine Verkaufsgespräche."
-            )}
-          </p>
-        </Reveal>
-        <Reveal delay={0.2} className="r-card mt-12 grid grid-cols-2 gap-px overflow-hidden border border-foreground/10 bg-foreground/10 md:grid-cols-4">
-          {facts(t).map(([v, l]) => (
-            <div key={v} className="bg-background p-6">
-              <p className="font-display text-2xl font-bold text-accent md:text-3xl">{v}</p>
-              <p className="mt-1 font-sans text-sm text-foreground/70">{l}</p>
-            </div>
-          ))}
-        </Reveal>
-        <Reveal delay={0.25} className="mt-10">
-          <PillButton href="#calculator" size="lg">{t("Choose your result", "Ergebnis wählen")}</PillButton>
-        </Reveal>
-      </PageBanner>
+      <ProductRedesignHero />
 
       <section className="py-20 md:py-32">
         <div className="container-site grid gap-5 md:grid-cols-2">
@@ -118,7 +91,7 @@ export default async function RevenueScreenRedesignPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-32">
+      <section id="included" className="scroll-mt-8 py-20 md:py-32">
         <div className="container-site">
           <Reveal>
             <SectionTag>{t("Included in every module", "In jedem Modul enthalten")}</SectionTag>

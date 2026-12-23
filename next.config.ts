@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     return [
       // Old Framer aliases
       { source: "/projects", destination: "/project", permanent: true },
+      // Renamed 2026-12-23 (English-only page, so /de goes to the same address)
+      { source: "/revenue-screen-redesign", destination: "/product-redesign", permanent: true },
+      { source: "/de/revenue-screen-redesign", destination: "/product-redesign", permanent: true },
     ];
   },
   turbopack: {

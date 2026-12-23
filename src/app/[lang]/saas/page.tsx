@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const pillars = (t: T) => [
-  { icon: TrendingUp, title: t("Convert more", "Mehr konvertieren"), text: t("Turn the visitors and trials you already have into paying customers.", "Machen Sie aus Ihren bestehenden Besuchern und Testnutzern zahlende Kunden."), href: "/saas/more-paying-customers" },
+  { icon: TrendingUp, title: t("Convert more", "Mehr konvertieren"), text: t("Turn the visitors and trials you already have into paying customers.", "Machen Sie aus Ihren bestehenden Besuchern und Testnutzern zahlende Kunden."), href: "/product-redesign" },
   { icon: Gauge, title: t("Ship faster", "Schneller liefern"), text: t("Give your developers one clear design system, so new features go out faster.", "Geben Sie Ihren Entwicklern ein klares Design-System, damit neue Features schneller live gehen."), href: "#products" },
   { icon: BadgeCheck, title: t("Stay compliant", "Rechtssicher bleiben"), text: t("Make your product accessible and BFSG-ready before a client or a law asks for it.", "Machen Sie Ihr Produkt barrierefrei und BFSG-konform, bevor ein Kunde oder das Gesetz es verlangt."), href: "#products" },
 ];

@@ -13,7 +13,7 @@ export const isLang = (v: string): v is Lang => (locales as readonly string[]).i
  * /de/... of these redirects to English and the language switch is hidden there.
  * Their German draft text is already in the page files; remove a path here to switch it on.
  */
-export const englishOnly = ["/saas", "/revenue-screen-redesign"];
+export const englishOnly = ["/saas", "/product-redesign"];
 export const isEnglishOnly = (path: string) => englishOnly.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}#`));
 
 /** Pick the text for a language: `const t = tr(lang); t("Hello", "Hallo")`. Works for any value, not only strings. */

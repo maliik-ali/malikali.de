@@ -33,7 +33,7 @@ export function ModuleCalculator() {
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
-  const mail = `mailto:${site.email}?subject=${encodeURIComponent(t("Booking: Revenue Screen Redesign", "Buchung: Revenue Screen Redesign"))}&body=${encodeURIComponent(
+  const mail = `mailto:${site.email}?subject=${encodeURIComponent(t("Booking: Product Redesign", "Buchung: Product Redesign"))}&body=${encodeURIComponent(
     `${t("Modules", "Module")}: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}${chosen.length >= 2 ? `, ${t("bonus", "Bonus")} ${QUICK_WINS.name}` : ""}\n${t("Total", "Gesamt")}: ${eur(total)} (${t("plus VAT", "zzgl. MwSt.")})\n\n${t("Product link:\nCompany:\nWhat should improve:", "Link zum Produkt:\nFirma:\nWas soll besser werden:")}`
   )}`;
 

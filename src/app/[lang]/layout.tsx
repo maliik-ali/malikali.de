@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/plus-jakarta-sans";
+import { ServiceBar } from "@/components/site/service-bar";
 import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { themeInitScript } from "@/components/site/theme-toggle";
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       </head>
       <body className="flex min-h-dvh flex-col">
         <LangProvider lang={lang}>
+          <ServiceBar />
           <SiteNav />
           <main id="main" className="flex-1">{children}</main>
           <SiteFooter />

@@ -48,7 +48,7 @@ export const offers = (t: T): Offer[] => [
     save: t("Prioritized fix list in 3 days", "Priorisierte Fix-Liste in 3 Tagen"),
   },
   {
-    slug: "revenue-screen-redesign",
+    slug: "product-redesign",
     number: "01",
     label: t("For Revenue", "Für mehr Umsatz"),
     name: t("Get More Paying Customers", "Mehr zahlende Kunden gewinnen"),
@@ -66,7 +66,7 @@ export const offers = (t: T): Offer[] => [
       t("More self-serve upgrades", "Mehr Upgrades ohne Sales-Call"),
       t("Fewer cancellations", "Weniger Kündigungen"),
     ],
-    href: "/saas/more-paying-customers",
+    href: "/product-redesign",
     cta: t("Get my redesign", "Redesign anfragen"),
     highlight: true,
     badge: t("Most popular", "Am beliebtesten"),
@@ -99,7 +99,7 @@ export const offers = (t: T): Offer[] => [
   },
 ];
 
-/** Modules for the Revenue Screen Redesign calculator. */
+/** Modules for the Product Redesign calculator. */
 export const modules = (t: T) => [
   {
     id: "landing",
