@@ -22,13 +22,13 @@ export async function HomeOffer() {
       <div className="container-site">
         <Reveal>
           <SectionTag>{t("Service", "Leistung")}</SectionTag>
-          <h2 className="t-h2 mt-4 max-w-[1000px] text-foreground">{t("One clear offer. Fixed scope, fixed price.", "Ein klares Angebot. Fester Umfang, fester Preis.")}</h2>
+          <h2 className="t-h2 mt-4 max-w-[1000px] text-foreground">{t("One Clear Offer. Fixed Scope, Fixed Price.", "Ein klares Angebot. Fester Umfang, fester Preis.")}</h2>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12 md:mt-20">
           <div className="r-card grid gap-px overflow-hidden border border-foreground/10 bg-foreground/10 lg:grid-cols-[1.4fr_1fr]">
             <div className="bg-card p-8 md:p-12">
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">{t("For B2B SaaS with paying users", "Für B2B-SaaS mit zahlenden Nutzern")}</p>
+              <p className="t-label text-accent">{t("For B2B SaaS with paying users", "Für B2B-SaaS mit zahlenden Nutzern")}</p>
               <h3 className="t-h3 mt-4 text-foreground">{t("Conversion Redesign Sprint", "Conversion-Redesign-Sprint")}</h3>
               <p className="t-body mt-4 max-w-[560px]">
                 {t(
@@ -38,7 +38,7 @@ export async function HomeOffer() {
               </p>
               <ul className="mt-8 space-y-4">
                 {included(t).map((item) => (
-                  <li key={item} className="flex gap-3 font-sans text-base text-foreground md:text-lg">
+                  <li key={item} className="t-lead flex gap-3 text-foreground">
                     <Check className="mt-1 size-5 shrink-0 text-accent" strokeWidth={3} />
                     {item}
                   </li>
@@ -47,8 +47,8 @@ export async function HomeOffer() {
             </div>
             <div className="flex flex-col justify-between gap-10 bg-primary p-8 text-primary-foreground md:p-12">
               <div>
-                <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">{t("Fixed price", "Festpreis")}</p>
-                <p className="mt-4 font-display text-[clamp(56px,6vw,88px)] font-bold leading-none">{t("€4,900", "4.900 €")}</p>
+                <p className="t-label opacity-70">{t("Fixed Price", "Festpreis")}</p>
+                <p className="t-h1 mt-4">{t("€4,900", "4.900 €")}</p>
                 <p className="mt-4 font-sans text-base">{t("14 days · 100% money-back guarantee · 3 slots a month", "14 Tage · 100 % Geld-zurück-Garantie · 3 Plätze pro Monat")}</p>
                 <p className="mt-6 border-t border-black/15 pt-6 font-sans text-base">
                   {t(

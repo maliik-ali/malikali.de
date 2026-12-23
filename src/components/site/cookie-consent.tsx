@@ -72,9 +72,9 @@ export function CookieConsent() {
       >
         <X className="size-5" />
       </button>
-      <p id="cookie-title" className="flex items-center gap-3 font-display text-xl font-bold">
+      <p id="cookie-title" className="t-h4 flex items-center gap-3">
         <Cookie className="size-6 text-accent" strokeWidth={1.8} aria-hidden />
-        {t("Your privacy", "Ihre Privatsphäre")}
+        {t("Your Privacy", "Ihre Privatsphäre")}
       </p>
       <p id="cookie-text" className="mt-3 pr-2 font-sans text-sm leading-relaxed text-foreground/75">
         {t(

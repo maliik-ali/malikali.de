@@ -29,15 +29,15 @@ export function Ribbon({ className }: { className?: string }) {
 
     const LINES = 64;
     const draw = (t: number) => {
-      // Line colour follows the theme (lime on dark, olive on light)
-      const rgb = getComputedStyle(document.documentElement).getPropertyValue("--ribbon").trim().replace(/\s+/g, ", ") || "201, 243, 29";
+      // Line colour follows the theme of the section it sits in (lime on dark, olive on light)
+      const rgb = getComputedStyle(canvas).getPropertyValue("--ribbon").trim().replace(/\s+/g, ", ") || "201, 243, 29";
       ctx.clearRect(0, 0, w, h);
       const mid = h * 0.42;
       const amp = Math.min(h * 0.22, 160);
       for (let i = 0; i < LINES; i++) {
         const k = i / (LINES - 1);
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 8) {
+        for (let x = 0; x < w + 8; x += 8) {
           const u = x / w;
           const twist = Math.sin(u * Math.PI * 1.15 + t * 0.35 + k * 1.4);
           const y =

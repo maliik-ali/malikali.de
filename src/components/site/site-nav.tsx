@@ -111,7 +111,7 @@ export function SiteNav() {
             <ul className="container-site flex flex-col gap-2 pt-6">
               {[...text.nav, { href: "/contact", label: text.contact }].map((l) => (
                 <li key={l.href} className="border-b border-foreground/10">
-                  <Link href={l.href} className={cn("block py-5 font-display text-3xl font-semibold", active(l.href) ? "text-accent" : "text-foreground")}>
+                  <Link href={l.href} className={cn("t-h3 block py-5", active(l.href) ? "text-accent" : "text-foreground")}>
                     {l.label}
                   </Link>
                 </li>

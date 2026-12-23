@@ -34,7 +34,7 @@ export default async function AboutPage() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_502px]">
           <Reveal>
             <SectionTag>{t("About Me", "Über mich")}</SectionTag>
-            <h2 className="t-h2 mt-4 text-foreground">{t("Product Designer based in Germany", "Product Designer in Deutschland")}</h2>
+            <h2 className="t-h2 mt-4 text-foreground">{t("Product Designer Based in Germany", "Product Designer in Deutschland")}</h2>
             <div className="t-body mt-6 max-w-[596px] space-y-4">
               <p>{t("Hey Friends — I design SaaS, AI products, and web platforms for startups and founders who want their product to be understood and loved by users.", "Hallo zusammen, ich gestalte SaaS, KI-Produkte und Webplattformen für Startups und Gründer, die wollen, dass Nutzer ihr Produkt verstehen und lieben.")}</p>
               <p>{t("I’ve spent the past several years helping founders turn complex ideas into clean, simple, and scaleable products — dashboards, platforms, marketplaces, and AI-powered tools across Fintech, Edtech, SaaS, and beyond.", "Seit vielen Jahren helfe ich Gründern, komplexe Ideen in klare, einfache und skalierbare Produkte zu verwandeln: Dashboards, Plattformen, Marktplätze und KI-gestützte Tools in Fintech, Edtech, SaaS und darüber hinaus.")}</p>

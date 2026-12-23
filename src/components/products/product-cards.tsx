@@ -18,9 +18,9 @@ export async function ProductCards({ className }: { className?: string }) {
       <div className="container-site">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionTag>{t("For SaaS founders", "Für SaaS-Gründer")}</SectionTag>
+            <SectionTag>{t("For SaaS Founders", "Für SaaS-Gründer")}</SectionTag>
             <h2 className="t-h2 mt-4 max-w-[900px] text-foreground">
-              {t("Pick the result you want. Fixed price. No sales calls.", "Wählen Sie Ihr Ergebnis. Festpreis. Keine Verkaufsgespräche.")}
+              {t("Pick the Result You Want. Fixed Price. No Sales Calls.", "Wählen Sie Ihr Ergebnis. Festpreis. Keine Verkaufsgespräche.")}
             </h2>
           </div>
           <p className="t-body max-w-[380px]">
@@ -47,7 +47,7 @@ export async function ProductCards({ className }: { className?: string }) {
                   <div className="flex min-h-7 items-center justify-between">
                     <span
                       className={cn(
-                        "font-display text-sm font-semibold uppercase tracking-[0.2em]",
+                        "t-label",
                         o.highlight ? "opacity-70" : "text-accent",
                       )}
                     >
@@ -56,7 +56,7 @@ export async function ProductCards({ className }: { className?: string }) {
                     {o.badge && (
                       <span
                         className={cn(
-                          "rounded-full px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em]",
+                          "t-label rounded-full px-3 py-1",
                           o.highlight
                             ? "bg-ink text-primary"
                             : "bg-primary text-primary-foreground",
@@ -77,7 +77,7 @@ export async function ProductCards({ className }: { className?: string }) {
                   </p>
                   <p
                     className={cn(
-                      "mt-4 font-sans text-lg leading-snug",
+                      "mt-4 font-sans text-base leading-relaxed",
                       o.highlight ? "" : "text-foreground/80",
                     )}
                   >
@@ -90,7 +90,7 @@ export async function ProductCards({ className }: { className?: string }) {
                     o.highlight ? "border-black/15" : "border-foreground/10",
                   )}
                 >
-                  <p className="font-display text-[44px] font-bold leading-none">
+                  <p className="t-h2">
                     {o.price}
                   </p>
                   {o.time && (

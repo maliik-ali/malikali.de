@@ -19,8 +19,8 @@ export default async function ProductsPage() {
       <div className="container-site">
         <Reveal>
           <SectionTag>{t("PRODUCTS", "PRODUKTE")}</SectionTag>
-          <h1 className="t-h2 mt-4 text-foreground">{t("Products I’ve built", "Meine eigenen Produkte")}</h1>
-          <p className="mt-4 font-sans text-lg text-muted-foreground">{t("Tools I designed and launched for learners and builders.", "Tools, die ich für Lernende und Entwickler gestaltet und gelauncht habe.")}</p>
+          <h1 className="t-h2 mt-4 text-foreground">{t("Products I’ve Built", "Meine eigenen Produkte")}</h1>
+          <p className="t-lead mt-4 text-muted-foreground">{t("Tools I designed and launched for learners and builders.", "Tools, die ich für Lernende und Entwickler gestaltet und gelauncht habe.")}</p>
         </Reveal>
         <OwnProducts className="mt-14" />
       </div>

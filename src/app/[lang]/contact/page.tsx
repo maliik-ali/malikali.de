@@ -20,7 +20,7 @@ export default async function ContactPage() {
         <Reveal className="container-site flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionTag>{t("Estimate Your Project", "Projekt anfragen")}</SectionTag>
-            <h2 className="t-h2 mt-4 text-foreground">{t("Get in touch", "Schreiben Sie mir")}</h2>
+            <h2 className="t-h2 mt-4 text-foreground">{t("Get in Touch", "Schreiben Sie mir")}</h2>
           </div>
           <PillButton href={site.contactForm} className="self-start md:self-auto">{t("Contact", "Kontakt")}</PillButton>
         </Reveal>

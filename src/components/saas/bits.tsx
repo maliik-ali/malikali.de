@@ -43,8 +43,8 @@ export async function Placeholder({ title, text, className }: { title: string; t
   return (
     <div className={cn("r-card grid place-items-center border border-dashed border-accent/50 bg-primary/5 p-8 text-center", className)}>
       <div>
-        <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent">{t("Placeholder", "Platzhalter")}</p>
-        <p className="mt-2 font-display text-lg font-bold text-foreground">{title}</p>
+        <p className="t-label text-accent">{t("Placeholder", "Platzhalter")}</p>
+        <p className="t-h4 mt-2 text-foreground">{title}</p>
         <p className="mt-1 max-w-[420px] font-sans text-sm text-foreground/60">{text}</p>
       </div>
     </div>

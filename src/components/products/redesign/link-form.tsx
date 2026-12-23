@@ -1,0 +1,85 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { Link, useT } from "@/components/site/lang";
+import { site } from "@/content/site";
+
+function Choice({ name, legend, options }: { name: string; legend: string; options: string[] }) {
+  return (
+    <fieldset>
+      <legend className="font-display text-base font-semibold">{legend}</legend>
+      <div className="mt-2.5 grid gap-1.5 rounded-[18px] bg-background p-1.5 sm:grid-cols-2">
+        {options.map((o, i) => (
+          <label key={o} className="relative cursor-pointer">
+            <input type="radio" name={name} value={o} defaultChecked={i === 0} className="peer sr-only" />
+            <span className="flex min-h-12 items-center justify-center rounded-[14px] px-3 py-2 text-center font-sans text-foreground/70 transition-colors peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">{o}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+const fieldClass = "mt-2 w-full rounded-[14px] bg-background px-4 font-sans text-base placeholder:text-foreground/60 focus:outline-2 focus:outline-foreground";
+
+/** For visitors who can't decide: they send their link and get a recommendation. Opens an email draft; nothing is stored. */
+export function LinkForm() {
+  const t = useT();
+  const [draft, setDraft] = useState("");
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (k: string) => String(data.get(k) ?? "").trim();
+    const body = [
+      `${t("Problem", "Problem")}: ${get("goal")}`,
+      `${t("Product", "Produkt")}: ${get("kind")}`,
+      `Link: ${get("link")}`,
+      `Name: ${get("name")}`,
+      `${t("Email", "E-Mail")}: ${get("email")}`,
+      "",
+      get("message"),
+    ].join("\n");
+    const href = `mailto:${site.email}?subject=${encodeURIComponent(t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"))}&body=${encodeURIComponent(body)}`;
+    setDraft(href);
+    window.location.href = href;
+  };
+
+  return (
+    <form onSubmit={onSubmit} className="r-card grid gap-6 border border-foreground/10 bg-card p-6 shadow-[0_30px_60px_-30px_rgb(13_13_13/0.25)] md:p-10">
+      <Choice name="goal" legend={t("Where do you lose them?", "Wo verlieren Sie sie?")} options={[t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht")]} />
+      <Choice name="kind" legend={t("What do you want to improve?", "Was möchten Sie verbessern?")} options={[t("Web app / SaaS", "Web-App / SaaS"), t("Website / mobile app", "Website / Mobile App")]} />
+      <div>
+        <label htmlFor="lead-link" className="font-display text-base font-semibold">{t("Link to your product", "Link zu Ihrem Produkt")}</label>
+        <input id="lead-link" name="link" required inputMode="url" autoComplete="url" placeholder="https://" aria-describedby="lead-link-hint" className={`${fieldClass} h-14`} />
+        <p id="lead-link-hint" className="mt-2 font-sans text-sm text-foreground/70">{t("A website, app store page or demo link is enough.", "Website, App-Store-Seite oder Demo-Link reicht.")}</p>
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 sm:gap-4">
+        <div>
+          <label htmlFor="lead-name" className="font-display text-base font-semibold">Name</label>
+          <input id="lead-name" name="name" required autoComplete="name" className={`${fieldClass} h-14`} />
+        </div>
+        <div>
+          <label htmlFor="lead-email" className="font-display text-base font-semibold">{t("Email", "E-Mail")}</label>
+          <input id="lead-email" name="email" type="email" required autoComplete="email" className={`${fieldClass} h-14`} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="lead-message" className="font-display text-base font-semibold">{t("Your biggest problem right now", "Ihr größtes Problem gerade")} <span className="font-normal text-foreground/70">({t("optional", "optional")})</span></label>
+        <textarea id="lead-message" name="message" rows={3} placeholder={t("e.g. Lots of sign-ups, but few users finish onboarding", "z. B. Viele Registrierungen, aber wenige beenden das Onboarding")} className={`${fieldClass} py-3.5`} />
+      </div>
+      <button type="submit" className="t-btn group flex h-14 cursor-pointer items-center justify-between rounded-full bg-ink pl-7 pr-1.5 text-white transition-colors hover:bg-primary hover:text-ink">
+        {t("Send your link", "Link senden")}
+        <span aria-hidden className="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform group-hover:-rotate-45"><ArrowRight className="size-5" strokeWidth={2.25} /></span>
+      </button>
+      <p role="status" className="font-sans text-sm leading-relaxed text-foreground/70">
+        {draft ? (
+          <>{t("Almost done: press send in your email app. Nothing opened?", "Fast fertig: Senden Sie die Mail in Ihrer E-Mail-App ab. Nichts geöffnet?")} <a href={draft} className="font-semibold text-foreground underline underline-offset-4">{t("Open the draft again", "Entwurf erneut öffnen")}</a> {t("or write to", "oder schreiben Sie an")} {site.email}.</>
+        ) : (
+          <>{t("This opens an email with your answers. I use them only to reply to you.", "Es öffnet sich eine E-Mail mit Ihren Angaben. Ich nutze sie nur, um Ihnen zu antworten.")} <Link href="/privacy" className="underline underline-offset-4">{t("Data Protection", "Datenschutz")}</Link></>
+        )}
+      </p>
+    </form>
+  );
+}

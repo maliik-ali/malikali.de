@@ -8,7 +8,8 @@
  * malikali.de design tokens — taken from the Framer project "Malik-Design".
  * shadcn naming, so components from malik-ali.com / shadcn drop in unchanged.
  */
-:root {
+:root,
+[data-theme="dark"] { /* also set on single sections that stay dark in both themes */
   --background: #0d0d0d;
   --foreground: #ffffff;
   --card: #020202;
@@ -25,6 +26,7 @@
   --radius: 18px;
 
   /* Theme-aware extras */
+  --dot: #c9f31d;                   /* small green dot in section labels */
   --accent: #c9f31d;                /* lime as text, icons, thin lines */
   --primary-hover: #ffffff;         /* hover fill of lime buttons */
   --primary-hover-foreground: #0d0d0d;
@@ -53,6 +55,7 @@
   --input: rgb(13 13 13 / 0.12);
   --ring: #4b6a00;
 
+  --dot: #3db24b;
   --accent: #4b6a00;
   --primary-hover: #0d0d0d;
   --primary-hover-foreground: #c9f31d;
@@ -61,6 +64,12 @@
   --glow-opacity: 0.35;
   --shape-thin: #c9f31d;
   color-scheme: light;
+}
+
+/* Off-white section with white cards; use together with data-theme="light" */
+[data-theme="light"].paper {
+  --background: #f3f5f2;
+  --card: #ffffff;
 }
 
 @theme inline {
@@ -90,10 +99,26 @@
   --animate-marquee: marquee 40s linear infinite;
   --animate-spin-slow: spin 20s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-aurora: aurora 10s ease-in-out infinite alternate;
 
+  --animate-beam: beam 3.2s ease-in-out infinite both;
+  --animate-border-beam: border-beam 12s linear infinite;
+
+  @keyframes beam {
+    from { stroke-dashoffset: 22; }
+    70%, to { stroke-dashoffset: -101; }
+  }
+  @keyframes border-beam {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes aurora {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
   }
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
@@ -128,15 +153,21 @@
   .container-site { width: 100%; max-width: var(--container-site); margin-inline: auto; padding-inline: 20px; }
   @media (min-width: 810px) { .container-site { padding-inline: 30px; } }
 
-  /* Typography roles (Framer text styles) */
+  /*
+   * Typography: the only text sizes on the site. Use these, or text-base (16), text-sm (14), text-xs (12) for small text.
+   * t-giant: every page hero title. t-h1: big prices and numbers. t-h2: section titles. t-h3: card titles.
+   * t-h4: small titles and names. t-lead: intro text. t-body: body text. t-label: uppercase labels.
+   * English titles are written in Title Case, German ones in normal German spelling.
+   */
   .t-giant { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 10.6vw, 160px); line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase; }
-  .t-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.1; letter-spacing: -0.01em; }
-  .t-h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.375; }
-  .t-h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.42; }
-  .t-h5 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.2; }
+  .t-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(42px, 6.6vw, 92px); line-height: 1.05; letter-spacing: -0.03em; }
+  .t-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 5vw, 72px); line-height: 1.1; letter-spacing: -0.02em; }
+  .t-h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; }
+  .t-h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; }
   .t-btn { font-family: var(--font-display); font-weight: 500; font-size: 16px; line-height: 1.5; letter-spacing: 0.02em; text-transform: uppercase; }
-  .t-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.875; color: var(--muted-foreground); }
-  .t-lead { font-family: var(--font-sans); font-size: clamp(18px, 1.7vw, 24px); line-height: 1.66; color: var(--muted-foreground); }
+  .t-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.75; color: var(--muted-foreground); }
+  .t-lead { font-family: var(--font-sans); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; color: var(--muted-foreground); }
+  .t-label { font-family: var(--font-display); font-weight: 500; font-size: 12px; line-height: 1.5; letter-spacing: 0.2em; text-transform: uppercase; }
 
   /*
    * Corners. Apple-style continuous curve (squircle) where the browser supports corner-shape,
@@ -152,22 +183,25 @@
     @media (min-width: 810px) { .r-card { border-radius: 42px; } }
   }
 
+  /* Shows only a thin ring along the edge of the element */
+  .border-ring-mask { padding: 1.5px; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
   /* Lime glow blobs ("Linear Effect" in Framer) */
   .glow { position: absolute; border-radius: 9999px; background: var(--primary); filter: blur(120px); opacity: var(--glow-opacity); pointer-events: none; }
 
   /* Case-study prose */
-  .prose-case { font-family: var(--font-sans); font-size: 16px; line-height: 1.875; color: var(--muted-foreground); }
+  .prose-case { font-family: var(--font-sans); font-size: 16px; line-height: 1.75; color: var(--muted-foreground); }
   .prose-case > * + * { margin-top: 16px; }
-  .prose-case h4 { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.2; color: var(--foreground); margin-top: 32px; }
+  .prose-case h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; color: var(--foreground); margin-top: 40px; }
   .prose-case strong { font-weight: 700; color: var(--muted-foreground); }
   .prose-case ul { list-style: disc; padding-left: 22px; }
   .prose-case li + li { margin-top: 4px; }
   .prose-case li::marker { color: var(--accent); }
 
   /* Legal pages */
-  .prose-legal { font-family: var(--font-sans); font-size: 16px; line-height: 1.875; color: var(--muted-foreground); }
+  .prose-legal { font-family: var(--font-sans); font-size: 16px; line-height: 1.75; color: var(--muted-foreground); }
   .prose-legal > * + * { margin-top: 12px; }
-  .prose-legal h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.25; color: var(--foreground); margin-top: 40px; }
+  .prose-legal h4 { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; color: var(--foreground); margin-top: 40px; }
   .prose-legal h4:first-child { margin-top: 0; }
 
   /* White-on-dark raster/SVG art (logo, social icons): flip lightness in light mode, keep hue (lime → olive) */

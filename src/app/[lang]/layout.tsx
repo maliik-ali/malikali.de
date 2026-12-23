@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/plus-jakarta-sans";
+import { ServiceBar } from "@/components/site/service-bar";
 import { SiteNav } from "@/components/site/site-nav";
-import { SiteFooter } from "@/components/site/site-footer";
+import { ChromeSwitch, LandingFooter, LandingHeader } from "@/components/site/landing-chrome";
+import { SiteFooter, Year } from "@/components/site/site-footer";
 import { themeInitScript } from "@/components/site/theme-toggle";
 import { LangProvider } from "@/components/site/lang";
 import { Analytics } from "@/components/site/analytics";
@@ -38,9 +40,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       </head>
       <body className="flex min-h-dvh flex-col">
         <LangProvider lang={lang}>
-          <SiteNav />
+          <ServiceBar />
+          <ChromeSwitch landing={<LandingHeader />}><SiteNav /></ChromeSwitch>
           <main id="main" className="flex-1">{children}</main>
-          <SiteFooter />
+          <ChromeSwitch landing={<LandingFooter year={<Year />} />}><SiteFooter /></ChromeSwitch>
           <CookieConsent />
           <Analytics />
         </LangProvider>

@@ -1,0 +1,46 @@
+import { Star } from "lucide-react";
+import { AuroraText } from "@/components/site/aurora-text";
+import { PillButton } from "@/components/site/buttons";
+import { Reveal } from "@/components/site/reveal";
+import { Ribbon } from "@/components/site/ribbon";
+import { getT } from "@/lib/i18n-server";
+
+/** Centered hero of /product-redesign: who it is for, the result, one button. A dark rounded stage in both themes, like /offer. */
+export async function ProductRedesignHero() {
+  const t = await getT();
+  return (
+    <section data-theme="dark" className="bg-background p-2 text-foreground md:p-3">
+      <div className="relative isolate flex flex-col justify-center overflow-hidden rounded-[24px] bg-[#050505] pb-16 pt-32 md:min-h-[min(calc(100dvh-1.5rem),940px)] md:rounded-[32px] md:pb-14 md:pt-28">
+        {/* Same ribbon as the case study heroes (PageBanner), fainter because it runs behind the headline */}
+        <Ribbon className="-z-10 opacity-55" />
+        <div aria-hidden className="glow -left-[70px] top-[400px] -z-10 size-[192px] opacity-15" />
+        <div className="container-site">
+          <Reveal className="@container text-center">
+            <p className="t-lead text-balance font-semibold text-foreground">
+              {t("For SaaS founders with more sign-ups than sales", "Für SaaS-Gründer mit mehr Registrierungen als Verkäufen")}
+            </p>
+            {/* Sized so the first line runs from the logo to the header button */}
+            <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case sm:text-[calc(100cqw/8.5)]">
+              {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <AuroraText speed={1.5}>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] md:mt-9 flex-col items-center text-center">
+            <p className="t-lead text-pretty text-muted-foreground">
+              {t(
+                "I find the screens where users drop off and redesign them in 5–7 working days. Fixed price. Late? You get your money back.",
+                "Ich finde die Screens, an denen Nutzer abspringen, und gestalte sie in 5–7 Werktagen neu. Festpreis. Zu spät? Sie bekommen Ihr Geld zurück."
+              )}
+            </p>
+            <PillButton href="#calculator" size="lg" className="mt-8">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
+            <p className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sans text-sm text-foreground/75">
+              <span aria-hidden className="flex text-accent">
+                {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-4 fill-current" />)}
+              </span>
+              {t("5.0 client rating", "5,0 Kundenbewertung")}
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
