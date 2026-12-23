@@ -35,7 +35,7 @@ export async function ProductRedesignHero() {
               <span aria-hidden className="flex text-accent">
                 {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-4 fill-current" />)}
               </span>
-              {t("5.0 client rating, 132+ projects, 10+ years in SaaS design", "5,0 Kundenbewertung, 132+ Projekte, 10+ Jahre SaaS-Design")}
+              {t("5.0 client rating", "5,0 Kundenbewertung")}
             </p>
           </Reveal>
         </div>
