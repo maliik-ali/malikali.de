@@ -10,6 +10,7 @@ const ids = ["pay", "upgrade"] as const;
 type Goal = (typeof ids)[number];
 
 /**
+ * Not on any page right now: Ali took it out of the hero and will pick a new place for it.
  * The two goals SaaS founders come with, each as a before/after of an invented support-inbox app.
  * Illustration only: no client product, no result numbers.
  */
