@@ -22,7 +22,7 @@ export async function WhyMe() {
   return (
     <Sheet tone="paper">
       <div className="container-site">
-        <Head n="09" label={t("Why Work With Me", "Warum mit mir")} title={t("Senior Expertise.", "Senior-Erfahrung.")} tone={t("Low Risk.", "Wenig Risiko.")} />
+        <Head label={t("Why Work With Me", "Warum mit mir")} title={t("Senior Expertise.", "Senior-Erfahrung.")} tone={t("Low Risk.", "Wenig Risiko.")} />
         <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map(({ icon: Icon, title, text }, i) => (
             <li key={title}>
@@ -68,7 +68,7 @@ export async function Feedback() {
     <div className="container-site">
       <Reveal>
         <h2 className="t-label flex items-center justify-center gap-2.5 text-foreground/70">
-          <span aria-hidden className="size-1.5 rounded-full bg-current" /><span aria-hidden className="font-bold text-accent">10</span>{t("Client Feedback", "Kundenstimmen")}
+          <span aria-hidden className="size-2 rounded-full bg-accent" />{t("Client Feedback", "Kundenstimmen")}
         </h2>
         <figure className="mx-auto mt-8 flex max-w-[940px] flex-col items-center text-center">
           <span aria-hidden className="h-[72px] font-display text-[150px] font-medium leading-none text-primary md:h-[96px] md:text-[200px]">“</span>

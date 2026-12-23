@@ -7,6 +7,7 @@ import { LinkForm } from "@/components/products/redesign/link-form";
 import { LostRevenue } from "@/components/products/redesign/lost-revenue";
 import { Offer } from "@/components/products/redesign/offer";
 import { OneDesigner } from "@/components/products/redesign/one-designer";
+import { Problems } from "@/components/products/redesign/problems";
 import { Process } from "@/components/products/redesign/process";
 import { Proof } from "@/components/products/redesign/proof";
 import { Head, Sheet } from "@/components/products/redesign/sheet";
@@ -38,28 +39,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/** The two goals clients come with, in the words of a founder who sees the symptoms. */
-const problems = (t: T) => [
-  {
-    title: t("New Users Never Pay", "Neue Nutzer zahlen nie"),
-    signs: [
-      t("They sign up, click around and don’t come back", "Sie registrieren sich, klicken herum und kommen nicht wieder"),
-      t("The trial ends before they see what your product can do for them", "Der Test endet, bevor sie den Nutzen Ihres Produkts sehen"),
-      t("Your pricing page gets visits, but no upgrades", "Ihre Preisseite bekommt Besuche, aber keine Upgrades"),
-    ],
-    fix: t("I redesign the way to the first success, and ask for the payment right after it.", "Ich gestalte den Weg zum ersten Erfolg neu und platziere das Upgrade direkt danach."),
-  },
-  {
-    title: t("Existing Users Never Upgrade", "Bestandskunden upgraden nie"),
-    signs: [
-      t("You launched a new feature and almost nobody opens it", "Sie haben ein neues Feature gelauncht und kaum jemand öffnet es"),
-      t("Loyal users still pay for the smallest plan", "Treue Nutzer zahlen noch immer den kleinsten Tarif"),
-      t("When they cancel, your product just lets them go", "Wenn sie kündigen, lässt Ihr Produkt sie einfach gehen"),
-    ],
-    fix: t("I put the feature where they already work, let them try it, and make the upgrade the next step.", "Ich zeige das Feature dort, wo sie arbeiten, lasse sie es testen und mache das Upgrade zum nächsten Schritt."),
-  },
-];
-
 const faq = (t: T) => [
   [t("Is this right for your product?", "Passt das zu Ihrem Produkt?"), t("Yes, if you have a live SaaS with real sign-ups and developers who can build the new screens. No, if you don’t have a product yet or need a full-time designer for months.", "Ja, wenn Sie eine live SaaS mit echten Registrierungen und Entwickler für die Umsetzung haben. Nein, wenn Sie noch kein Produkt haben oder monatelang einen Vollzeit-Designer brauchen.")],
   [t("Do you need a call to start?", "Brauchen Sie einen Call zum Start?"), t("No. Everything runs through the intake form and Figma comments. If you want a call, you can book one, but you don’t have to.", "Nein. Alles läuft über das Formular und Kommentare in Figma. Wenn Sie einen Call möchten, können Sie einen buchen, müssen aber nicht.")],
@@ -82,32 +61,12 @@ export default async function ProductRedesignPage() {
       <ProductRedesignHero />
       <IntroStrip />
 
-      <Sheet tone="dark">
-        <div className="container-site">
-          <Head n="01" label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS Works.", "Ihre SaaS funktioniert.")} tone={t("It Just Doesn’t Convert.", "Sie verkauft nur nicht.")}>
-            {t("Look at the signs. If you nod twice, your screens are losing you money.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld.")}
-          </Head>
-          <div className="grid gap-3.5 md:grid-cols-2">
-            {problems(t).map((p, i) => (
-              <Reveal key={p.title} delay={0.08 * i} className="h-full">
-                <article className="r-card flex h-full flex-col border border-foreground/10 bg-card p-7 md:p-10">
-                  <h3 className="t-h3">{p.title}</h3>
-                  <ul className="mb-9 mt-6 divide-y divide-foreground/10 border-y border-foreground/10 font-sans text-base leading-relaxed text-foreground/80">
-                    {p.signs.map((s) => <li key={s} className="py-3.5">{s}</li>)}
-                  </ul>
-                  <p className="r-inner mt-auto bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink">{p.fix}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </Sheet>
-
+      <Problems />
       <Proof />
 
       <Sheet tone="dark">
         <div className="container-site">
-          <Head n="03" label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
+          <Head label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
             {t("Users judge your product in seconds. Drag the slider to see what a redesign changes.", "Nutzer beurteilen Ihr Produkt in Sekunden. Ziehen Sie den Regler und sehen Sie, was ein Redesign verändert.")}
           </Head>
           <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
@@ -137,7 +96,7 @@ export default async function ProductRedesignPage() {
 
       <Sheet tone="paper">
         <div className="container-site">
-          <Head n="06" label={t("Lost Revenue Calculator", "Umsatzrechner")} title={t("What Is a Confusing Product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("Costing You Every Month?", "jeden Monat?")}>
+          <Head label={t("Lost Revenue Calculator", "Umsatzrechner")} title={t("What Is a Confusing Product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("Costing You Every Month?", "jeden Monat?")}>
             {t("Enter your own numbers. The calculation uses a +15% lift, the result of my EdTech case study.", "Geben Sie Ihre Zahlen ein. Die Rechnung nutzt +15 % Conversion, das Ergebnis meiner EdTech-Fallstudie.")}
           </Head>
           <Reveal><LostRevenue /></Reveal>
@@ -146,7 +105,7 @@ export default async function ProductRedesignPage() {
 
       <Sheet tone="dark" id="calculator">
         <div className="container-site">
-          <Head n="07" label={t("Choose Your Result", "Ergebnis wählen")} title={t("Which Result", "Welches Ergebnis")} tone={t("Do You Want First?", "möchten Sie zuerst?")}>
+          <Head label={t("Choose Your Result", "Ergebnis wählen")} title={t("Which Result", "Welches Ergebnis")} tone={t("Do You Want First?", "möchten Sie zuerst?")}>
             {t("Take the one that hurts most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}
           </Head>
           <ModuleCalculator initial="onboarding" />
@@ -163,7 +122,7 @@ export default async function ProductRedesignPage() {
       {/* Questions, then the form for visitors who can't decide */}
       <Sheet tone="paper" className="md:pb-32">
         <div className="container-site">
-          <Head n="11" label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("Before You Book.", "vor der Buchung.")} />
+          <Head label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("Before You Book.", "vor der Buchung.")} />
           <div className="mx-auto max-w-[860px] border-t border-foreground/15">
             {faq(t).map(([q, a]) => (
               <details key={q} className="group border-b border-foreground/15">

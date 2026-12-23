@@ -3,16 +3,16 @@ import { cn } from "@/lib/utils";
 
 /**
  * Section with big round top corners that slides over the one before it.
- * The tone is fixed, so the page alternates dark and off-white in both site themes.
+ * The tone is fixed, so the page alternates dark (or deep green) and off-white in both site themes.
  */
-export function Sheet({ tone, id, className, children }: { tone: "dark" | "paper"; id?: string; className?: string; children: React.ReactNode }) {
+export function Sheet({ tone, id, className, children }: { tone: "dark" | "moss" | "paper"; id?: string; className?: string; children: React.ReactNode }) {
   return (
     <section
       id={id}
-      data-theme={tone === "dark" ? "dark" : "light"}
+      data-theme={tone === "paper" ? "light" : "dark"}
       className={cn(
         "relative -mt-8 rounded-t-[32px] bg-background pb-28 pt-20 text-foreground md:-mt-12 md:rounded-t-[48px] md:pb-44 md:pt-32",
-        tone === "paper" && "paper",
+        tone !== "dark" && tone,
         className
       )}
     >
@@ -21,13 +21,12 @@ export function Sheet({ tone, id, className, children }: { tone: "dark" | "paper
   );
 }
 
-/** Centered section head: numbered label, two-tone title, one line of text. */
-export function Head({ n, label, title, tone, children }: { n: string; label: string; title: string; tone?: string; children?: React.ReactNode }) {
+/** Centered section head: label with a green dot, two-tone title, one line of text. */
+export function Head({ label, title, tone, children }: { label: string; title: string; tone?: string; children?: React.ReactNode }) {
   return (
     <Reveal className="mx-auto mb-12 max-w-[940px] text-center md:mb-20">
       <p className="t-label flex items-center justify-center gap-2.5 text-foreground/70">
-        <span aria-hidden className="size-1.5 rounded-full bg-current" />
-        <span aria-hidden className="font-bold text-accent">{n}</span>
+        <span aria-hidden className="size-2 rounded-full bg-accent" />
         {label}
       </p>
       <h2 className="t-h2 mt-5 text-balance text-foreground">

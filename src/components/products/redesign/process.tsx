@@ -13,7 +13,7 @@ export async function Process() {
   return (
     <Sheet tone="dark">
       <div className="container-site">
-        <Head n="08" label={t("How It Works", "So funktioniert es")} title={t("Three Steps", "Drei Schritte")} tone={t("to Screens That Convert.", "zu Screens, die verkaufen.")}>
+        <Head label={t("How It Works", "So funktioniert es")} title={t("Three Steps", "Drei Schritte")} tone={t("to Screens That Convert.", "zu Screens, die verkaufen.")}>
           {t("No calls needed. The clock starts when your form is complete.", "Kein Call nötig. Die Zeit läuft, sobald Ihr Formular vollständig ist.")}
         </Head>
         <ol className="grid gap-5">

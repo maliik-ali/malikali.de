@@ -27,7 +27,7 @@ export async function Offer() {
   return (
     <Sheet tone="paper" id="included" className="scroll-mt-0">
       <div className="container-site">
-        <Head n="04" label={t("What You Get", "Das bekommen Sie")} title={t("Everything You Need to Convert More Users.", "Alles, was Sie für mehr zahlende Nutzer brauchen.")} tone={t("One Fixed Price.", "Ein Festpreis.")}>
+        <Head label={t("What You Get", "Das bekommen Sie")} title={t("Everything You Need to Convert More Users.", "Alles, was Sie für mehr zahlende Nutzer brauchen.")} tone={t("One Fixed Price.", "Ein Festpreis.")}>
           {t("Every part removes one thing that usually stops a redesign from paying off: guesswork, delays, developer friction and risk.", "Jeder Teil beseitigt etwas, woran Redesigns oft scheitern: Rätselraten, Verzögerungen, Reibung mit Entwicklern und Risiko.")}
         </Head>
 

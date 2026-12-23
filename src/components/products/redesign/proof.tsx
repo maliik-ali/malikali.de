@@ -36,7 +36,7 @@ export async function Proof() {
   return (
     <Sheet tone="paper">
       <div className="container-site">
-        <Head n="02" label={t("Proof", "Nachweis")} title={t("Real Redesigns.", "Echte Redesigns.")} tone={t("Measurable Results.", "Messbare Ergebnisse.")}>
+        <Head label={t("Proof", "Nachweis")} title={t("Real Redesigns.", "Echte Redesigns.")} tone={t("Measurable Results.", "Messbare Ergebnisse.")}>
           {t("I take SaaS products that work but don’t sell, and make them clear, trustworthy and easy to buy.", "Ich mache SaaS-Produkte, die funktionieren, aber nicht verkaufen, klar, vertrauenswürdig und einfach zu kaufen.")}
         </Head>
         <Reveal>
