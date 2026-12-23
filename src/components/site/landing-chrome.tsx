@@ -26,8 +26,7 @@ export function LandingHeader() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="h-8 w-auto md:h-10" />
         </Link>
-        <PillButton href="#calculator" className="whitespace-nowrap hidden sm:inline-flex">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
-        <PillButton href="#calculator" className="whitespace-nowrap sm:hidden">{t("See prices", "Preise")}</PillButton>
+        <PillButton href="#calculator" tone="outline" className="whitespace-nowrap">{t("See Prices", "Preise ansehen")}</PillButton>
       </div>
     </header>
   );
