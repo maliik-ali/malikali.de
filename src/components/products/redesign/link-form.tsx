@@ -70,7 +70,7 @@ export function LinkForm() {
         <textarea id="lead-message" name="message" rows={3} placeholder={t("e.g. Lots of sign-ups, but few users finish onboarding", "z. B. Viele Registrierungen, aber wenige beenden das Onboarding")} className={`${fieldClass} py-3.5`} />
       </div>
       <button type="submit" className="t-btn group flex h-14 cursor-pointer items-center justify-between rounded-full bg-ink pl-7 pr-1.5 text-white transition-colors hover:bg-primary hover:text-ink">
-        {t("Send my link", "Link senden")}
+        {t("Send your link", "Link senden")}
         <span aria-hidden className="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform group-hover:-rotate-45"><ArrowRight className="size-5" strokeWidth={2.25} /></span>
       </button>
       <p role="status" className="font-sans text-sm leading-relaxed text-foreground/70">

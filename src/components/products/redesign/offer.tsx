@@ -71,7 +71,7 @@ export async function Offer() {
               <p className="mt-5 text-pretty font-sans text-lg leading-relaxed">{t("All 4 results with the bonus, at a fixed price in writing. You save", "Alle 4 Ergebnisse mit Bonus, als schriftlicher Festpreis. Sie sparen")} {eur(MODULES_TOTAL - ALL_FOUR_PRICE)}.</p>
               <div className="mt-auto pt-9">
                 <PillButton href="#all-results" size="lg" tone="ink" className="w-full">{t("Get all 4 results", "Alle 4 Ergebnisse")}</PillButton>
-                <a href="#calculator" className="mt-4 block py-1 text-center font-sans font-semibold underline underline-offset-4 hover:no-underline focus-visible:outline-ink">{t("I only need one, from €690", "Ich brauche nur eines, ab 690 €")}</a>
+                <a href="#calculator" className="mt-4 block py-1 text-center font-sans font-semibold underline underline-offset-4 hover:no-underline focus-visible:outline-ink">{t("Only need one? From €690", "Nur eines? Ab 690 €")}</a>
               </div>
             </div>
           </Reveal>
