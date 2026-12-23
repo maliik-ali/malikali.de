@@ -137,7 +137,7 @@
 
   /*
    * Typography: the only text sizes on the site. Use these, or text-base (16), text-sm (14), text-xs (12) for small text.
-   * t-giant: one-word page titles. t-h1: sentence titles and hero numbers. t-h2: section titles. t-h3: card titles.
+   * t-giant: every page hero title. t-h1: big prices and numbers. t-h2: section titles. t-h3: card titles.
    * t-h4: small titles and names. t-lead: intro text. t-body: body text. t-label: uppercase labels.
    * English titles are written in Title Case, German ones in normal German spelling.
    */

@@ -9,20 +9,20 @@ export async function ProductRedesignHero() {
   const t = await getT();
   return (
     <section data-theme="dark" className="bg-background p-2 text-foreground md:p-3">
-      <div className="relative isolate flex flex-col justify-center overflow-hidden rounded-[24px] bg-[#050505] pb-20 pt-36 md:min-h-[min(calc(100dvh-1.5rem),940px)] md:rounded-[32px] md:pb-24 md:pt-40">
+      <div className="relative isolate flex flex-col justify-center overflow-hidden rounded-[24px] bg-[#050505] pb-16 pt-32 md:min-h-[min(calc(100dvh-1.5rem),940px)] md:rounded-[32px] md:pb-14 md:pt-28">
         <HeroRibbon className="absolute inset-0 -z-20 size-full" />
         {/* Darkens the ribbon behind the centered text and towards the bottom */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(62%_58%_at_50%_52%,rgb(5_5_5/0.72)_0%,rgb(5_5_5/0.55)_50%,transparent_100%),linear-gradient(0deg,rgb(5_5_5/0.9)_0%,transparent_40%)]" />
-        <div className="container-site">
-          <Reveal className="mx-auto max-w-[1040px] text-center">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(75%_62%_at_50%_52%,rgb(5_5_5/0.72)_0%,rgb(5_5_5/0.55)_50%,transparent_100%),linear-gradient(0deg,rgb(5_5_5/0.9)_0%,transparent_40%)]" />
+        <div className="px-4 md:px-6">
+          <Reveal className="mx-auto max-w-[1500px] text-center">
             <p className="t-lead font-semibold text-foreground">
               {t("For SaaS founders with plenty of sign-ups and too few paying customers", "Für SaaS-Gründer mit vielen Registrierungen und zu wenig zahlenden Kunden")}
             </p>
-            <h1 className="t-h1 mt-5 text-balance text-foreground">
+            <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case">
               {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <span className="text-accent">{t("Paying Customers", "zahlende Kunden")}</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] flex-col items-center text-center">
+          <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] md:mt-9 flex-col items-center text-center">
             <p className="t-lead text-pretty text-muted-foreground">
               {t(
                 "I find the screens where users drop off and redesign them in 5–7 working days. Fixed price. Late? You get your money back.",
