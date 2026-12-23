@@ -8,7 +8,8 @@
  * malikali.de design tokens — taken from the Framer project "Malik-Design".
  * shadcn naming, so components from malik-ali.com / shadcn drop in unchanged.
  */
-:root {
+:root,
+[data-theme="dark"] { /* also set on single sections that stay dark in both themes */
   --background: #0d0d0d;
   --foreground: #ffffff;
   --card: #020202;
@@ -61,6 +62,12 @@
   --glow-opacity: 0.35;
   --shape-thin: #c9f31d;
   color-scheme: light;
+}
+
+/* Off-white section with white cards; use together with data-theme="light" */
+[data-theme="light"].paper {
+  --background: #f3f5f2;
+  --card: #ffffff;
 }
 
 @theme inline {

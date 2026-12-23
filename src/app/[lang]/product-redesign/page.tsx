@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
-import { Check, Star } from "lucide-react";
-import { ProductRedesignHero } from "@/components/products/redesign-hero";
 import { ModuleCalculator } from "@/components/products/module-calculator";
+import { ProductRedesignHero } from "@/components/products/redesign-hero";
+import { BeforeAfterSlider } from "@/components/products/redesign/before-after-slider";
+import { IntroStrip } from "@/components/products/redesign/intro-strip";
+import { LinkForm } from "@/components/products/redesign/link-form";
+import { LostRevenue } from "@/components/products/redesign/lost-revenue";
+import { Offer } from "@/components/products/redesign/offer";
+import { OneDesigner } from "@/components/products/redesign/one-designer";
+import { Process } from "@/components/products/redesign/process";
+import { Proof } from "@/components/products/redesign/proof";
+import { Head, Sheet } from "@/components/products/redesign/sheet";
+import { Feedback, WhyMe } from "@/components/products/redesign/why";
 import { PillButton } from "@/components/site/buttons";
 import { Link } from "@/components/site/lang";
 import { Reveal } from "@/components/site/reveal";
-import { ALL_FOUR_PRICE, modules, MODULES_TOTAL, quickWins } from "@/content/offers";
-import { testimonials } from "@/content/site";
-import { eur as formatEur, tr, type T } from "@/lib/i18n";
-import { getLang, getT, pageMeta } from "@/lib/i18n-server";
+import { aboutImage } from "@/content/site";
+import type { T } from "@/lib/i18n";
+import { getT, pageMeta } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
 
 /*
  * Sales page: one offer, one action. Order follows the buying decision:
- * result → problem → why it is easy → everything included with its value → proof → price → guarantee → questions.
+ * result → problem → proof → everything included with its value → what waiting costs → price → steps → trust → questions.
+ * The section designs come from /offer, picked by Ali; the texts belong to this offer.
  * Only true claims here: no invented deadlines, spots or numbers.
  */
 
@@ -51,32 +60,6 @@ const problems = (t: T) => [
   },
 ];
 
-const compare = (t: T) => [
-  [t("Price", "Preis"), t("An estimate that can grow", "Eine Schätzung, die wachsen kann"), t("Fixed, from €690", "Fest, ab 690 €")],
-  [t("Start", "Start"), t("Calls, a brief, a proposal", "Calls, Briefing, Angebot"), t("One form, 10 minutes", "Ein Formular, 10 Minuten")],
-  [t("Delivery", "Lieferung"), t("Weeks or months", "Wochen oder Monate"), t("5–7 working days per result", "5–7 Werktage pro Ergebnis")],
-  [t("Your time", "Ihre Zeit"), t("Regular meetings", "Regelmäßige Meetings"), t("Comments in Figma", "Kommentare in Figma")],
-  [t("If it’s late", "Bei Verspätung"), t("You wait", "Sie warten"), t("You get your money back", "Sie bekommen Ihr Geld zurück")],
-];
-
-const included = (t: T) => [
-  t("Desktop and mobile screens in Figma", "Desktop- und Mobile-Screens in Figma"),
-  t("Clickable prototype for your team and users", "Klickbarer Prototyp für Team und Nutzer"),
-  t("A note for every change: what problem it solves", "Eine Notiz zu jeder Änderung: welches Problem sie löst"),
-  t("Specs, states and assets for your developers", "Specs, Zustände und Assets für Ihre Entwickler"),
-  t("10-minute video walkthrough", "10-minütiger Video-Walkthrough"),
-  t("1 revision round", "1 Korrekturrunde"),
-];
-
-const steps = (t: T) => [
-  [t("Choose and book", "Wählen und buchen"), t("You get an invoice and a short intake form.", "Sie erhalten eine Rechnung und ein kurzes Formular.")],
-  [t("Fill in the form", "Formular ausfüllen"), t("Product link, test login and what should improve. 10 minutes.", "Produktlink, Test-Login und was besser werden soll. 10 Minuten.")],
-  [t("Get your screens", "Screens erhalten"), t("Figma file, prototype and video, ready for your developers.", "Figma-Datei, Prototyp und Video, fertig für Ihre Entwickler.")],
-];
-
-/** Reviews that speak to conversion, speed and quality; full list in testimonials.json. */
-const reviewNames = ["Andrew Bennet", "Andreas Schneider", "Ismail Metaich"];
-
 const faq = (t: T) => [
   [t("Is this right for my product?", "Passt das zu meinem Produkt?"), t("Yes, if you have a live SaaS with real sign-ups and developers who can build the new screens. No, if you don’t have a product yet or need a full-time designer for months.", "Ja, wenn Sie eine live SaaS mit echten Registrierungen und Entwickler für die Umsetzung haben. Nein, wenn Sie noch kein Produkt haben oder monatelang einen Vollzeit-Designer brauchen.")],
   [t("Do I need a call to start?", "Brauche ich einen Call zum Start?"), t("No. Everything runs through the intake form and Figma comments. If you want a call, you can book one, but you don’t have to.", "Nein. Alles läuft über das Formular und Kommentare in Figma. Wenn Sie einen Call möchten, können Sie einen buchen, müssen aber nicht.")],
@@ -87,224 +70,129 @@ const faq = (t: T) => [
   [t("Can you sign an NDA?", "Unterschreiben Sie eine NDA?"), t("Yes. Send it with the intake form.", "Ja. Schicken Sie sie einfach mit dem Formular.")],
 ];
 
-const Title = ({ children, sub, className }: { children: React.ReactNode; sub?: React.ReactNode; className?: string }) => (
-  <Reveal className={cn("mx-auto max-w-[900px] text-center", className)}>
-    <h2 className="t-h2 text-balance text-foreground md:text-[clamp(44px,4.6vw,64px)]">{children}</h2>
-    {sub && <p className="t-lead mx-auto mt-5 max-w-[680px] text-balance">{sub}</p>}
-  </Reveal>
-);
-
-async function Cta() {
-  const t = await getT();
-  return (
-    <div className="mt-12 flex justify-center">
-      <PillButton href="#calculator" size="lg">{t("Choose your result", "Ergebnis wählen")}</PillButton>
-    </div>
-  );
-}
-
 export default async function ProductRedesignPage() {
-  const lang = await getLang();
-  const t = tr(lang);
-  const eur = (n: number) => formatEur(lang, n);
-  const bonus = quickWins(t);
-  const quotes = testimonials(t).filter((r) => reviewNames.includes(r.name));
+  const t = await getT();
+  const caseFacts = [
+    [t("Before", "Vorher"), t("Dense, hard-to-read pages buried under ads and popups. Users left within minutes.", "Dichte, schwer lesbare Seiten voller Werbung und Popups. Nutzer gingen nach wenigen Minuten.")],
+    [t("After", "Nachher"), t("A calm, readability-first layout with clear hierarchy, simple navigation and no popups.", "Ein ruhiges, gut lesbares Layout mit klarer Hierarchie, einfacher Navigation und ohne Popups.")],
+    [t("Result", "Ergebnis"), t("30% lower bounce rate and a 15% higher conversion rate.", "30 % weniger Absprünge und 15 % höhere Conversion-Rate.")],
+  ];
   return (
     <>
       <ProductRedesignHero />
+      <IntroStrip />
 
-      {/* Problem: the two goals, seen from the symptoms */}
-      <section className="bg-card py-20 md:py-28">
+      <Sheet tone="dark">
         <div className="container-site">
-          <Title sub={t("Look at the signs. If you nod twice, your screens are losing you money.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld.")}>
-            {t("Which one sounds like your SaaS?", "Was davon klingt nach Ihrer SaaS?")}
-          </Title>
-          <div className="mx-auto mt-12 grid max-w-[1040px] gap-5 md:mt-16 md:grid-cols-2">
+          <Head n="01" label={t("Sound familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t convert.", "Sie verkauft nur nicht.")}>
+            {t("Look at the signs. If you nod twice, your screens are losing you money.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld.")}
+          </Head>
+          <div className="grid gap-3.5 md:grid-cols-2">
             {problems(t).map((p, i) => (
-              <Reveal key={p.title} delay={0.08 * i} className="r-card flex flex-col border border-foreground/10 bg-background p-7 md:p-10">
-                <h3 className="t-h3 text-foreground">{p.title}</h3>
-                <ul className="mt-5 space-y-3 font-sans text-base leading-relaxed text-foreground/80">
-                  {p.signs.map((s) => <li key={s} className="flex gap-3"><span aria-hidden className="mt-[11px] h-0.5 w-3 shrink-0 bg-foreground/40" />{s}</li>)}
-                </ul>
-                <p className="mt-auto pt-7 font-sans text-base font-semibold leading-relaxed text-accent">{p.fix}</p>
+              <Reveal key={p.title} delay={0.08 * i} className="h-full">
+                <article className="r-card flex h-full flex-col border border-foreground/10 bg-card p-7 md:p-10">
+                  <h3 className="font-display text-[clamp(26px,2.7vw,38px)] font-medium leading-tight tracking-[-0.03em]">{p.title}</h3>
+                  <ul className="mb-9 mt-6 divide-y divide-foreground/10 border-y border-foreground/10 font-sans text-base leading-relaxed text-foreground/80">
+                    {p.signs.map((s) => <li key={s} className="py-3.5">{s}</li>)}
+                  </ul>
+                  <p className="r-inner mt-auto bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink">{p.fix}</p>
+                </article>
               </Reveal>
             ))}
           </div>
-          <Cta />
         </div>
-      </section>
+      </Sheet>
 
-      {/* Why saying yes is easy: price, effort, time and risk next to the usual way */}
-      <section className="py-20 md:py-28">
-        <div className="container-site">
-          <Title>{t("New screens without the agency project", "Neue Screens ohne Agenturprojekt")}</Title>
-          <Reveal className="mx-auto mt-12 max-w-[900px] md:mt-16">
-            <table className="w-full border-separate border-spacing-0 text-left font-sans text-sm sm:text-base">
-              <thead>
-                <tr className="font-display text-base font-semibold sm:text-lg">
-                  <td className="w-[22%]" />
-                  <th scope="col" className="p-3 align-bottom font-semibold text-foreground/70 sm:p-5">{t("Typical agency project", "Typisches Agenturprojekt")}</th>
-                  <th scope="col" className="rounded-t-[22px] bg-primary p-3 align-bottom font-semibold text-primary-foreground sm:p-5">{t("Product Redesign", "Produkt-Redesign")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {compare(t).map(([k, them, me], i, all) => (
-                  <tr key={k}>
-                    <th scope="row" className="border-t border-foreground/15 py-4 pr-2 font-semibold text-foreground sm:py-5">{k}</th>
-                    <td className="border-t border-foreground/15 p-3 text-foreground/70 sm:p-5">{them}</td>
-                    <td className={cn("border-t border-black/15 bg-primary p-3 font-semibold text-primary-foreground sm:p-5", i === all.length - 1 && "rounded-b-[22px]")}>{me}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
-        </div>
-      </section>
+      <Proof />
 
-      {/* Value stack: every part with its own price, then the bundle price */}
-      <section id="included" className="scroll-mt-8 bg-card py-20 md:py-28">
+      <Sheet tone="dark">
         <div className="container-site">
-          <Title sub={t("One redesign for the whole way from first visit to loyal customer.", "Ein Redesign für den ganzen Weg vom ersten Besuch bis zum treuen Kunden.")}>
-            {t("Here is everything you get", "Das bekommen Sie alles")}
-          </Title>
-          <Reveal className="r-card mx-auto mt-12 max-w-[820px] overflow-hidden border border-foreground/10 bg-background md:mt-16">
-            <ul className="px-6 pt-3 md:px-10 md:pt-5">
-              {modules(t).map((m) => (
-                <li key={m.id} className="flex items-start justify-between gap-6 border-b border-foreground/10 py-5">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-foreground">{m.name}</h3>
-                    <p className="mt-1 font-sans text-base text-foreground/70">{m.screen}: {m.outcome}</p>
+          <Head n="03" label={t("Before & after", "Vorher & nachher")} title={t("Same product.", "Gleiches Produkt.")} tone={t("A completely different first impression.", "Ein ganz anderer erster Eindruck.")}>
+            {t("Users judge your product in seconds. Drag the slider to see what a redesign changes.", "Nutzer beurteilen Ihr Produkt in Sekunden. Ziehen Sie den Regler und sehen Sie, was ein Redesign verändert.")}
+          </Head>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
+            <Reveal>
+              <BeforeAfterSlider />
+              <p className="mt-3 font-sans text-sm text-foreground/65">{t("The old page is redrawn as a sketch. The new one is the real design.", "Die alte Seite ist als Skizze nachgezeichnet. Die neue ist das echte Design.")}</p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-foreground/65">{t("EdTech platform, 1M+ users", "EdTech-Plattform, über 1 Mio. Nutzer")}</p>
+              <h3 className="mt-4 text-balance font-display text-[clamp(28px,2.9vw,42px)] font-medium leading-[1.08] tracking-[-0.035em]">{t("From cluttered pages to focused learning", "Von überladenen Seiten zu fokussiertem Lernen")}</h3>
+              <dl className="mt-7 grid grid-cols-[88px_1fr] gap-x-4 gap-y-5 border-t border-foreground/15 pt-6 font-sans text-base leading-relaxed text-foreground/70">
+                {caseFacts.map(([k, v], i) => (
+                  <div key={k} className={cn("contents", i === caseFacts.length - 1 && "font-semibold text-foreground")}>
+                    <dt className="font-display text-xs font-medium uppercase leading-[1.625rem] tracking-[0.16em]">{k}</dt>
+                    <dd>{v}</dd>
                   </div>
-                  <p className="shrink-0 font-display text-xl font-semibold text-foreground">{eur(m.price)}</p>
-                </li>
-              ))}
-              <li className="flex items-start justify-between gap-6 border-b border-foreground/10 py-5">
-                <div>
-                  <h3 className="font-display text-xl font-bold text-accent">{t("Bonus", "Bonus")}: {bonus.name}</h3>
-                  <p className="mt-1 font-sans text-base text-foreground/70">{bonus.text}</p>
-                </div>
-                <p className="shrink-0 text-right font-display text-xl font-semibold text-accent">{t("Free", "Gratis")}<span className="block font-sans text-sm font-normal text-foreground/70">{t("worth", "Wert")} {eur(bonus.value)}</span></p>
-              </li>
-            </ul>
-            <div className="px-6 py-7 md:px-10">
-              <p className="font-display text-lg font-semibold text-foreground">{t("Included with every result", "In jedem Ergebnis enthalten")}</p>
-              <ul className="mt-4 grid gap-x-8 gap-y-3 font-sans text-base text-foreground/80 sm:grid-cols-2">
-                {included(t).map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 size-4 shrink-0 text-accent" strokeWidth={3} />{x}</li>)}
-              </ul>
-            </div>
-            <div className="bg-primary px-6 py-9 text-center text-primary-foreground md:px-10 md:py-11">
-              <p className="font-sans text-lg">{t("Bought one by one", "Einzeln gekauft")}: <s>{eur(MODULES_TOTAL)}</s></p>
-              <p className="mt-2 font-display text-[clamp(60px,9vw,104px)] font-bold leading-none">{eur(ALL_FOUR_PRICE)}</p>
-              <p className="mt-3 font-sans text-lg font-semibold">{t("All 4 results, bonus included. You save", "Alle 4 Ergebnisse inklusive Bonus. Sie sparen")} {eur(MODULES_TOTAL - ALL_FOUR_PRICE)}.</p>
-              <PillButton href="#all-results" size="lg" tone="ink" className="mt-7">{t("Get all 4 results", "Alle 4 Ergebnisse")}</PillButton>
-              <p className="mt-5 font-sans text-base">
-                <a href="#calculator" className="font-semibold underline underline-offset-4 hover:no-underline focus-visible:outline-ink">{t("I only need one, from €690", "Ich brauche nur eines, ab 690 €")}</a>
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Proof */}
-      <section className="py-20 md:py-28">
-        <div className="container-site">
-          <Title sub={t("Two redesigns, same approach: find where people drop off, then fix that screen.", "Zwei Redesigns, gleicher Ansatz: herausfinden, wo Nutzer abspringen, und genau diesen Screen verbessern.")}>
-            {t("It has worked before", "Es hat schon funktioniert")}
-          </Title>
-          <Reveal className="mx-auto mt-12 grid max-w-[1040px] text-center md:mt-16 md:grid-cols-2">
-            {[
-              ["+15%", t("conversion rate, and 30% fewer bounces, on a German EdTech platform with 1M+ users", "Conversion-Rate und 30 % weniger Absprünge auf einer deutschen EdTech-Plattform mit über 1 Mio. Nutzern"), "/mtb"],
-              ["+30%", t("conversion rate after the redesign of a SaaS design agency’s website", "Conversion-Rate nach dem Redesign der Website einer SaaS-Designagentur"), "/sag"],
-            ].map(([n, text, href], i) => (
-              <div key={href} className={cn("px-4 py-8 md:px-12 md:py-2", i > 0 && "border-t border-foreground/15 md:border-l md:border-t-0")}>
-                <p className="font-display text-[clamp(72px,9vw,120px)] font-bold leading-none text-accent">{n}</p>
-                <p className="mx-auto mt-4 max-w-[380px] text-pretty font-sans text-lg leading-relaxed text-foreground/80">{text}</p>
-                <Link href={href} target="_blank" className="mt-4 inline-block py-1 font-sans text-base font-semibold text-foreground underline underline-offset-4 hover:text-accent">{t("See the case study", "Zur Fallstudie")}</Link>
-              </div>
-            ))}
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:mt-20 lg:grid-cols-3">
-            {quotes.map((r, i) => (
-              <Reveal key={r.name} delay={0.08 * i} className="h-full">
-                <figure className="r-card flex h-full flex-col border border-foreground/10 bg-card p-7 md:p-8">
-                  <span role="img" aria-label={t("5 out of 5 stars", "5 von 5 Sternen")} className="flex text-accent">
-                    {[0, 1, 2, 3, 4].map((s) => <Star key={s} className="size-4 fill-current" />)}
-                  </span>
-                  <blockquote lang="en" className="mt-4 font-sans text-base leading-relaxed text-foreground/85">“{r.quote}”</blockquote>
-                  <figcaption className="mt-auto pt-6 font-sans text-sm text-foreground/65">
-                    <span className="block text-base font-semibold text-foreground">{r.name}</span>{r.role.replace("🚀 ", "")}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+                ))}
+              </dl>
+              <Link href="/mtb" target="_blank" className="mt-6 inline-block py-1 font-sans font-semibold text-accent underline-offset-4 hover:underline">{t("Read the case study", "Zur Fallstudie")} <span aria-hidden>→</span></Link>
+            </Reveal>
           </div>
         </div>
-      </section>
+      </Sheet>
 
-      {/* Price */}
-      <section id="calculator" className="scroll-mt-0 bg-card py-20 md:py-28">
+      <Offer />
+      <OneDesigner />
+
+      <Sheet tone="paper">
         <div className="container-site">
-          <Title sub={t("Take the one that hurts most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}>
-            {t("Which result do you want first?", "Welches Ergebnis möchten Sie zuerst?")}
-          </Title>
-          <div className="mt-12 md:mt-16"><ModuleCalculator initial="onboarding" /></div>
-          <Reveal className="mt-16 md:mt-20">
-            <h3 className="t-h3 text-center text-foreground">{t("What happens after you book", "So geht es nach der Buchung weiter")}</h3>
-            <ol className="mx-auto mt-8 grid max-w-[1040px] gap-8 md:grid-cols-3">
-              {steps(t).map(([title, text], i) => (
-                <li key={title} className="text-center">
-                  <span className="mx-auto grid size-11 place-items-center rounded-full border border-accent font-display text-lg font-bold text-accent">{i + 1}</span>
-                  <p className="mt-4 font-display text-xl font-bold text-foreground">{title}</p>
-                  <p className="mx-auto mt-1 max-w-[280px] text-pretty font-sans text-base leading-relaxed text-foreground/75">{text}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+          <Head n="06" label={t("Lost revenue calculator", "Umsatzrechner")} title={t("What is a confusing product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("costing you every month?", "jeden Monat?")}>
+            {t("Enter your own numbers. The calculation uses a +15% lift, the result of my EdTech case study.", "Geben Sie Ihre Zahlen ein. Die Rechnung nutzt +15 % Conversion, das Ergebnis meiner EdTech-Fallstudie.")}
+          </Head>
+          <Reveal><LostRevenue /></Reveal>
         </div>
-      </section>
+      </Sheet>
 
-      {/* Guarantee */}
-      <section className="py-20 md:py-28">
+      <Sheet tone="dark" id="calculator">
         <div className="container-site">
-          <Reveal className="r-card mx-auto max-w-[1040px] bg-primary px-6 py-14 text-center text-primary-foreground md:px-16 md:py-20">
-            <h2 className="t-h2 text-balance md:text-[clamp(44px,4.6vw,64px)]">{t("On time, or your money back", "Pünktlich, oder Geld zurück")}</h2>
-            <p className="mx-auto mt-5 max-w-[660px] text-pretty font-sans text-lg leading-relaxed">
-              {t(
-                "If your screens aren’t delivered within the promised working days after your intake form is complete, you get a full refund. The risk of a delay is mine, not yours.",
-                "Wenn Ihre Screens nicht innerhalb der zugesagten Werktage nach vollständigem Formular geliefert werden, erhalten Sie den vollen Betrag zurück. Das Risiko einer Verspätung trage ich, nicht Sie."
-              )}
-            </p>
-            <PillButton href="#calculator" size="lg" tone="ink" className="mt-9">{t("Choose your result", "Ergebnis wählen")}</PillButton>
-          </Reveal>
+          <Head n="07" label={t("Choose your result", "Ergebnis wählen")} title={t("Which result", "Welches Ergebnis")} tone={t("do you want first?", "möchten Sie zuerst?")}>
+            {t("Take the one that hurts most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}
+          </Head>
+          <ModuleCalculator initial="onboarding" />
         </div>
-      </section>
+      </Sheet>
 
-      {/* FAQ: centered column, left-aligned text */}
-      <section className="bg-card py-20 md:py-28">
+      <Process />
+      <WhyMe />
+
+      <Sheet tone="dark">
+        <Feedback />
+      </Sheet>
+
+      {/* Questions, then the form for visitors who can't decide */}
+      <Sheet tone="paper" className="md:pb-32">
         <div className="container-site">
-          <Title>{t("Questions before you book", "Fragen vor der Buchung")}</Title>
-          <div className="mx-auto mt-12 max-w-[820px] border-t border-foreground/15">
+          <Head n="11" label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("before you book.", "vor der Buchung.")} />
+          <div className="mx-auto max-w-[860px] border-t border-foreground/15">
             {faq(t).map(([q, a]) => (
               <details key={q} className="group border-b border-foreground/15">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold text-foreground md:text-xl [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-medium text-foreground md:text-xl [&::-webkit-details-marker]:hidden">
                   {q}
-                  <span aria-hidden className="text-2xl text-accent transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full text-2xl font-light transition-[rotate,background-color] inset-ring inset-ring-foreground/20 group-open:rotate-45 group-open:bg-primary">+</span>
                 </summary>
-                <p className="t-body pb-6 pr-10">{a}</p>
+                <p className="t-body pb-6 pr-14">{a}</p>
               </details>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className="py-24 md:py-32">
-        <div className="container-site">
-          <Title sub={t("Fixed price from €690. New screens in 5–7 working days. On time, or your money back.", "Festpreis ab 690 €. Neue Screens in 5–7 Werktagen. Pünktlich, oder Geld zurück.")}>
-            {t("Fix the screen that costs you customers", "Verbessern Sie den Screen, der Sie Kunden kostet")}
-          </Title>
-          <Cta />
+          <div id="ask" className="mt-24 grid scroll-mt-8 items-start gap-10 border-t border-foreground/15 pt-20 md:mt-32 md:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <Reveal className="lg:sticky lg:top-12">
+              <h2 className="t-h2 text-balance text-[clamp(36px,5vw,70px)] font-medium leading-[1.06] tracking-[-0.035em]">{t("Where is your product", "Wo verliert Ihr Produkt")} <span className="text-foreground/50">{t("losing customers?", "Kunden?")}</span></h2>
+              <p className="mt-6 max-w-[480px] text-pretty font-sans text-lg leading-relaxed text-foreground/70">{t("Not sure which result you need? Send me your link. I look at your product and tell you which one I would fix first. Free, by email, no call.", "Nicht sicher, welches Ergebnis Sie brauchen? Schicken Sie mir Ihren Link. Ich sehe mir Ihr Produkt an und sage Ihnen, womit ich anfangen würde. Kostenlos, per E-Mail, ohne Call.")}</p>
+              <p className="mt-6 flex items-center gap-3 font-sans text-foreground/70"><span aria-hidden className="size-2.5 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />{t("Reply within 24 hours, Mon–Fri, Stuttgart time", "Antwort innerhalb von 24 Stunden, Mo–Fr")}</p>
+              <div className="mt-9 flex items-center gap-4 border-t border-foreground/15 pt-7">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={aboutImage} alt="" loading="lazy" className="size-16 shrink-0 rounded-full object-cover object-top" />
+                <p className="font-sans text-foreground/70"><span className="block font-display text-lg font-semibold text-foreground">Malik Ali</span>{t("Senior Product Designer, MSc UX Design", "Senior Product Designer, M.Sc. UX Design")}</p>
+              </div>
+              <p className="mt-9 font-sans text-foreground/70">{t("Already know what you need?", "Sie wissen schon, was Sie brauchen?")}</p>
+              <PillButton href="#calculator" size="lg" className="mt-3">{t("Choose your result", "Ergebnis wählen")}</PillButton>
+            </Reveal>
+            <Reveal delay={0.08}><LinkForm /></Reveal>
+          </div>
         </div>
-      </section>
+      </Sheet>
     </>
   );
 }
