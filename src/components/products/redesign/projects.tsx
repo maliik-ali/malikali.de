@@ -5,8 +5,8 @@ import { motion } from "motion/react";
 import { Link, useT } from "@/components/site/lang";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
-import { cn } from "@/lib/utils";
-import { BeforeAfterSlider, OldBiddingPage, OldLearningPage, OldStudyTools } from "./before-after-slider";
+import { cn, framer } from "@/lib/utils";
+import { BeforeAfterSlider } from "./before-after-slider";
 import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
@@ -14,22 +14,25 @@ type Tr = ReturnType<typeof useT>;
 
 /**
  * Three projects. Facts and figures come from the case study pages (/mtb, /b2b, /aip); change both together.
- * Only the EdTech platform was a redesign. The other two were built from scratch, so they are never called
- * "before" and "after": their left side is the old way people solved the problem, their right side is the product.
+ * Only the EdTech platform was a redesign. The other two were built from scratch, so they have no
+ * "before" and no slider, only the real screen.
  */
 const projects = (t: Tr) => {
-  const redesign = { labels: [t("Before", "Vorher"), t("After", "Nachher")] as [string, string], lists: [t("Before", "Vorher"), t("After the Redesign", "Nach dem Redesign")] };
-  const fromScratch = { labels: [t("The Old Way", "Bisher"), t("The Product", "Das Produkt")] as [string, string], lists: [t("The Problem", "Das Problem"), t("What I Designed", "Was ich gestaltet habe")] };
+  const redesign = [t("Before", "Vorher"), t("After the Redesign", "Nach dem Redesign")];
+  const fromScratch = [t("The Problem", "Das Problem"), t("What I Designed", "Was ich gestaltet habe")];
   return [
     {
-      ...redesign,
+      lists: redesign,
       slug: "mtb",
       tab: t("EdTech Platform", "EdTech-Plattform"),
       client: t("EdTech Platform · 1M+ Users", "EdTech-Plattform · über 1 Mio. Nutzer"),
       title: t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen"),
       insight: t("The content was never the problem. The presentation was.", "Der Inhalt war nie das Problem. Die Darstellung war es."),
-      sketch: <OldLearningPage />,
-      image: "p6u39FZ2xCRqPa71L2UsjzDprU.png",
+      before: {
+        image: "/images/mathebibel-before.webp",
+        alt: t("Old home screen of the EdTech platform: long lists of text links under four topics", "Alte Startseite der EdTech-Plattform: lange Listen mit Textlinks unter vier Themen"),
+      },
+      image: "/images/mathebibel-after.webp",
       alt: t("Redesigned home screen of the EdTech platform: clear headline, two buttons and four topic cards", "Neu gestaltete Startseite der EdTech-Plattform: klare Überschrift, zwei Buttons und vier Themenkarten"),
       bad: [
         t("Users left within the first few minutes", "Nutzer gingen nach wenigen Minuten"),
@@ -50,14 +53,13 @@ const projects = (t: Tr) => {
       ],
     },
     {
-      ...fromScratch,
+      lists: fromScratch,
       slug: "b2b",
       tab: t("SaaS Platform", "SaaS-Plattform"),
       client: t("SaaS Platform · From Scratch", "SaaS-Plattform · von Grund auf"),
       title: t("From Open Bidding to Guided Projects", "Von offenen Geboten zu geführten Projekten"),
       insight: t("Homeowners needed guidance first, not more offers.", "Hausbesitzer brauchten zuerst Führung, nicht mehr Angebote."),
-      sketch: <OldBiddingPage />,
-      image: "HbPqhrRP4TNDNVfXcEwwItfpJrc.png",
+      image: framer("HbPqhrRP4TNDNVfXcEwwItfpJrc.png"),
       alt: t("Screens of the home renovation platform: a clear project list and a structured view of one offer", "Screens der Renovierungsplattform: eine klare Projektliste und die strukturierte Ansicht eines Angebots"),
       bad: [
         t("Vague project requirements", "Unklare Projektanforderungen"),
@@ -78,14 +80,13 @@ const projects = (t: Tr) => {
       ],
     },
     {
-      ...fromScratch,
+      lists: fromScratch,
       slug: "aip",
       tab: t("AI Platform", "KI-Plattform"),
       client: t("AI Platform · From Scratch", "KI-Plattform · von Grund auf"),
       title: t("From Scattered Study Tools to One Clear Path", "Von vielen Lern-Tools zu einem klaren Weg"),
       insight: t("Students didn’t need more features. They needed structure.", "Schüler brauchten nicht mehr Funktionen, sondern Struktur."),
-      sketch: <OldStudyTools />,
-      image: "Z4nsFLS7NI8D0UCs96LcRb9djeo.png",
+      image: framer("Z4nsFLS7NI8D0UCs96LcRb9djeo.png"),
       alt: t("Screens of the AI learning platform: dashboard with tools and sessions, onboarding question and plan choice", "Screens der KI-Lernplattform: Dashboard mit Tools und Sitzungen, Onboarding-Frage und Tarifauswahl"),
       bad: [
         t("Notes, flashcards and tutors in separate tools", "Notizen, Karteikarten und Nachhilfe in getrennten Tools"),
@@ -159,7 +160,12 @@ export function Projects() {
                 inert={open !== i}
                 className={cn("col-start-1 row-start-1 grid min-w-0 content-start gap-3.5 transition-[opacity,translate] duration-500 lg:grid-cols-[7fr_5fr]", open === i ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0")}
               >
-                <BeforeAfterSlider before={p.sketch} after={p.image} alt={p.alt} labels={p.labels} />
+                {p.before ? (
+                  <BeforeAfterSlider before={p.before.image} beforeAlt={p.before.alt} after={p.image} afterAlt={p.alt} />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.image} alt={p.alt} width={1600} height={900} loading="lazy" className="r-card aspect-video w-full object-cover object-top" />
+                )}
                 <article className="r-card flex flex-col bg-ink p-7 text-white md:p-10">
                   <p className="t-label flex flex-wrap gap-x-4 gap-y-1 text-white/60"><span className="text-primary">0{i + 1} / 0{all.length}</span>{p.client}</p>
                   <h3 className="t-h3 mb-10 mt-5 text-balance">{p.title}</h3>
