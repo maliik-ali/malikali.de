@@ -25,7 +25,7 @@ export async function Offer() {
     [t("One Revision Round Is Always Included.", "Eine Korrekturrunde ist immer dabei."), t("Tell me what doesn’t feel right and I revise it before your developers start.", "Sagen Sie mir, was nicht passt, und ich überarbeite es, bevor Ihre Entwickler starten.")],
   ];
   return (
-    <Sheet tone="paper" id="included" className="scroll-mt-0">
+    <Sheet tone="dark" id="included" className="scroll-mt-0">
       <div className="container-site">
         <Head label={t("What You Get", "Das bekommen Sie")} title={t("Everything You Need to Convert More Users.", "Alles, was Sie für mehr zahlende Nutzer brauchen.")} tone={t("One Fixed Price.", "Ein Festpreis.")}>
           {t("Every part removes one thing that usually stops a redesign from paying off: guesswork, delays, developer friction and risk.", "Jeder Teil beseitigt etwas, woran Redesigns oft scheitern: Rätselraten, Verzögerungen, Reibung mit Entwicklern und Risiko.")}
@@ -35,7 +35,7 @@ export async function Offer() {
           {tiles.map(({ icon: Icon, title, text, look }, i) => (
             <li key={title} className={cn(i === 0 ? "md:col-span-6 lg:col-span-5" : i === 1 ? "md:col-span-6 lg:col-span-7" : "md:col-span-2 lg:col-span-4")}>
               <Reveal delay={0.06 * (i % 3)} className="h-full">
-                <div className={cn("r-card relative flex h-full flex-col p-7", look ? "min-h-[280px] lg:min-h-[330px]" : "min-h-[240px] border border-foreground/10 bg-card", look === "dark" && "bg-ink text-white", look === "lime" && "bg-primary text-ink")}>
+                <div className={cn("r-card relative flex h-full flex-col p-7", look ? "min-h-[280px] lg:min-h-[330px]" : "min-h-[240px] border border-foreground/10 bg-card", look === "dark" && "bg-[#1b1b1b] text-white", look === "lime" && "bg-primary text-ink")}>
                   <span aria-hidden className="absolute right-7 top-7 font-display text-xs font-medium tracking-[0.16em] opacity-50">0{i + 1}</span>
                   <span aria-hidden className={cn("mb-auto grid size-12 place-items-center rounded-full", look === "lime" ? "bg-ink text-primary" : look === "dark" ? "inset-ring inset-ring-white/20" : "inset-ring inset-ring-foreground/15")}><Icon className="size-5" strokeWidth={1.8} /></span>
                   <h3 className={cn("mt-9 text-balance", look ? "t-h3 max-w-[18ch]" : "t-h4")}>{title}</h3>
@@ -48,7 +48,7 @@ export async function Offer() {
 
         <div className="mt-3.5 grid gap-3.5 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal className="h-full">
-            <div className="r-card h-full bg-ink p-6 text-white md:p-10">
+            <div className="r-card h-full bg-[#1b1b1b] p-6 text-white md:p-10">
               <h3 className="t-h3 border-b border-dashed border-white/25 pb-5">{t("All 4 Results, With Their Prices", "Alle 4 Ergebnisse mit Preisen")}</h3>
               <ul>
                 {modules(t).map((m) => (
@@ -109,7 +109,7 @@ function Seal({ text, label }: { text: string; label: string }) {
           <textPath href="#seal-path" textLength="386" lengthAdjust="spacing">{text}</textPath>
         </text>
       </svg>
-      <div className="absolute inset-[20%] flex flex-col items-center justify-center rounded-full bg-ink">
+      <div className="absolute inset-[20%] flex flex-col items-center justify-center rounded-full bg-[#1b1b1b]">
         <span className="t-h3 text-primary">100%</span>
         <span className="mt-1.5 font-display text-xs uppercase tracking-[0.16em] text-white">{label}</span>
       </div>

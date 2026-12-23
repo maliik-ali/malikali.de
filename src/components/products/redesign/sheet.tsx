@@ -3,16 +3,17 @@ import { cn } from "@/lib/utils";
 
 /**
  * Section with big round top corners that slides over the one before it.
- * The tone is fixed, so the page alternates dark and light (white or off-white) in both site themes.
+ * Only three backgrounds: black, white and light grey. The tone is fixed, so dark and light take turns in both site themes.
  */
-export function Sheet({ tone, id, className, children }: { tone: "dark" | "white" | "paper"; id?: string; className?: string; children: React.ReactNode }) {
+export function Sheet({ tone, id, className, children }: { tone: "dark" | "white" | "grey"; id?: string; className?: string; children: React.ReactNode }) {
   return (
     <section
       id={id}
       data-theme={tone === "dark" ? "dark" : "light"}
       className={cn(
         "relative -mt-8 rounded-t-[32px] bg-background pb-28 pt-20 text-foreground md:-mt-12 md:rounded-t-[48px] md:pb-44 md:pt-32",
-        tone === "paper" && "paper",
+        tone === "grey" && "paper",
+        tone === "white" && "plain",
         className
       )}
     >

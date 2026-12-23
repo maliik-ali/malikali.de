@@ -2,6 +2,7 @@ import { CreditCard, Crown, Package, Sparkles, UserRound, X } from "lucide-react
 import { Reveal } from "@/components/site/reveal";
 import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
+import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
 /** The two goals clients come with, in the words of a founder who sees the symptoms. */
@@ -33,24 +34,24 @@ export async function Problems() {
     <Sheet tone="white">
       <div className="container-site">
         <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS Works.", "Ihre SaaS funktioniert.")} tone={t("It Just Doesn’t Convert.", "Sie verkauft nur nicht.")}>
-          {t("Look at the signs. If you nod twice, your screens are losing you money.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld.")}
+          {t("Look at the signs. If you nod twice, your screens are losing you money. Visitors leave, trials go quiet and customers cancel.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld. Besucher gehen, Tests schlafen ein und Kunden kündigen.")}
         </Head>
         <div className="grid gap-3.5 md:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p.title} delay={0.08 * i} className="h-full">
-              <article className="r-card flex h-full flex-col bg-[#f1f3ef] p-3 md:p-4">
+              <article className="r-card flex h-full flex-col bg-card p-3 md:p-4">
                 {p.flow}
                 <div className="flex flex-1 flex-col px-3 pb-3 pt-7 md:px-6 md:pb-6 md:pt-9">
                   <h3 className="t-h3">{p.title}</h3>
                   <ul className="mb-9 mt-6 grid gap-4 font-sans text-base leading-relaxed text-foreground/80">
                     {p.signs.map((s) => (
                       <li key={s} className="flex gap-3.5">
-                        <span aria-hidden className="mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground/12"><X className="size-3" strokeWidth={3} /></span>
+                        <Mark />
                         {s}
                       </li>
                     ))}
                   </ul>
-                  <p className="r-inner mt-auto bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink">{p.fix}</p>
+                  <p className="r-inner mt-auto flex gap-3.5 bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink"><Mark solid />{p.fix}</p>
                 </div>
               </article>
             </Reveal>

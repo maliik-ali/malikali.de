@@ -72,6 +72,9 @@
   --card: #ffffff;
 }
 
+/* White section whose cards use the same light grey as the .paper background */
+[data-theme="light"].plain { --card: #f3f5f2; }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -185,6 +188,16 @@
 
   /* Shows only a thin ring along the edge of the element */
   .border-ring-mask { padding: 1.5px; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+  /* Magic UI "Line Shadow Text": a striped copy of the text behind it, with moving stripes. Needs data-text. */
+  .line-shadow { position: relative; isolation: isolate; }
+  .line-shadow::after {
+    content: attr(data-text) / ""; position: absolute; z-index: -1; left: 0.045em; top: 0.045em; white-space: nowrap;
+    background: linear-gradient(45deg, transparent 45%, currentColor 45%, currentColor 55%, transparent 0) 0 0 / 0.06em 0.06em;
+    background-clip: text; -webkit-text-fill-color: transparent;
+    animation: line-shadow 15s linear infinite;
+  }
+  @keyframes line-shadow { to { background-position: 100% -100%; } }
 
   /* Lime glow blobs ("Linear Effect" in Framer) */
   .glow { position: absolute; border-radius: 9999px; background: var(--primary); filter: blur(120px); opacity: var(--glow-opacity); pointer-events: none; }
