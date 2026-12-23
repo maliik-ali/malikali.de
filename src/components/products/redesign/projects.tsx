@@ -17,7 +17,8 @@ const projects = (t: Tr) => [
   {
     slug: "mtb",
     tab: t("EdTech Platform", "EdTech-Plattform"),
-    title: t("EdTech Platform With 1M+ Users", "EdTech-Plattform mit über 1 Mio. Nutzern"),
+    client: t("EdTech Platform · 1M+ Users", "EdTech-Plattform · über 1 Mio. Nutzer"),
+    title: t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen"),
     insight: t("The content was never the problem. The presentation was.", "Der Inhalt war nie das Problem. Die Darstellung war es."),
     sketch: <OldLearningPage />,
     image: "p6u39FZ2xCRqPa71L2UsjzDprU.png",
@@ -43,7 +44,8 @@ const projects = (t: Tr) => [
   {
     slug: "sag",
     tab: t("SaaS Agency", "SaaS-Agentur"),
-    title: t("SaaS Design Agency Website", "Website einer SaaS-Designagentur"),
+    client: t("SaaS Design Agency · Website", "SaaS-Designagentur · Website"),
+    title: t("From Pretty Pages to More Inquiries", "Von schönen Seiten zu mehr Anfragen"),
     insight: t("The site looked good. Visitors just didn’t know what to do next.", "Die Seite sah gut aus. Besucher wussten nur nicht, was sie tun sollten."),
     sketch: <OldAgencyPage />,
     image: "1CjzmLVcFkv3x4SWN4YOOorkHJM.png",
@@ -69,7 +71,8 @@ const projects = (t: Tr) => [
   {
     slug: "b2b",
     tab: t("B2B Platform", "B2B-Plattform"),
-    title: t("B2B Home Renovation Platform", "B2B-Plattform für Hausrenovierung"),
+    client: t("B2B Platform · Home Renovation", "B2B-Plattform · Hausrenovierung"),
+    title: t("From Open Bidding to Guided Projects", "Von offenen Geboten zu geführten Projekten"),
     insight: t("Homeowners needed guidance first, not more offers.", "Hausbesitzer brauchten zuerst Führung, nicht mehr Angebote."),
     sketch: <OldBiddingPage />,
     image: "HbPqhrRP4TNDNVfXcEwwItfpJrc.png",
@@ -111,7 +114,7 @@ export function Projects() {
   return (
     <Sheet tone="grey" id="projects">
       <div className="container-site">
-        <Head label={t("Before & After", "Vorher & nachher")} title={t("Three Products.", "Drei Produkte.")} tone={t("Before and After.", "Vorher und nachher.")}>
+        <Head label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
           {t("Pick a project and drag the slider to see what the redesign changed.", "Wählen Sie ein Projekt und ziehen Sie den Regler, um zu sehen, was das Redesign verändert hat.")}
         </Head>
         <Reveal>
@@ -147,7 +150,7 @@ export function Projects() {
               >
                 <BeforeAfterSlider before={p.sketch} after={p.image} alt={p.alt} />
                 <article className="r-card flex flex-col bg-ink p-7 text-white md:p-10">
-                  <p className="t-label text-white/70">{t("Case Study", "Fallstudie")}</p>
+                  <p className="t-label flex flex-wrap gap-x-4 gap-y-1 text-white/60"><span className="text-primary">0{i + 1} / 0{all.length}</span>{p.client}</p>
                   <h3 className="t-h3 mb-10 mt-5 text-balance">{p.title}</h3>
                   <div className="mt-auto border-t border-white/15 pt-6">
                     <p className="t-h4 text-pretty text-white/85">{p.insight}</p>
