@@ -6,96 +6,107 @@ import { Link, useT } from "@/components/site/lang";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
-import { BeforeAfterSlider, OldAgencyPage, OldBiddingPage, OldLearningPage } from "./before-after-slider";
+import { BeforeAfterSlider, OldBiddingPage, OldLearningPage, OldStudyTools } from "./before-after-slider";
 import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
 type Tr = ReturnType<typeof useT>;
 
-/** Three projects as before/after. Facts and figures come from the case study pages (/b2b, /sag, /mtb); change both together. */
-const projects = (t: Tr) => [
-  {
-    slug: "mtb",
-    tab: t("EdTech Platform", "EdTech-Plattform"),
-    client: t("EdTech Platform · 1M+ Users", "EdTech-Plattform · über 1 Mio. Nutzer"),
-    title: t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen"),
-    insight: t("The content was never the problem. The presentation was.", "Der Inhalt war nie das Problem. Die Darstellung war es."),
-    sketch: <OldLearningPage />,
-    image: "p6u39FZ2xCRqPa71L2UsjzDprU.png",
-    alt: t("Redesigned home screen of the EdTech platform: clear headline, two buttons and four topic cards", "Neu gestaltete Startseite der EdTech-Plattform: klare Überschrift, zwei Buttons und vier Themenkarten"),
-    before: [
-      t("Users left within the first few minutes", "Nutzer gingen nach wenigen Minuten"),
-      t("Complex content was hard to read", "Komplexe Inhalte waren schwer zu lesen"),
-      t("Ads and popups hurt focus and trust", "Werbung und Popups störten Fokus und Vertrauen"),
-      t("Navigation made content hard to find", "Inhalte waren schwer zu finden"),
-    ],
-    after: [
-      t("Readability-first layout with clear hierarchy", "Gut lesbares Layout mit klarer Hierarchie"),
-      t("Clear categories and simpler navigation", "Klare Kategorien und einfachere Navigation"),
-      t("Popups removed, ads reduced, calm reading", "Popups entfernt, weniger Werbung, ruhiges Lesen"),
-      t("Ad-free ebooks as a new way to earn", "Werbefreie E-Books als neue Einnahmequelle"),
-    ],
-    results: [
-      ["+15%", t("Conversion rate", "Conversion-Rate")],
-      ["−30%", t("Bounce rate", "Absprungrate")],
-      ["90%", t("Positive usability feedback", "Positives Usability-Feedback")],
-    ],
-  },
-  {
-    slug: "sag",
-    tab: t("SaaS Agency", "SaaS-Agentur"),
-    client: t("SaaS Design Agency · Website", "SaaS-Designagentur · Website"),
-    title: t("From Pretty Pages to More Inquiries", "Von schönen Seiten zu mehr Anfragen"),
-    insight: t("The site looked good. Visitors just didn’t know what to do next.", "Die Seite sah gut aus. Besucher wussten nur nicht, was sie tun sollten."),
-    sketch: <OldAgencyPage />,
-    image: "1CjzmLVcFkv3x4SWN4YOOorkHJM.png",
-    alt: t("Redesigned agency website: one clear headline, two buttons and client logos", "Neu gestaltete Agentur-Website: eine klare Überschrift, zwei Buttons und Kundenlogos"),
-    before: [
-      t("Steady traffic, but few inquiries", "Stabile Besucherzahlen, aber wenige Anfragen"),
-      t("Unclear navigation between services and portfolio", "Unklare Navigation zwischen Leistungen und Portfolio"),
-      t("Weak or missing call-to-actions", "Schwache oder fehlende Call-to-Actions"),
-      t("Inconsistent branding weakened trust", "Uneinheitliches Branding schwächte das Vertrauen"),
-    ],
-    after: [
-      t("Clear path from landing to trust to action", "Klarer Weg vom Einstieg über Vertrauen zur Anfrage"),
-      t("Services and work are easy to explore", "Leistungen und Projekte leicht zu finden"),
-      t("Clear buttons where visitors decide", "Klare Buttons dort, wo Besucher entscheiden"),
-      t("One consistent, trustworthy brand", "Ein einheitlicher, vertrauenswürdiger Auftritt"),
-    ],
-    results: [
-      ["+30%", t("Conversion rate", "Conversion-Rate")],
-      ["95%", t("Client satisfaction", "Kundenzufriedenheit")],
-      ["100%", t("Responsive design", "Responsive Design")],
-    ],
-  },
-  {
-    slug: "b2b",
-    tab: t("B2B Platform", "B2B-Plattform"),
-    client: t("B2B Platform · Home Renovation", "B2B-Plattform · Hausrenovierung"),
-    title: t("From Open Bidding to Guided Projects", "Von offenen Geboten zu geführten Projekten"),
-    insight: t("Homeowners needed guidance first, not more offers.", "Hausbesitzer brauchten zuerst Führung, nicht mehr Angebote."),
-    sketch: <OldBiddingPage />,
-    image: "HbPqhrRP4TNDNVfXcEwwItfpJrc.png",
-    alt: t("Home Gig screens: a clear project list and a structured view of one offer", "Home-Gig-Screens: eine klare Projektliste und die strukturierte Ansicht eines Angebots"),
-    before: [
-      t("Vague project requirements", "Unklare Projektanforderungen"),
-      t("Price expectations that didn’t match", "Preisvorstellungen, die nicht zusammenpassten"),
-      t("Chaotic messages between both sides", "Chaotische Nachrichten zwischen beiden Seiten"),
-      t("Poor matches and low trust", "Schlechte Treffer und wenig Vertrauen"),
-    ],
-    after: [
-      t("Guided project creation, step by step", "Geführte Projekterstellung, Schritt für Schritt"),
-      t("Controlled bidding without spam", "Kontrollierte Angebote ohne Spam"),
-      t("Fair lead distribution for providers", "Faire Verteilung der Anfragen"),
-      t("One design system across 100+ screens", "Ein Design-System für über 100 Screens"),
-    ],
-    results: [
-      ["+62%", t("Conversion rate", "Conversion-Rate")],
-      ["85%", t("Service providers satisfied", "Zufriedene Dienstleister")],
-      ["100+", t("Screens in one system", "Screens in einem System")],
-    ],
-  },
-];
+/**
+ * Three projects. Facts and figures come from the case study pages (/mtb, /b2b, /aip); change both together.
+ * Only the EdTech platform was a redesign. The other two were built from scratch, so they are never called
+ * "before" and "after": their left side is the old way people solved the problem, their right side is the product.
+ */
+const projects = (t: Tr) => {
+  const redesign = { labels: [t("Before", "Vorher"), t("After", "Nachher")] as [string, string], lists: [t("Before", "Vorher"), t("After the Redesign", "Nach dem Redesign")] };
+  const fromScratch = { labels: [t("The Old Way", "Bisher"), t("The Product", "Das Produkt")] as [string, string], lists: [t("The Problem", "Das Problem"), t("What I Designed", "Was ich gestaltet habe")] };
+  return [
+    {
+      ...redesign,
+      slug: "mtb",
+      tab: t("EdTech Platform", "EdTech-Plattform"),
+      client: t("EdTech Platform · 1M+ Users", "EdTech-Plattform · über 1 Mio. Nutzer"),
+      title: t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen"),
+      insight: t("The content was never the problem. The presentation was.", "Der Inhalt war nie das Problem. Die Darstellung war es."),
+      sketch: <OldLearningPage />,
+      image: "p6u39FZ2xCRqPa71L2UsjzDprU.png",
+      alt: t("Redesigned home screen of the EdTech platform: clear headline, two buttons and four topic cards", "Neu gestaltete Startseite der EdTech-Plattform: klare Überschrift, zwei Buttons und vier Themenkarten"),
+      bad: [
+        t("Users left within the first few minutes", "Nutzer gingen nach wenigen Minuten"),
+        t("Complex content was hard to read", "Komplexe Inhalte waren schwer zu lesen"),
+        t("Ads and popups hurt focus and trust", "Werbung und Popups störten Fokus und Vertrauen"),
+        t("Navigation made content hard to find", "Inhalte waren schwer zu finden"),
+      ],
+      good: [
+        t("Readability-first layout with clear hierarchy", "Gut lesbares Layout mit klarer Hierarchie"),
+        t("Clear categories and simpler navigation", "Klare Kategorien und einfachere Navigation"),
+        t("Popups removed, ads reduced, calm reading", "Popups entfernt, weniger Werbung, ruhiges Lesen"),
+        t("Ad-free ebooks as a new way to earn", "Werbefreie E-Books als neue Einnahmequelle"),
+      ],
+      results: [
+        ["+15%", t("Conversion rate", "Conversion-Rate")],
+        ["−30%", t("Bounce rate", "Absprungrate")],
+        ["90%", t("Positive usability feedback", "Positives Usability-Feedback")],
+      ],
+    },
+    {
+      ...fromScratch,
+      slug: "b2b",
+      tab: t("SaaS Platform", "SaaS-Plattform"),
+      client: t("SaaS Platform · From Scratch", "SaaS-Plattform · von Grund auf"),
+      title: t("From Open Bidding to Guided Projects", "Von offenen Geboten zu geführten Projekten"),
+      insight: t("Homeowners needed guidance first, not more offers.", "Hausbesitzer brauchten zuerst Führung, nicht mehr Angebote."),
+      sketch: <OldBiddingPage />,
+      image: "HbPqhrRP4TNDNVfXcEwwItfpJrc.png",
+      alt: t("Screens of the home renovation platform: a clear project list and a structured view of one offer", "Screens der Renovierungsplattform: eine klare Projektliste und die strukturierte Ansicht eines Angebots"),
+      bad: [
+        t("Vague project requirements", "Unklare Projektanforderungen"),
+        t("Price expectations that didn’t match", "Preisvorstellungen, die nicht zusammenpassten"),
+        t("Chaotic messages between both sides", "Chaotische Nachrichten zwischen beiden Seiten"),
+        t("Poor matches and low trust", "Schlechte Treffer und wenig Vertrauen"),
+      ],
+      good: [
+        t("Guided steps from sign-up to first project", "Geführte Schritte bis zum ersten Projekt"),
+        t("Controlled bidding without spam", "Kontrollierte Angebote ohne Spam"),
+        t("Fair lead distribution for providers", "Faire Verteilung der Anfragen"),
+        t("One design system across 100+ screens", "Ein Design-System für über 100 Screens"),
+      ],
+      results: [
+        ["+62%", t("Conversion rate", "Conversion-Rate")],
+        ["85%", t("Service providers satisfied", "Zufriedene Dienstleister")],
+        ["100+", t("Screens in one system", "Screens in einem System")],
+      ],
+    },
+    {
+      ...fromScratch,
+      slug: "aip",
+      tab: t("AI Platform", "KI-Plattform"),
+      client: t("AI Platform · From Scratch", "KI-Plattform · von Grund auf"),
+      title: t("From Scattered Study Tools to One Clear Path", "Von vielen Lern-Tools zu einem klaren Weg"),
+      insight: t("Students didn’t need more features. They needed structure.", "Schüler brauchten nicht mehr Funktionen, sondern Struktur."),
+      sketch: <OldStudyTools />,
+      image: "Z4nsFLS7NI8D0UCs96LcRb9djeo.png",
+      alt: t("Screens of the AI learning platform: dashboard with tools and sessions, onboarding question and plan choice", "Screens der KI-Lernplattform: Dashboard mit Tools und Sitzungen, Onboarding-Frage und Tarifauswahl"),
+      bad: [
+        t("Notes, flashcards and tutors in separate tools", "Notizen, Karteikarten und Nachhilfe in getrennten Tools"),
+        t("Too many options made users drop off", "Zu viele Optionen ließen Nutzer abspringen"),
+        t("Learning took too much time", "Lernen kostete zu viel Zeit"),
+        t("Hard to stay consistent", "Schwer, dranzubleiben"),
+      ],
+      good: [
+        t("Onboarding into a personal learning path", "Onboarding in einen persönlichen Lernweg"),
+        t("Simple flows for flashcards and test prep", "Einfache Abläufe für Karteikarten und Prüfungen"),
+        t("Free trial and plan choice in the product", "Testphase und Tarifauswahl direkt im Produkt"),
+        t("One design system for web and mobile", "Ein Design-System für Web und Mobile"),
+      ],
+      results: [
+        ["5K+", t("Users within 90 days of launch", "Nutzer in den ersten 90 Tagen")],
+        ["1M+", t("App downloads", "App-Downloads")],
+        ["85%", t("Students satisfied", "Zufriedene Schüler")],
+      ],
+    },
+  ];
+};
 
 export function Projects() {
   const t = useT();
@@ -115,7 +126,7 @@ export function Projects() {
     <Sheet tone="grey" id="projects">
       <div className="container-site">
         <Head label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
-          {t("See how I helped three companies turn more visitors into customers. Drag the slider to compare.", "Sehen Sie, wie ich drei Unternehmen geholfen habe, mehr Besucher zu Kunden zu machen. Ziehen Sie den Regler zum Vergleichen.")}
+          {t("See how I helped good products finally look as good as they are.", "Sehen Sie, wie gute Produkte endlich so gut aussehen, wie sie sind.")}
         </Head>
         <Reveal>
           <div role="tablist" aria-label={t("Projects", "Projekte")} onKeyDown={onKey} className="mx-auto flex max-w-[640px] rounded-full border border-foreground/10 bg-card p-1">
@@ -148,7 +159,7 @@ export function Projects() {
                 inert={open !== i}
                 className={cn("col-start-1 row-start-1 grid min-w-0 content-start gap-3.5 transition-[opacity,translate] duration-500 lg:grid-cols-[7fr_5fr]", open === i ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0")}
               >
-                <BeforeAfterSlider before={p.sketch} after={p.image} alt={p.alt} />
+                <BeforeAfterSlider before={p.sketch} after={p.image} alt={p.alt} labels={p.labels} />
                 <article className="r-card flex flex-col bg-ink p-7 text-white md:p-10">
                   <p className="t-label flex flex-wrap gap-x-4 gap-y-1 text-white/60"><span className="text-primary">0{i + 1} / 0{all.length}</span>{p.client}</p>
                   <h3 className="t-h3 mb-10 mt-5 text-balance">{p.title}</h3>
@@ -158,8 +169,8 @@ export function Projects() {
                   </div>
                 </article>
                 <div className="r-card grid gap-9 bg-card p-7 sm:grid-cols-2 sm:gap-7 md:p-10">
-                  <List title={t("Before", "Vorher")} items={p.before} />
-                  <List title={t("After the Redesign", "Nach dem Redesign")} items={p.after} good />
+                  <List title={p.lists[0]} items={p.bad} />
+                  <List title={p.lists[1]} items={p.good} good />
                 </div>
                 <dl className="grid grid-cols-2 gap-3.5">
                   {p.results.map(([n, text], k) => (
@@ -172,7 +183,7 @@ export function Projects() {
               </div>
             ))}
           </div>
-          <p className="mt-5 text-center font-sans text-sm text-foreground/65">{t("The old versions are simple sketches. The new ones are the real designs.", "Die alten Versionen sind einfache Skizzen. Die neuen sind die echten Designs.")}</p>
+          <p className="mt-5 text-center font-sans text-sm text-foreground/65">{t("Left: a simple sketch. Right: the real design.", "Links: eine einfache Skizze. Rechts: das echte Design.")}</p>
         </Reveal>
       </div>
     </Sheet>

@@ -42,30 +42,6 @@ export function OldLearningPage() {
   );
 }
 
-/** Good looking, but no clear next step: big picture, many equal links, no button. */
-export function OldAgencyPage() {
-  return (
-    <div className="absolute inset-0 bg-[#8d8d8d]">
-      <div className="absolute inset-x-[12%] bottom-0 top-[10%] flex flex-col gap-[4%] bg-[#dcdcdc] p-[2.5%]">
-        <div className="flex h-[5%] items-center gap-[2.5%]">
-          <span className="h-full w-[11%] bg-[#8a8a8a]" />
-          {["9%", "7%", "10%", "8%", "9%", "7%", "10%"].map((w, i) => <Line key={i} w={w} />)}
-        </div>
-        <div className="relative h-[42%] bg-[#a5a5a5]">
-          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-0 size-full text-[#949494]" fill="currentColor"><path d="M0 40 28 12l18 17 16-13 38 24z" /></svg>
-          <span className="absolute left-[6%] top-[38%] h-[9%] w-[38%] bg-[#6b6b6b]" />
-          <span className="absolute left-[6%] top-[54%] h-[9%] w-[27%] bg-[#6b6b6b]" />
-        </div>
-        <div className="grid flex-1 grid-cols-4 gap-[2.5%]">
-          {["80%", "55%", "90%", "65%", "70%", "85%", "50%", "75%"].map((w, i) => (
-            <div key={i} className="flex flex-col gap-[10%] bg-[#cbcbcb] p-[8%]"><span className="h-[46%] bg-[#b4b4b4]" /><Line w={w} /></div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** Open bidding: one vague job and an endless list of equal offers. */
 export function OldBiddingPage() {
   return (
@@ -92,11 +68,31 @@ export function OldBiddingPage() {
   );
 }
 
+/** Study tools that know nothing of each other: notes, flashcards, a tutor chat, a browser full of tabs. */
+export function OldStudyTools() {
+  const win = "absolute flex flex-col gap-[6%] rounded-[3%] bg-[#dcdcdc] p-[2%] shadow-[0_8px_30px_rgb(0_0_0/0.28)]";
+  const bar = <span className="h-[7%] min-h-1 w-full shrink-0 bg-[#a5a5a5]" />;
+  return (
+    <div className="absolute inset-0 bg-[#8d8d8d]">
+      <div className={`${win} left-[5%] top-[17%] h-[44%] w-[27%]`}>{bar}{["90%", "70%", "95%", "60%", "85%"].map((w, i) => <Line key={i} w={w} />)}</div>
+      <div className={`${win} left-[52%] top-[8%] h-[40%] w-[30%]`}>{bar}<span className="grid flex-1 place-items-center border border-dashed border-[#8a8a8a] font-display text-[clamp(14px,2.4vw,32px)] font-semibold text-[#6b6b6b]">A = ?</span></div>
+      <div className={`${win} left-[21%] top-[47%] h-[46%] w-[31%]`}>
+        {bar}
+        {["left", "right", "left", "right"].map((side, i) => <span key={i} className={`h-[12%] w-[58%] rounded-sm bg-[#b4b4b4] ${side === "right" ? "self-end" : ""}`} />)}
+      </div>
+      <div className={`${win} left-[60%] top-[42%] h-[50%] w-[33%]`}>
+        <span className="flex h-[9%] shrink-0 gap-[2%]">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="flex-1 bg-[#a5a5a5]" />)}</span>
+        {["100%", "88%", "96%", "72%", "92%"].map((w, i) => <Line key={i} w={w} />)}
+      </div>
+    </div>
+  );
+}
+
 /** Drag (or use the arrow keys) to compare the old page with the redesigned one. */
-export function BeforeAfterSlider({ before, after, alt }: { before: React.ReactNode; after: string; alt: string }) {
+export function BeforeAfterSlider({ before, after, alt, labels }: { before: React.ReactNode; after: string; alt: string; labels: [string, string] }) {
   const t = useT();
   const [pos, setPos] = useState(38);
-  const tag = "pointer-events-none absolute top-3 rounded-full px-3 py-1.5 font-display text-xs font-medium uppercase tracking-[0.16em] md:top-5 md:px-4 md:py-2";
+  const tag = "pointer-events-none absolute top-3 rounded-full px-2.5 py-1.5 font-display text-xs font-medium uppercase tracking-[0.04em] md:top-5 md:tracking-[0.16em] md:px-4 md:py-2";
   return (
     <div className="relative aspect-video select-none overflow-hidden r-card bg-[#8d8d8d] has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary">
       {before}
@@ -110,8 +106,8 @@ export function BeforeAfterSlider({ before, after, alt }: { before: React.ReactN
         className="absolute inset-0 size-full object-cover object-top"
         style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
       />
-      <span className={`${tag} left-3 bg-ink text-white md:left-5`}>{t("Before", "Vorher")}</span>
-      <span className={`${tag} right-3 bg-primary text-ink md:right-5`}>{t("After", "Nachher")}</span>
+      <span className={`${tag} left-3 bg-ink text-white md:left-5`}>{labels[0]}</span>
+      <span className={`${tag} right-3 bg-primary text-ink md:right-5`}>{labels[1]}</span>
       <span aria-hidden className="pointer-events-none absolute inset-y-0 -ml-px w-0.5 bg-primary" style={{ left: `${pos}%` }}>
         <span className="absolute left-1/2 top-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-primary text-ink shadow-[0_10px_30px_rgb(0_0_0/0.45)] md:size-[52px]"><ChevronsLeftRight className="size-5" /></span>
       </span>
