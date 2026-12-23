@@ -3,16 +3,16 @@ import { cn } from "@/lib/utils";
 
 /**
  * Section with big round top corners that slides over the one before it.
- * The tone is fixed, so the page alternates dark (or deep green) and off-white in both site themes.
+ * The tone is fixed, so the page alternates dark and light (white or off-white) in both site themes.
  */
-export function Sheet({ tone, id, className, children }: { tone: "dark" | "moss" | "paper"; id?: string; className?: string; children: React.ReactNode }) {
+export function Sheet({ tone, id, className, children }: { tone: "dark" | "white" | "paper"; id?: string; className?: string; children: React.ReactNode }) {
   return (
     <section
       id={id}
-      data-theme={tone === "paper" ? "light" : "dark"}
+      data-theme={tone === "dark" ? "dark" : "light"}
       className={cn(
         "relative -mt-8 rounded-t-[32px] bg-background pb-28 pt-20 text-foreground md:-mt-12 md:rounded-t-[48px] md:pb-44 md:pt-32",
-        tone !== "dark" && tone,
+        tone === "paper" && "paper",
         className
       )}
     >
@@ -26,7 +26,7 @@ export function Head({ label, title, tone, children }: { label: string; title: s
   return (
     <Reveal className="mx-auto mb-12 max-w-[940px] text-center md:mb-20">
       <p className="t-label flex items-center justify-center gap-2.5 text-foreground/70">
-        <span aria-hidden className="size-2 rounded-full bg-accent" />
+        <span aria-hidden className="size-2 rounded-full bg-(--dot)" />
         {label}
       </p>
       <h2 className="t-h2 mt-5 text-balance text-foreground">

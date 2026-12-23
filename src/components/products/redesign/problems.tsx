@@ -1,5 +1,4 @@
 import { CreditCard, Crown, Package, Sparkles, UserRound, X } from "lucide-react";
-import { MagicCard } from "@/components/site/magic-card";
 import { Reveal } from "@/components/site/reveal";
 import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
@@ -31,7 +30,7 @@ export async function Problems() {
     },
   ];
   return (
-    <Sheet tone="moss">
+    <Sheet tone="white">
       <div className="container-site">
         <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS Works.", "Ihre SaaS funktioniert.")} tone={t("It Just Doesn’t Convert.", "Sie verkauft nur nicht.")}>
           {t("Look at the signs. If you nod twice, your screens are losing you money.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld.")}
@@ -39,7 +38,7 @@ export async function Problems() {
         <div className="grid gap-3.5 md:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p.title} delay={0.08 * i} className="h-full">
-              <MagicCard beamDelay={-6 * i} className="flex h-full flex-col p-3 md:p-4">
+              <article data-theme="dark" className="r-card flex h-full flex-col bg-background p-3 text-foreground md:p-4">
                 {p.flow}
                 <div className="flex flex-1 flex-col px-3 pb-3 pt-7 md:px-6 md:pb-6 md:pt-9">
                   <h3 className="t-h3">{p.title}</h3>
@@ -53,7 +52,7 @@ export async function Problems() {
                   </ul>
                   <p className="r-inner mt-auto bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink">{p.fix}</p>
                 </div>
-              </MagicCard>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -71,7 +70,7 @@ const H = 220;
 
 function Stage({ children, lines }: { children: React.ReactNode; lines: { d: string; blocked?: boolean; delay?: number }[] }) {
   return (
-    <div aria-hidden className="r-inner relative aspect-[400/220] overflow-hidden bg-background">
+    <div aria-hidden className="r-inner relative aspect-[400/220] overflow-hidden bg-[#1b1b1b]">
       <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.14)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(closest-side,#000,transparent)]" />
       <svg viewBox={`0 0 ${W} ${H}`} fill="none" className="absolute inset-0 size-full">
         {lines.map(({ d, blocked, delay = 0 }) => (

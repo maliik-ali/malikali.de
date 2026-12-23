@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /**
+ * Not on any page right now: Ali will say where to use it.
  * Card after Magic UI's Magic Card and Border Beam: a lime light follows the mouse
  * on the surface and the border, and a thin beam runs slowly around the edge.
  */

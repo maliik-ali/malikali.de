@@ -68,7 +68,7 @@ export async function Feedback() {
     <div className="container-site">
       <Reveal>
         <h2 className="t-label flex items-center justify-center gap-2.5 text-foreground/70">
-          <span aria-hidden className="size-2 rounded-full bg-accent" />{t("Client Feedback", "Kundenstimmen")}
+          <span aria-hidden className="size-2 rounded-full bg-(--dot)" />{t("Client Feedback", "Kundenstimmen")}
         </h2>
         <figure className="mx-auto mt-8 flex max-w-[940px] flex-col items-center text-center">
           <span aria-hidden className="h-[72px] font-display text-[150px] font-medium leading-none text-primary md:h-[96px] md:text-[200px]">“</span>

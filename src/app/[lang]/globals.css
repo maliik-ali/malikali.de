@@ -26,6 +26,7 @@
   --radius: 18px;
 
   /* Theme-aware extras */
+  --dot: #c9f31d;                   /* small green dot in section labels */
   --accent: #c9f31d;                /* lime as text, icons, thin lines */
   --primary-hover: #ffffff;         /* hover fill of lime buttons */
   --primary-hover-foreground: #0d0d0d;
@@ -54,6 +55,7 @@
   --input: rgb(13 13 13 / 0.12);
   --ring: #4b6a00;
 
+  --dot: #3db24b;
   --accent: #4b6a00;
   --primary-hover: #0d0d0d;
   --primary-hover-foreground: #c9f31d;
@@ -68,12 +70,6 @@
 [data-theme="light"].paper {
   --background: #f3f5f2;
   --card: #ffffff;
-}
-
-/* Deep green section; use together with data-theme="dark" */
-[data-theme="dark"].moss {
-  --background: #1b2a0c;
-  --card: #0c1405;
 }
 
 @theme inline {
