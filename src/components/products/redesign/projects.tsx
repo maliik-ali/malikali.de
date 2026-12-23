@@ -115,7 +115,7 @@ export function Projects() {
     <Sheet tone="grey" id="projects">
       <div className="container-site">
         <Head label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
-          {t("Pick a project and drag the slider to see what the redesign changed.", "Wählen Sie ein Projekt und ziehen Sie den Regler, um zu sehen, was das Redesign verändert hat.")}
+          {t("See how I helped three companies turn more visitors into customers. Drag the slider to compare.", "Sehen Sie, wie ich drei Unternehmen geholfen habe, mehr Besucher zu Kunden zu machen. Ziehen Sie den Regler zum Vergleichen.")}
         </Head>
         <Reveal>
           <div role="tablist" aria-label={t("Projects", "Projekte")} onKeyDown={onKey} className="mx-auto flex max-w-[640px] rounded-full border border-foreground/10 bg-card p-1">
