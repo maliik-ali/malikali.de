@@ -80,7 +80,7 @@ export async function SiteFooter() {
   );
 }
 
-async function Year() {
+export async function Year() {
   "use cache";
   return new Date().getFullYear();
 }

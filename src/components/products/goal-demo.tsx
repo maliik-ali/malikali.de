@@ -10,7 +10,7 @@ const ids = ["pay", "upgrade"] as const;
 type Goal = (typeof ids)[number];
 
 /**
- * The two goals SaaS founders come with, each as a small before/after of an invented support-inbox app.
+ * The two goals SaaS founders come with, each as a before/after of an invented support-inbox app.
  * Illustration only: no client product, no result numbers.
  */
 export function GoalDemo() {
@@ -30,7 +30,7 @@ export function GoalDemo() {
 
   return (
     <div>
-      <div role="tablist" aria-label={t("Your goal", "Ihr Ziel")} onKeyDown={onKey} className="flex rounded-full border border-foreground/15 bg-background p-1">
+      <div role="tablist" aria-label={t("Your goal", "Ihr Ziel")} onKeyDown={onKey} className="mx-auto flex max-w-[520px] rounded-full border border-foreground/15 bg-background p-1">
         {ids.map((id) => (
           <button
             key={id}
@@ -53,7 +53,7 @@ export function GoalDemo() {
       </div>
 
       {/* Both panels share one grid cell, so switching never changes the height */}
-      <div className="mt-5 grid">
+      <div className="mt-6 grid md:mt-8">
         {ids.map((id) => (
           <div
             key={id}
@@ -61,13 +61,16 @@ export function GoalDemo() {
             role="tabpanel"
             aria-labelledby={`goal-tab-${id}`}
             inert={goal !== id}
-            className={cn("col-start-1 row-start-1 flex flex-col transition-[opacity,translate] duration-500", goal === id ? "opacity-100" : "translate-y-3 opacity-0")}
+            className={cn(
+              "col-start-1 row-start-1 grid gap-4 transition-[opacity,translate] duration-500 md:grid-cols-[1fr_1.25fr] md:items-stretch md:gap-5",
+              goal === id ? "opacity-100" : "translate-y-3 opacity-0"
+            )}
           >
             {id === "pay" ? <PayDemo /> : <UpgradeDemo />}
           </div>
         ))}
       </div>
-      <p className="mt-4 font-sans text-sm text-foreground/60">{t("Example screens to show the idea, not a client project.", "Beispiel-Screens zur Veranschaulichung, kein Kundenprojekt.")}</p>
+      <p className="mt-5 text-center font-sans text-sm text-foreground/65">{t("Example screens to show the idea, not a client project.", "Beispiel-Screens zur Veranschaulichung, kein Kundenprojekt.")}</p>
     </div>
   );
 }
@@ -75,9 +78,9 @@ export function GoalDemo() {
 function Before({ children }: { children: React.ReactNode }) {
   const t = useT();
   return (
-    <div className="r-inner mr-10 border border-foreground/15 bg-card px-5 pb-11 pt-4 sm:mr-20">
-      <p className="font-sans text-sm font-semibold text-foreground/60">{t("Before", "Vorher")}</p>
-      <div className="mt-2 flex items-center gap-3 font-sans text-base text-foreground/80">{children}</div>
+    <div className="r-card flex flex-col border border-foreground/15 bg-card p-6 md:p-8">
+      <p className="font-sans text-sm font-semibold text-foreground/65">{t("Before", "Vorher")}</p>
+      {children}
     </div>
   );
 }
@@ -85,7 +88,7 @@ function Before({ children }: { children: React.ReactNode }) {
 function After({ children }: { children: React.ReactNode }) {
   const t = useT();
   return (
-    <div className="r-card relative -mt-7 ml-4 flex flex-1 flex-col bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.45)] inset-ring inset-ring-black/10 sm:ml-10 sm:p-7">
+    <div className="r-card flex flex-col bg-white p-6 text-ink inset-ring inset-ring-black/10 md:p-8 light:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.35)]">
       <p className="font-sans text-sm font-semibold text-[#4b6a00]">{t("After", "Nachher")}</p>
       {children}
     </div>
@@ -93,8 +96,8 @@ function After({ children }: { children: React.ReactNode }) {
 }
 
 /** Looks like a button in the picture, but is not one. */
-const FakeButton = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex h-11 items-center justify-center rounded-full bg-ink px-5 font-sans text-sm font-semibold text-white">{children}</span>
+const FakeButton = ({ children, muted }: { children: React.ReactNode; muted?: boolean }) => (
+  <span className={cn("inline-flex h-11 items-center justify-center rounded-full px-5 font-sans text-sm font-semibold", muted ? "bg-foreground/15 text-foreground/80" : "bg-ink text-white")}>{children}</span>
 );
 
 function PayDemo() {
@@ -107,12 +110,16 @@ function PayDemo() {
   return (
     <>
       <Before>
-        <Lock className="size-5 shrink-0" />
-        {t("Your trial has expired. Upgrade to continue.", "Ihr Test ist abgelaufen. Bitte upgraden.")}
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6 text-center">
+          <Lock className="size-7 text-foreground/65" />
+          <p className="font-display text-xl font-semibold text-foreground/85">{t("Your trial has expired", "Ihr Test ist abgelaufen")}</p>
+          <p className="font-sans text-base text-foreground/65">{t("Please upgrade to continue.", "Bitte upgraden, um fortzufahren.")}</p>
+          <FakeButton muted>{t("View plans", "Tarife ansehen")}</FakeButton>
+        </div>
       </Before>
       <After>
-        <p className="mt-2 font-display text-2xl font-bold leading-tight">{t("You answered your first customer", "Ihr erster Kunde ist beantwortet")}</p>
-        <ul className="mt-5 space-y-3">
+        <p className="mt-3 font-display text-2xl font-bold leading-tight md:text-[28px]">{t("You answered your first customer", "Ihr erster Kunde ist beantwortet")}</p>
+        <ul className="mt-6 space-y-3.5">
           {steps.map(([label, done]) => (
             <li key={label} className="flex items-center gap-3 font-sans text-base">
               <span className={cn("grid size-6 shrink-0 place-items-center rounded-full", done ? "bg-primary" : "border-2 border-black/25")}>
@@ -122,8 +129,8 @@ function PayDemo() {
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
-          <p className="max-w-[210px] font-sans text-sm text-black/70">{t("5 trial days left. Keep your inbox and history.", "Noch 5 Testtage. Postfach und Verlauf behalten.")}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+          <p className="max-w-[230px] font-sans text-sm text-black/70">{t("5 trial days left. Keep your inbox and history.", "Noch 5 Testtage. Postfach und Verlauf behalten.")}</p>
           <FakeButton>{t("Continue with Pro", "Mit Pro weiter")}</FakeButton>
         </div>
       </After>
@@ -133,22 +140,29 @@ function PayDemo() {
 
 function UpgradeDemo() {
   const t = useT();
+  const settings = [t("Account", "Konto"), t("Notifications", "Benachrichtigungen"), t("Integrations", "Integrationen")];
   return (
     <>
       <Before>
-        <span className="shrink-0 rounded-full bg-foreground/15 px-2 py-0.5 text-sm font-semibold">{t("New", "Neu")}</span>
-        {t("AI replies, hidden in Settings", "KI-Antworten, versteckt in den Einstellungen")}
+        <p className="mt-3 font-display text-xl font-semibold text-foreground/85">{t("Settings", "Einstellungen")}</p>
+        <ul className="mt-4 divide-y divide-foreground/10 font-sans text-base text-foreground/65">
+          {settings.map((s) => <li key={s} className="py-3">{s}</li>)}
+          <li className="flex items-center justify-between gap-3 py-3">
+            {t("AI replies", "KI-Antworten")}
+            <span className="rounded-full bg-foreground/15 px-2.5 py-0.5 text-sm font-semibold text-foreground/85">{t("New", "Neu")}</span>
+          </li>
+        </ul>
       </Before>
       <After>
-        <p className="mt-2 font-display text-2xl font-bold leading-tight">{t("“Can I change my plan?”", "„Kann ich meinen Tarif ändern?“")}</p>
-        <div className="r-inner mt-5 bg-[#f1f8d6] p-4">
+        <p className="mt-3 font-display text-2xl font-bold leading-tight md:text-[28px]">{t("“Can I change my plan?”", "„Kann ich meinen Tarif ändern?“")}</p>
+        <div className="r-inner mt-6 bg-[#f1f8d6] p-5">
           <p className="flex items-center gap-2 font-sans text-sm font-semibold"><Sparkles className="size-4" /> {t("AI wrote a reply for you", "KI-Antwort für Sie")}</p>
-          <p className="mt-2 font-sans text-base leading-relaxed text-black/80">
+          <p className="mt-2 text-pretty font-sans text-base leading-relaxed text-black/80">
             {t("Hi Anna, yes, you can switch any time. Your data stays exactly as it is.", "Hallo Anna, ja, Sie können jederzeit wechseln. Ihre Daten bleiben erhalten.")}
           </p>
         </div>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
-          <p className="max-w-[210px] font-sans text-sm text-black/70">{t("3 free AI replies left. Unlimited with Pro.", "Noch 3 kostenlose KI-Antworten. Unbegrenzt mit Pro.")}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+          <p className="max-w-[230px] font-sans text-sm text-black/70">{t("3 free AI replies left. Unlimited with Pro.", "Noch 3 kostenlose KI-Antworten. Unbegrenzt mit Pro.")}</p>
           <FakeButton>{t("Use this reply", "Antwort nutzen")}</FakeButton>
         </div>
       </After>

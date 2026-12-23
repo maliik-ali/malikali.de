@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { PillButton } from "@/components/site/buttons";
 import { addOn as addOnText, ALL_FOUR_PRICE, BUNDLE_DISCOUNT, modules as modulesText, quickWins } from "@/content/offers";
@@ -10,16 +10,27 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 
+/** Links to this hash scroll to the calculator and select all four results. */
+const ALL_RESULTS_HASH = "#all-results";
+
 /** Pick screen modules, see the fixed total, book by email (until online payment is set up). */
-export function ModuleCalculator() {
+export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) {
   const lang = useLang();
   const t = tr(lang);
   const eur = (n: number) => formatEur(lang, n);
   const modules = modulesText(t);
   const addOn = addOnText(t);
   const QUICK_WINS = quickWins(t);
-  const [picked, setPicked] = useState<string[]>(["pricing"]);
+  const [picked, setPicked] = useState<string[]>([initial]);
   const [demo, setDemo] = useState(false);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.target instanceof Element && e.target.closest(`a[href="${ALL_RESULTS_HASH}"]`)) setPicked(["landing", "onboarding", "pricing", "cancel"]);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const { chosen, subtotal, discount, total, days } = (() => {
     const chosen = modules.filter((m) => picked.includes(m.id));
@@ -34,13 +45,13 @@ export function ModuleCalculator() {
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   const mail = `mailto:${site.email}?subject=${encodeURIComponent(t("Booking: Product Redesign", "Buchung: Product Redesign"))}&body=${encodeURIComponent(
-    `${t("Modules", "Module")}: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}${chosen.length >= 2 ? `, ${t("bonus", "Bonus")} ${QUICK_WINS.name}` : ""}\n${t("Total", "Gesamt")}: ${eur(total)} (${t("plus VAT", "zzgl. MwSt.")})\n\n${t("Product link:\nCompany:\nWhat should improve:", "Link zum Produkt:\nFirma:\nWas soll besser werden:")}`
+    `${t("Results", "Ergebnisse")}: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}${chosen.length >= 2 ? `, ${t("bonus", "Bonus")} ${QUICK_WINS.name}` : ""}\n${t("Total", "Gesamt")}: ${eur(total)}\n\n${t("Product link:\nCompany:\nWhat should improve:", "Link zum Produkt:\nFirma:\nWas soll besser werden:")}`
   )}`;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+    <div id={ALL_RESULTS_HASH.slice(1)} className="grid scroll-mt-8 gap-5 lg:grid-cols-[1.5fr_1fr]">
       <fieldset className="grid gap-3">
-        <legend className="sr-only">{t("Choose your modules", "Module auswählen")}</legend>
+        <legend className="sr-only">{t("Choose your results", "Ergebnisse auswählen")}</legend>
         {modules.map((m) => {
           const on = picked.includes(m.id);
           return (
@@ -88,9 +99,9 @@ export function ModuleCalculator() {
       <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
         <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">{t("Your fixed price", "Ihr Festpreis")}</p>
         <p className="mt-4 font-display text-[clamp(56px,6vw,80px)] font-bold leading-none">{eur(total)}</p>
-        <p className="mt-3 font-sans text-sm opacity-75">{t("plus VAT", "zzgl. MwSt.")} · {chosen.length ? t(`delivered in about ${days} working days`, `Lieferung in ca. ${days} Werktagen`) : t("choose at least one module", "mindestens ein Modul wählen")}</p>
+        <p className="mt-3 font-sans text-sm opacity-75">{chosen.length ? t(`delivered in about ${days} working days`, `Lieferung in ca. ${days} Werktagen`) : t("choose at least one result", "mindestens ein Ergebnis wählen")}</p>
         <dl className="mt-6 space-y-2 border-t border-black/15 pt-6 font-sans text-sm">
-          <div className="flex justify-between"><dt>{t("Modules", "Module")} ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>
+          <div className="flex justify-between"><dt>{t("Results", "Ergebnisse")} ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>
           {discount > 0 && (
             <div className="flex justify-between font-semibold">
               <dt>{chosen.length === modules.length ? t("All 4 results bundle", "Paket: alle 4 Ergebnisse") : t("Bundle discount (−10%)", "Paketrabatt (−10 %)")}</dt>
