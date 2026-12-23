@@ -36,9 +36,9 @@ const projects = (t: Tr) => [
       t("Ad-free ebooks as a new way to earn", "Werbefreie E-Books als neue Einnahmequelle"),
     ],
     results: [
-      ["+15%", t("conversion rate", "Conversion-Rate")],
-      ["−30%", t("bounce rate", "Absprungrate")],
-      ["90%", t("positive usability feedback", "positives Usability-Feedback")],
+      ["+15%", t("Conversion rate", "Conversion-Rate")],
+      ["−30%", t("Bounce rate", "Absprungrate")],
+      ["90%", t("Positive usability feedback", "Positives Usability-Feedback")],
     ],
   },
   {
@@ -63,9 +63,9 @@ const projects = (t: Tr) => [
       t("One consistent, trustworthy brand", "Ein einheitlicher, vertrauenswürdiger Auftritt"),
     ],
     results: [
-      ["+30%", t("conversion rate", "Conversion-Rate")],
-      ["95%", t("client satisfaction", "Kundenzufriedenheit")],
-      ["100%", t("responsive design", "Responsive Design")],
+      ["+30%", t("Conversion rate", "Conversion-Rate")],
+      ["95%", t("Client satisfaction", "Kundenzufriedenheit")],
+      ["100%", t("Responsive design", "Responsive Design")],
     ],
   },
   {
@@ -90,9 +90,9 @@ const projects = (t: Tr) => [
       t("One design system across 100+ screens", "Ein Design-System für über 100 Screens"),
     ],
     results: [
-      ["+62%", t("conversion rate", "Conversion-Rate")],
-      ["85%", t("service providers satisfied", "zufriedene Dienstleister")],
-      ["100+", t("screens in one system", "Screens in einem System")],
+      ["+62%", t("Conversion rate", "Conversion-Rate")],
+      ["85%", t("Service providers satisfied", "Zufriedene Dienstleister")],
+      ["100+", t("Screens in one system", "Screens in einem System")],
     ],
   },
 ];
@@ -165,7 +165,7 @@ export function Projects() {
                   {p.results.map(([n, text], k) => (
                     <div key={text} className={cn("r-card flex flex-col-reverse justify-end p-6 md:p-7", k === 0 ? "col-span-2 bg-primary text-ink" : "bg-card")}>
                       <dt className={cn("mt-2 font-sans text-base", k === 0 ? "text-ink/80" : "text-foreground/70")}>{text}</dt>
-                      <dd className={k === 0 ? "t-h1" : "t-h2"}><NumberTicker value={n} active={open === i} delay={0.12 * k} /></dd>
+                      <dd className={cn("font-medium!", k === 0 ? "t-h1" : "t-h2")}><NumberTicker value={n} active={open === i} delay={0.12 * k} /></dd>
                     </div>
                   ))}
                 </dl>

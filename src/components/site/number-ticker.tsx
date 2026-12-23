@@ -6,9 +6,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * After Magic UI's Number Ticker: a figure such as "+30%" springs up from zero when it comes into view.
+ * With `shadow` it also gets the moving striped shadow of Magic UI's Line Shadow Text.
  * It plays again when `active` turns on, e.g. when its tab opens. The final figure is in the HTML from the start.
  */
-export function NumberTicker({ value, active = true, delay = 0, className }: { value: string; active?: boolean; delay?: number; className?: string }) {
+export function NumberTicker({ value, active = true, delay = 0, shadow, className }: { value: string; active?: boolean; delay?: number; shadow?: boolean; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const text = useRef<HTMLSpanElement>(null);
   const still = useReducedMotion();
@@ -21,7 +22,10 @@ export function NumberTicker({ value, active = true, delay = 0, className }: { v
   useEffect(() => {
     if (still || !seen || !active || !digits) return;
     const write = (n: number) => {
-      if (text.current) text.current.textContent = before + n.toFixed(decimals) + after;
+      if (!text.current) return;
+      const now = before + n.toFixed(decimals) + after;
+      text.current.textContent = now;
+      text.current.dataset.text = now; // the shadow draws this copy
     };
     target.jump(0);
     spring.jump(0);
@@ -39,7 +43,7 @@ export function NumberTicker({ value, active = true, delay = 0, className }: { v
   return (
     <span ref={ref} className={cn("inline-grid", className)}>
       <span className="invisible col-start-1 row-start-1" aria-hidden>{value}</span>
-      <span ref={text} className="col-start-1 row-start-1">{value}</span>
+      <span ref={text} data-text={value} className={cn("col-start-1 row-start-1", shadow && "line-shadow")}>{value}</span>
     </span>
   );
 }

@@ -51,7 +51,7 @@ export async function Problems() {
                       </li>
                     ))}
                   </ul>
-                  <p className="r-inner mt-auto bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink">{p.fix}</p>
+                  <p className="r-inner mt-auto flex gap-3.5 bg-primary p-5 font-sans text-base font-semibold leading-relaxed text-ink"><Mark solid />{p.fix}</p>
                 </div>
               </article>
             </Reveal>

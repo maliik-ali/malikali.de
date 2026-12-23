@@ -8,10 +8,10 @@ import { Head, Sheet } from "./sheet";
 export async function Proof() {
   const t = await getT();
   const stats = [
-    { value: "+30%", text: t("conversion rate after redesigning a SaaS agency’s website", "Conversion-Rate nach dem Redesign einer SaaS-Agentur-Website") },
-    { value: "132+", text: t("projects delivered", "abgeschlossene Projekte") },
-    { value: "1M+", text: t("users reached by products I’ve designed", "Nutzer von Produkten, die ich gestaltet habe") },
-    { value: "5.0", star: true, text: t("client rating", "Kundenbewertung") },
+    { value: "10+", text: t("Years designing SaaS and AI platforms", "Jahre Design für SaaS- und KI-Plattformen") },
+    { value: "132+", text: t("Projects delivered", "Abgeschlossene Projekte") },
+    { value: "1M+", text: t("Users reached by products I’ve designed", "Nutzer von Produkten, die ich gestaltet habe") },
+    { value: "5.0", star: true, text: t("Client rating", "Kundenbewertung") },
   ];
   return (
     <Sheet tone="dark">
@@ -24,8 +24,8 @@ export async function Proof() {
             {stats.map((s, i) => (
               <div key={s.text} className="flex flex-col-reverse justify-end pr-4 pt-8">
                 <dt className="mt-4 max-w-[230px] font-sans text-base leading-relaxed text-foreground/70">{s.text}</dt>
-                <dd className="t-h1 flex items-start whitespace-nowrap">
-                  <NumberTicker value={s.value} delay={0.12 * i} />
+                <dd className="t-h1 font-medium! flex items-start whitespace-nowrap">
+                  <NumberTicker value={s.value} delay={0.12 * i} shadow />
                   {s.star && <Star aria-hidden className="ml-2 mt-[0.12em] size-[0.4em] fill-primary text-primary" strokeWidth={0} />}
                 </dd>
               </div>
