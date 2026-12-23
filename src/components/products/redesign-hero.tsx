@@ -13,12 +13,13 @@ export async function ProductRedesignHero() {
         <HeroRibbon className="absolute inset-0 -z-20 size-full" />
         {/* Darkens the ribbon behind the centered text and towards the bottom */}
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(75%_62%_at_50%_52%,rgb(5_5_5/0.72)_0%,rgb(5_5_5/0.55)_50%,transparent_100%),linear-gradient(0deg,rgb(5_5_5/0.9)_0%,transparent_40%)]" />
-        <div className="px-4 md:px-6">
-          <Reveal className="mx-auto max-w-[1500px] text-center">
+        <div className="container-site">
+          <Reveal className="@container text-center">
             <p className="t-lead text-balance font-semibold text-foreground">
               {t("For SaaS founders with more sign-ups than sales", "Für SaaS-Gründer mit mehr Registrierungen als Verkäufen")}
             </p>
-            <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case">
+            {/* Sized so the first line runs from the logo to the header button */}
+            <h1 className="t-giant mt-4 text-balance leading-none sm:text-[calc(100cqw/8.5)] tracking-[-0.035em] text-foreground normal-case">
               {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <span className="text-accent">{t("Paying Customers", "zahlende Kunden")}</span>
             </h1>
           </Reveal>
