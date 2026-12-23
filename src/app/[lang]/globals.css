@@ -72,6 +72,9 @@
   --card: #ffffff;
 }
 
+/* White section whose cards use the same light grey as the .paper background */
+[data-theme="light"].plain { --card: #f3f5f2; }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Check, X } from "lucide-react";
 import { Link, useT } from "@/components/site/lang";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
 import { BeforeAfterSlider, OldAgencyPage, OldBiddingPage, OldLearningPage } from "./before-after-slider";
+import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
 type Tr = ReturnType<typeof useT>;
@@ -186,9 +186,7 @@ function List({ title, items, good }: { title: string; items: string[]; good?: b
       <ul className="mt-6 grid gap-4 font-sans text-base leading-relaxed">
         {items.map((x) => (
           <li key={x} className={cn("flex gap-3.5", !good && "text-foreground/70")}>
-            {good
-              ? <span aria-hidden className="mt-1 grid size-[18px] shrink-0 place-items-center rounded-full bg-primary text-ink"><Check className="size-3" strokeWidth={3.5} /></span>
-              : <X aria-hidden className="mt-1 size-[18px] shrink-0 text-foreground/45" />}
+            <Mark good={good} />
             {x}
           </li>
         ))}

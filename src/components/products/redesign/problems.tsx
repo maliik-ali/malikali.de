@@ -2,6 +2,7 @@ import { CreditCard, Crown, Package, Sparkles, UserRound, X } from "lucide-react
 import { Reveal } from "@/components/site/reveal";
 import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
+import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
 /** The two goals clients come with, in the words of a founder who sees the symptoms. */
@@ -45,7 +46,7 @@ export async function Problems() {
                   <ul className="mb-9 mt-6 grid gap-4 font-sans text-base leading-relaxed text-foreground/80">
                     {p.signs.map((s) => (
                       <li key={s} className="flex gap-3.5">
-                        <span aria-hidden className="mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground/12"><X className="size-3" strokeWidth={3} /></span>
+                        <Mark />
                         {s}
                       </li>
                     ))}

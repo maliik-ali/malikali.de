@@ -13,7 +13,7 @@ export function Sheet({ tone, id, className, children }: { tone: "dark" | "white
       className={cn(
         "relative -mt-8 rounded-t-[32px] bg-background pb-28 pt-20 text-foreground md:-mt-12 md:rounded-t-[48px] md:pb-44 md:pt-32",
         tone === "grey" && "paper",
-        tone === "white" && "[--card:#f3f5f2]",
+        tone === "white" && "plain",
         className
       )}
     >
