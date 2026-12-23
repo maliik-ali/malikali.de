@@ -38,7 +38,7 @@ export async function Problems() {
         <div className="grid gap-3.5 md:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p.title} delay={0.08 * i} className="h-full">
-              <article data-theme="dark" className="r-card flex h-full flex-col bg-background p-3 text-foreground md:p-4">
+              <article className="r-card flex h-full flex-col bg-[#f1f3ef] p-3 md:p-4">
                 {p.flow}
                 <div className="flex flex-1 flex-col px-3 pb-3 pt-7 md:px-6 md:pb-6 md:pt-9">
                   <h3 className="t-h3">{p.title}</h3>
@@ -70,13 +70,13 @@ const H = 220;
 
 function Stage({ children, lines }: { children: React.ReactNode; lines: { d: string; blocked?: boolean; delay?: number }[] }) {
   return (
-    <div aria-hidden className="r-inner relative aspect-[400/220] overflow-hidden bg-[#1b1b1b]">
-      <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.14)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(closest-side,#000,transparent)]" />
+    <div aria-hidden className="r-inner relative aspect-[400/220] overflow-hidden bg-background">
+      <div className="absolute inset-0 bg-[radial-gradient(rgb(13_13_13/0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(closest-side,#000,transparent)]" />
       <svg viewBox={`0 0 ${W} ${H}`} fill="none" className="absolute inset-0 size-full">
         {lines.map(({ d, blocked, delay = 0 }) => (
           <g key={d}>
-            <path d={d} stroke="currentColor" strokeWidth={1.5} strokeDasharray={blocked ? "4 6" : undefined} className={blocked ? "text-foreground/35" : "text-primary/30"} />
-            {!blocked && <path d={d} pathLength={100} stroke="var(--primary)" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="22 200" className="animate-beam motion-reduce:hidden" style={{ animationDelay: `${delay}s` }} />}
+            <path d={d} stroke="currentColor" strokeWidth={1.5} strokeDasharray={blocked ? "4 6" : undefined} className={blocked ? "text-foreground/35" : "text-accent/45"} />
+            {!blocked && <path d={d} pathLength={100} stroke="#6f9c00" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="22 200" className="animate-beam motion-reduce:hidden" style={{ animationDelay: `${delay}s` }} />}
           </g>
         ))}
       </svg>
@@ -92,11 +92,11 @@ function At({ x, y, end, children }: { x: number; y: number; end?: boolean; chil
 
 const Person = () => <span className="grid size-8 place-items-center rounded-full bg-card text-foreground/85 inset-ring inset-ring-foreground/20 lg:size-12"><UserRound className="size-4 lg:size-5" /></span>;
 const Product = ({ children }: { children: string }) => <span className="grid h-10 place-items-center whitespace-nowrap rounded-full bg-primary px-3 font-display text-xs font-semibold text-ink shadow-[0_0_44px_rgb(201_243_29/0.35)] lg:h-14 lg:px-6 lg:text-base">{children}</span>;
-const Cross = () => <span className="grid size-5 place-items-center rounded-full bg-foreground text-ink lg:size-6"><X className="size-3 lg:size-3.5" strokeWidth={3} /></span>;
+const Cross = () => <span className="grid size-5 place-items-center rounded-full bg-foreground text-background lg:size-6"><X className="size-3 lg:size-3.5" strokeWidth={3} /></span>;
 
 function Pill({ icon: Icon, off, children }: { icon: typeof X; off?: boolean; children: string }) {
   return (
-    <span className={cn("flex h-8 items-center gap-1 whitespace-nowrap rounded-full bg-card px-2.5 font-sans text-xs font-semibold inset-ring lg:h-11 lg:gap-2 lg:px-4 lg:text-sm", off ? "text-foreground/60 inset-ring-foreground/20" : "text-foreground inset-ring-primary/60")}>
+    <span className={cn("flex h-8 items-center gap-1 whitespace-nowrap rounded-full bg-card px-2.5 font-sans text-xs font-semibold inset-ring lg:h-11 lg:gap-2 lg:px-4 lg:text-sm", off ? "text-foreground/60 inset-ring-foreground/20" : "text-foreground inset-ring-accent/60")}>
       <Icon className="size-3.5 lg:size-4" />{children}
     </span>
   );
