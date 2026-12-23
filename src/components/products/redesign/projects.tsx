@@ -86,8 +86,8 @@ const projects = (t: Tr) => {
       client: t("AI Platform · From Scratch", "KI-Plattform · von Grund auf"),
       title: t("From Scattered Study Tools to One Clear Path", "Von vielen Lern-Tools zu einem klaren Weg"),
       insight: t("Students didn’t need more features. They needed structure.", "Schüler brauchten nicht mehr Funktionen, sondern Struktur."),
-      image: framer("Z4nsFLS7NI8D0UCs96LcRb9djeo.png"),
-      alt: t("Screens of the AI learning platform: dashboard with tools and sessions, onboarding question and plan choice", "Screens der KI-Lernplattform: Dashboard mit Tools und Sitzungen, Onboarding-Frage und Tarifauswahl"),
+      image: framer("g9c2gtOieqPd5XEghHVNsLPTaog.png"),
+      alt: t("Phone screens of the AI learning app: home with study tools, an explained answer and a referral screen", "Handy-Screens der KI-Lern-App: Startseite mit Lern-Tools, eine erklärte Antwort und ein Empfehlungs-Screen"),
       bad: [
         t("Notes, flashcards and tutors in separate tools", "Notizen, Karteikarten und Nachhilfe in getrennten Tools"),
         t("Too many options made users drop off", "Zu viele Optionen ließen Nutzer abspringen"),
