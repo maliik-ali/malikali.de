@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import { AuroraText } from "@/components/site/aurora-text";
 import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { Ribbon } from "@/components/site/ribbon";
@@ -19,8 +20,8 @@ export async function ProductRedesignHero() {
               {t("For SaaS founders with more sign-ups than sales", "Für SaaS-Gründer mit mehr Registrierungen als Verkäufen")}
             </p>
             {/* Sized so the first line runs from the logo to the header button */}
-            <h1 className="t-giant mt-4 text-balance leading-none sm:text-[calc(100cqw/8.5)] tracking-[-0.035em] text-foreground normal-case">
-              {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <span className="text-accent">{t("Paying Customers", "zahlende Kunden")}</span>
+            <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case sm:text-[calc(100cqw/8.5)]">
+              {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <AuroraText speed={1.5}>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] md:mt-9 flex-col items-center text-center">
