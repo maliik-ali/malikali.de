@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/reveal";
 import { Ribbon } from "@/components/site/ribbon";
 import { getT } from "@/lib/i18n-server";
 
-/** Centered hero of /product-redesign: who it is for, the result, one button. A dark rounded stage in both themes, like /offer. */
+/** Centered hero of /redesign: who it is for, the result, one button. A dark rounded stage in both themes, like /offer. */
 export async function ProductRedesignHero() {
   const t = await getT();
   return (

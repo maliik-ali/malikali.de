@@ -6,7 +6,7 @@ import { CookieSettingsButton } from "./cookie-consent";
 import { Link, useBarePath, useT } from "./lang";
 
 /** Sales pages: small header without the menu and a one-line footer, so the offer is the only choice. */
-const landingPages = ["/product-redesign"];
+const landingPages = ["/redesign"];
 
 /** Shows `landing` on sales pages and the normal site header or footer everywhere else. */
 export function ChromeSwitch({ landing, children }: { landing: React.ReactNode; children: React.ReactNode }) {

@@ -66,7 +66,7 @@ export const offers = (t: T): Offer[] => [
       t("More self-serve upgrades", "Mehr Upgrades ohne Sales-Call"),
       t("Fewer cancellations", "Weniger Kündigungen"),
     ],
-    href: "/product-redesign",
+    href: "/redesign",
     cta: t("Get my redesign", "Redesign anfragen"),
     highlight: true,
     badge: t("Most popular", "Am beliebtesten"),
