@@ -29,8 +29,8 @@ export function Ribbon({ className }: { className?: string }) {
 
     const LINES = 64;
     const draw = (t: number) => {
-      // Line colour follows the theme (lime on dark, olive on light)
-      const rgb = getComputedStyle(document.documentElement).getPropertyValue("--ribbon").trim().replace(/\s+/g, ", ") || "201, 243, 29";
+      // Line colour follows the theme of the section it sits in (lime on dark, olive on light)
+      const rgb = getComputedStyle(canvas).getPropertyValue("--ribbon").trim().replace(/\s+/g, ", ") || "201, 243, 29";
       ctx.clearRect(0, 0, w, h);
       const mid = h * 0.42;
       const amp = Math.min(h * 0.22, 160);

@@ -1,8 +1,8 @@
 import { Star } from "lucide-react";
 import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
+import { Ribbon } from "@/components/site/ribbon";
 import { getT } from "@/lib/i18n-server";
-import { HeroRibbon } from "./redesign/hero-ribbon";
 
 /** Centered hero of /product-redesign: who it is for, the result, one button. A dark rounded stage in both themes, like /offer. */
 export async function ProductRedesignHero() {
@@ -10,9 +10,9 @@ export async function ProductRedesignHero() {
   return (
     <section data-theme="dark" className="bg-background p-2 text-foreground md:p-3">
       <div className="relative isolate flex flex-col justify-center overflow-hidden rounded-[24px] bg-[#050505] pb-16 pt-32 md:min-h-[min(calc(100dvh-1.5rem),940px)] md:rounded-[32px] md:pb-14 md:pt-28">
-        <HeroRibbon className="absolute inset-0 -z-20 size-full" />
-        {/* Darkens the ribbon behind the centered text and towards the bottom */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(75%_62%_at_50%_52%,rgb(5_5_5/0.72)_0%,rgb(5_5_5/0.55)_50%,transparent_100%),linear-gradient(0deg,rgb(5_5_5/0.9)_0%,transparent_40%)]" />
+        {/* Same ribbon and glow as the case study heroes (PageBanner) */}
+        <Ribbon className="-z-10 opacity-90" />
+        <div aria-hidden className="glow -left-[70px] top-[400px] -z-10 size-[192px]" />
         <div className="container-site">
           <Reveal className="@container text-center">
             <p className="t-lead text-balance font-semibold text-foreground">
