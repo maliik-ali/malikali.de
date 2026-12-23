@@ -16,7 +16,7 @@ export async function FeaturedTestimonial({ className, tag }: { className?: stri
       <div className="container-site">
         <Reveal>
           <SectionTag>{tag ?? tx("Testimonials", "Kundenstimmen")}</SectionTag>
-          <h2 className="t-h2 mt-4 text-foreground">{tx("What my clients say", "Was meine Kunden sagen")}</h2>
+          <h2 className="t-h2 mt-4 text-foreground">{tx("What My Clients Say", "Was meine Kunden sagen")}</h2>
         </Reveal>
         <div className="mt-12 grid items-start gap-10 md:mt-20 lg:grid-cols-[1fr_318px] lg:gap-12">
           <Reveal>
@@ -76,7 +76,7 @@ export async function TestimonialTicker() {
       <div className="container-site">
         <Reveal>
           <SectionTag>{t("Testimonial", "Kundenstimmen")}</SectionTag>
-          <h2 className="t-h2 mt-4 text-foreground">{t("What my clients say", "Was meine Kunden sagen")}</h2>
+          <h2 className="t-h2 mt-4 text-foreground">{t("What My Clients Say", "Was meine Kunden sagen")}</h2>
         </Reveal>
       </div>
       <div className="mt-16 [mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]">

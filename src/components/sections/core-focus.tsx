@@ -7,13 +7,13 @@ import { getT } from "@/lib/i18n-server";
 /** "My core focus" giant word marquee. */
 export async function CoreFocus({ withTag = true }: { withTag?: boolean }) {
   const t = await getT();
-  const label = t("My core SaaS focus", "Mein SaaS-Fokus");
+  const label = t("My Core SaaS Focus", "Mein SaaS-Fokus");
   const words = [...coreFocus].reverse(); // Design · Research · Strategy
   const row = (
     <div className="flex shrink-0 items-center">
       {[...words, ...words].map((w, i) => (
         <span key={i} className="flex items-center gap-6 pr-6 md:gap-6 md:pr-6">
-          <span className="font-display text-[clamp(64px,8vw,115px)] font-semibold leading-[1.7] text-foreground">{w}</span>
+          <span className="t-h1 text-foreground leading-[1.7]">{w}</span>
           <ThinStar className="size-10 md:size-[58px]" />
         </span>
       ))}

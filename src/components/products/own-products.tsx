@@ -54,12 +54,12 @@ export async function OwnProducts({ className }: { className?: string }) {
                 </span>
               </h3>
               <p className="mt-4 font-sans text-base font-medium text-foreground">{p.subtitle}</p>
-              <div className="mt-4 space-y-4 font-sans text-lg leading-[1.75] text-muted-foreground">
+              <div className="t-lead mt-4 space-y-4 text-muted-foreground">
                 {p.body.map((b) => <p key={b}>{b}</p>)}
               </div>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {p.tags.map((tag) => (
-                  <li key={tag} className="rounded-full border border-foreground/10 bg-foreground/[0.04] px-3 py-1.5 font-sans text-[13px] font-medium text-muted-foreground">{tag}</li>
+                  <li key={tag} className="rounded-full border border-foreground/10 bg-foreground/[0.04] px-3 py-1.5 font-sans text-sm font-medium text-muted-foreground">{tag}</li>
                 ))}
               </ul>
               <PillButton href={p.href} className="mt-5 normal-case">{p.cta}</PillButton>

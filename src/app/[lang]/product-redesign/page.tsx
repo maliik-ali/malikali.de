@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** The two goals clients come with, in the words of a founder who sees the symptoms. */
 const problems = (t: T) => [
   {
-    title: t("New users never pay", "Neue Nutzer zahlen nie"),
+    title: t("New Users Never Pay", "Neue Nutzer zahlen nie"),
     signs: [
       t("They sign up, click around and don’t come back", "Sie registrieren sich, klicken herum und kommen nicht wieder"),
       t("The trial ends before they see what your product can do for them", "Der Test endet, bevor sie den Nutzen Ihres Produkts sehen"),
@@ -50,7 +50,7 @@ const problems = (t: T) => [
     fix: t("I redesign the way to the first success, and ask for the payment right after it.", "Ich gestalte den Weg zum ersten Erfolg neu und platziere das Upgrade direkt danach."),
   },
   {
-    title: t("Existing users never upgrade", "Bestandskunden upgraden nie"),
+    title: t("Existing Users Never Upgrade", "Bestandskunden upgraden nie"),
     signs: [
       t("You launched a new feature and almost nobody opens it", "Sie haben ein neues Feature gelauncht und kaum jemand öffnet es"),
       t("Loyal users still pay for the smallest plan", "Treue Nutzer zahlen noch immer den kleinsten Tarif"),
@@ -84,14 +84,14 @@ export default async function ProductRedesignPage() {
 
       <Sheet tone="dark">
         <div className="container-site">
-          <Head n="01" label={t("Sound familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t convert.", "Sie verkauft nur nicht.")}>
+          <Head n="01" label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS Works.", "Ihre SaaS funktioniert.")} tone={t("It Just Doesn’t Convert.", "Sie verkauft nur nicht.")}>
             {t("Look at the signs. If you nod twice, your screens are losing you money.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld.")}
           </Head>
           <div className="grid gap-3.5 md:grid-cols-2">
             {problems(t).map((p, i) => (
               <Reveal key={p.title} delay={0.08 * i} className="h-full">
                 <article className="r-card flex h-full flex-col border border-foreground/10 bg-card p-7 md:p-10">
-                  <h3 className="font-display text-[clamp(26px,2.7vw,38px)] font-medium leading-tight tracking-[-0.03em]">{p.title}</h3>
+                  <h3 className="t-h3">{p.title}</h3>
                   <ul className="mb-9 mt-6 divide-y divide-foreground/10 border-y border-foreground/10 font-sans text-base leading-relaxed text-foreground/80">
                     {p.signs.map((s) => <li key={s} className="py-3.5">{s}</li>)}
                   </ul>
@@ -107,7 +107,7 @@ export default async function ProductRedesignPage() {
 
       <Sheet tone="dark">
         <div className="container-site">
-          <Head n="03" label={t("Before & after", "Vorher & nachher")} title={t("Same product.", "Gleiches Produkt.")} tone={t("A completely different first impression.", "Ein ganz anderer erster Eindruck.")}>
+          <Head n="03" label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
             {t("Users judge your product in seconds. Drag the slider to see what a redesign changes.", "Nutzer beurteilen Ihr Produkt in Sekunden. Ziehen Sie den Regler und sehen Sie, was ein Redesign verändert.")}
           </Head>
           <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
@@ -116,12 +116,12 @@ export default async function ProductRedesignPage() {
               <p className="mt-3 font-sans text-sm text-foreground/65">{t("The old page is redrawn as a sketch. The new one is the real design.", "Die alte Seite ist als Skizze nachgezeichnet. Die neue ist das echte Design.")}</p>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-foreground/65">{t("EdTech platform, 1M+ users", "EdTech-Plattform, über 1 Mio. Nutzer")}</p>
-              <h3 className="mt-4 text-balance font-display text-[clamp(28px,2.9vw,42px)] font-medium leading-[1.08] tracking-[-0.035em]">{t("From cluttered pages to focused learning", "Von überladenen Seiten zu fokussiertem Lernen")}</h3>
+              <p className="t-label text-foreground/65">{t("EdTech Platform, 1M+ Users", "EdTech-Plattform, über 1 Mio. Nutzer")}</p>
+              <h3 className="t-h3 mt-4 text-balance">{t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen")}</h3>
               <dl className="mt-7 grid grid-cols-[88px_1fr] gap-x-4 gap-y-5 border-t border-foreground/15 pt-6 font-sans text-base leading-relaxed text-foreground/70">
                 {caseFacts.map(([k, v], i) => (
                   <div key={k} className={cn("contents", i === caseFacts.length - 1 && "font-semibold text-foreground")}>
-                    <dt className="font-display text-xs font-medium uppercase leading-[1.625rem] tracking-[0.16em]">{k}</dt>
+                    <dt className="t-label leading-[1.625rem]">{k}</dt>
                     <dd>{v}</dd>
                   </div>
                 ))}
@@ -137,7 +137,7 @@ export default async function ProductRedesignPage() {
 
       <Sheet tone="paper">
         <div className="container-site">
-          <Head n="06" label={t("Lost revenue calculator", "Umsatzrechner")} title={t("What is a confusing product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("costing you every month?", "jeden Monat?")}>
+          <Head n="06" label={t("Lost Revenue Calculator", "Umsatzrechner")} title={t("What Is a Confusing Product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("Costing You Every Month?", "jeden Monat?")}>
             {t("Enter your own numbers. The calculation uses a +15% lift, the result of my EdTech case study.", "Geben Sie Ihre Zahlen ein. Die Rechnung nutzt +15 % Conversion, das Ergebnis meiner EdTech-Fallstudie.")}
           </Head>
           <Reveal><LostRevenue /></Reveal>
@@ -146,7 +146,7 @@ export default async function ProductRedesignPage() {
 
       <Sheet tone="dark" id="calculator">
         <div className="container-site">
-          <Head n="07" label={t("Choose your result", "Ergebnis wählen")} title={t("Which result", "Welches Ergebnis")} tone={t("do you want first?", "möchten Sie zuerst?")}>
+          <Head n="07" label={t("Choose Your Result", "Ergebnis wählen")} title={t("Which Result", "Welches Ergebnis")} tone={t("Do You Want First?", "möchten Sie zuerst?")}>
             {t("Take the one that hurts most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}
           </Head>
           <ModuleCalculator initial="onboarding" />
@@ -163,11 +163,11 @@ export default async function ProductRedesignPage() {
       {/* Questions, then the form for visitors who can't decide */}
       <Sheet tone="paper" className="md:pb-32">
         <div className="container-site">
-          <Head n="11" label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("before you book.", "vor der Buchung.")} />
+          <Head n="11" label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("Before You Book.", "vor der Buchung.")} />
           <div className="mx-auto max-w-[860px] border-t border-foreground/15">
             {faq(t).map(([q, a]) => (
               <details key={q} className="group border-b border-foreground/15">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-medium text-foreground md:text-xl [&::-webkit-details-marker]:hidden">
+                <summary className="t-h4 flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-foreground [&::-webkit-details-marker]:hidden">
                   {q}
                   <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full text-2xl font-light transition-[rotate,background-color] inset-ring inset-ring-foreground/20 group-open:rotate-45 group-open:bg-primary">+</span>
                 </summary>
@@ -178,16 +178,16 @@ export default async function ProductRedesignPage() {
 
           <div id="ask" className="mt-24 grid scroll-mt-8 items-start gap-10 border-t border-foreground/15 pt-20 md:mt-32 md:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-12">
-              <h2 className="t-h2 text-balance text-[clamp(36px,5vw,70px)] font-medium leading-[1.06] tracking-[-0.035em]">{t("Where is your product", "Wo verliert Ihr Produkt")} <span className="text-foreground/50">{t("losing customers?", "Kunden?")}</span></h2>
-              <p className="mt-6 max-w-[480px] text-pretty font-sans text-lg leading-relaxed text-foreground/70">{t("Not sure which result you need? Send me your link. I look at your product and tell you which one I would fix first. Free, by email, no call.", "Nicht sicher, welches Ergebnis Sie brauchen? Schicken Sie mir Ihren Link. Ich sehe mir Ihr Produkt an und sage Ihnen, womit ich anfangen würde. Kostenlos, per E-Mail, ohne Call.")}</p>
+              <h2 className="t-h2 text-balance">{t("Where Is Your Product", "Wo verliert Ihr Produkt")} <span className="text-foreground/50">{t("Losing Customers?", "Kunden?")}</span></h2>
+              <p className="t-lead mt-6 max-w-[480px] text-pretty text-foreground/70">{t("Not sure which result you need? Send me your link. I look at your product and tell you which one I would fix first. Free, by email, no call.", "Nicht sicher, welches Ergebnis Sie brauchen? Schicken Sie mir Ihren Link. Ich sehe mir Ihr Produkt an und sage Ihnen, womit ich anfangen würde. Kostenlos, per E-Mail, ohne Call.")}</p>
               <p className="mt-6 flex items-center gap-3 font-sans text-foreground/70"><span aria-hidden className="size-2.5 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />{t("Reply within 24 hours, Mon–Fri, Stuttgart time", "Antwort innerhalb von 24 Stunden, Mo–Fr")}</p>
               <div className="mt-9 flex items-center gap-4 border-t border-foreground/15 pt-7">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={aboutImage} alt="" loading="lazy" className="size-16 shrink-0 rounded-full object-cover object-top" />
-                <p className="font-sans text-foreground/70"><span className="block font-display text-lg font-semibold text-foreground">Malik Ali</span>{t("Senior Product Designer, MSc UX Design", "Senior Product Designer, M.Sc. UX Design")}</p>
+                <p className="font-sans text-foreground/70"><span className="t-h4 block text-foreground">Malik Ali</span>{t("Senior Product Designer, MSc UX Design", "Senior Product Designer, M.Sc. UX Design")}</p>
               </div>
               <p className="mt-9 font-sans text-foreground/70">{t("Already know what you need?", "Sie wissen schon, was Sie brauchen?")}</p>
-              <PillButton href="#calculator" size="lg" className="mt-3">{t("Choose your result", "Ergebnis wählen")}</PillButton>
+              <PillButton href="#calculator" size="lg" className="mt-3">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
             </Reveal>
             <Reveal delay={0.08}><LinkForm /></Reveal>
           </div>

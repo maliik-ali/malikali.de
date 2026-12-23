@@ -44,7 +44,7 @@ export const offers = (t: T): Offer[] => [
     ],
     href: "/contact",
     cta: t("Get my audit", "Audit anfragen"),
-    pillar: t("Stay compliant", "Rechtssicher bleiben"),
+    pillar: t("Stay Compliant", "Rechtssicher bleiben"),
     save: t("Prioritized fix list in 3 days", "Priorisierte Fix-Liste in 3 Tagen"),
   },
   {
@@ -70,7 +70,7 @@ export const offers = (t: T): Offer[] => [
     cta: t("Get my redesign", "Redesign anfragen"),
     highlight: true,
     badge: t("Most popular", "Am beliebtesten"),
-    pillar: t("Convert more", "Mehr konvertieren"),
+    pillar: t("Convert More", "Mehr konvertieren"),
     save: t("All 4 together: you save €970", "Alle 4 zusammen: Sie sparen 970 €"),
   },
   {
@@ -94,7 +94,7 @@ export const offers = (t: T): Offer[] => [
     ],
     href: "/contact",
     cta: t("Get my design system", "Design-System anfragen"),
-    pillar: t("Ship faster", "Schneller liefern"),
+    pillar: t("Ship Faster", "Schneller liefern"),
     save: t("Figma library + developer docs", "Figma-Bibliothek + Entwickler-Doku"),
   },
 ];
@@ -156,7 +156,7 @@ export const BUNDLE_DISCOUNT = 0.1; // 2–3 modules
 export const ALL_FOUR_PRICE = 3490; // all 4 modules, instead of €4,460
 export const QUICK_WINS_VALUE = 290;
 export const quickWins = (t: T) => ({
-  name: t("Quick-Wins list", "Quick-Wins-Liste"),
+  name: t("Quick-Wins List", "Quick-Wins-Liste"),
   value: QUICK_WINS_VALUE,
   text: t("10 fixes your team can ship this week", "10 Verbesserungen, die Ihr Team diese Woche umsetzen kann"),
 }); // free with 2+ modules

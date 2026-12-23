@@ -14,7 +14,7 @@ export async function HomeAbout() {
         <Reveal className="flex items-start justify-between gap-8">
           <div>
             <SectionTag>{t("About Me", "Über mich")}</SectionTag>
-            <h2 className="t-h2 mt-4 max-w-[1116px] text-foreground">{t("Product Designer based in Stuttgart, Germany", "Product Designer aus Stuttgart")}</h2>
+            <h2 className="t-h2 mt-4 max-w-[1116px] text-foreground">{t("Product Designer Based in Stuttgart, Germany", "Product Designer aus Stuttgart")}</h2>
           </div>
           <ZMark className="hidden size-[98px] shrink-0 md:block" />
         </Reveal>
@@ -53,7 +53,7 @@ export async function HomeAbout() {
               {stats(t).map((s) => (
                 <div key={s.label} className="pl-4 first:pl-0">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-[clamp(24px,2.4vw,32px)] font-bold text-accent">{s.value.endsWith("★") ? (
+                  <dd className="t-h3 text-accent">{s.value.endsWith("★") ? (
                       <>
                         <CountUp value={s.value.slice(0, -1)} />
                         <svg viewBox="0 0 24 24" aria-hidden className="ml-0.5 inline-block size-[0.55em] -translate-y-[0.3em] fill-current">
@@ -63,7 +63,7 @@ export async function HomeAbout() {
                     ) : (
                       <CountUp value={s.value} />
                     )}</dd>
-                  <dd className="font-sans text-sm text-foreground md:text-base">{s.label}</dd>
+                  <dd className="font-sans text-base text-foreground">{s.label}</dd>
                 </div>
               ))}
             </dl>

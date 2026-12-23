@@ -73,19 +73,19 @@ export function LostRevenue() {
       <div data-theme="dark" className="r-card relative flex flex-col overflow-hidden bg-ink p-6 text-white md:p-10">
         <span aria-hidden className="absolute -inset-x-1/4 -bottom-3/5 h-full bg-[radial-gradient(closest-side,rgb(201_243_29/0.18),transparent)]" />
         <p className="relative font-sans text-white/70">{t("Revenue you’re leaving on the table every month*", "Umsatz, den Sie jeden Monat liegen lassen*")}</p>
-        <output className="relative mt-5 block break-words font-display text-[clamp(52px,7vw,104px)] font-light leading-none tracking-[-0.055em] text-primary tabular-nums">{money(lost)}</output>
+        <output className="t-h1 relative mt-5 block break-words text-primary tabular-nums">{money(lost)}</output>
         <dl className="relative mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-white/10">
           {results.map(([label, value]) => (
             <div key={label} className="flex flex-col justify-between gap-1.5 bg-[#161616] p-4 md:p-5">
               <dt className="font-sans text-sm text-white/65">{label}</dt>
-              <dd className="font-display text-xl font-medium tracking-[-0.02em] tabular-nums md:text-2xl">{value}</dd>
+              <dd className="t-h4 tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>
         <p className="relative my-6 font-sans text-sm leading-relaxed text-white/65">
           {t("*Lifetime value of the extra customers you’d win each month at +15% conversion. An estimate, not a promise.", "*Kundenwert der zusätzlichen Kunden pro Monat bei +15 % Conversion. Eine Schätzung, kein Versprechen.")}
         </p>
-        <PillButton href="#calculator" size="lg" className="relative mt-auto self-start">{t("Choose your result", "Ergebnis wählen")}</PillButton>
+        <PillButton href="#calculator" size="lg" className="relative mt-auto self-start">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
       </div>
     </div>
   );

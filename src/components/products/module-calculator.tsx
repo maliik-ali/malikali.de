@@ -71,8 +71,8 @@ export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) 
               </span>
               <span className="flex-1">
                 <span className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-display text-xl font-bold text-foreground">{m.name}</span>
-                  <span className="font-display text-xl font-bold text-foreground">{eur(m.price)}</span>
+                  <span className="t-h4 text-foreground">{m.name}</span>
+                  <span className="t-h4 text-foreground">{eur(m.price)}</span>
                 </span>
                 <span className="mt-1 block font-sans text-base text-accent">{m.outcome}</span>
                 <span className="mt-2 block font-sans text-sm text-foreground/60">{m.screen}: {m.includes} · {m.days} {t("days", "Tage")}</span>
@@ -87,8 +87,8 @@ export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) 
           </span>
           <span className="flex-1">
             <span className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-xl font-bold text-foreground">{t("Add-on", "Extra")}: {addOn.name}</span>
-              <span className="font-display text-xl font-bold text-foreground">+{eur(addOn.price)}</span>
+              <span className="t-h4 text-foreground">{t("Add-on", "Extra")}: {addOn.name}</span>
+              <span className="t-h4 text-foreground">+{eur(addOn.price)}</span>
             </span>
             <span className="mt-1 block font-sans text-base text-accent">{addOn.outcome}</span>
             <span className="mt-2 block font-sans text-sm text-foreground/60">{addOn.screen}: {addOn.includes}</span>
@@ -97,8 +97,8 @@ export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) 
       </fieldset>
 
       <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-70">{t("Your fixed price", "Ihr Festpreis")}</p>
-        <p className="mt-4 font-display text-[clamp(56px,6vw,80px)] font-bold leading-none">{eur(total)}</p>
+        <p className="t-label opacity-70">{t("Your Fixed Price", "Ihr Festpreis")}</p>
+        <p className="t-h2 mt-4">{eur(total)}</p>
         <p className="mt-3 font-sans text-sm opacity-75">{chosen.length ? t(`delivered in about ${days} working days`, `Lieferung in ca. ${days} Werktagen`) : t("choose at least one result", "mindestens ein Ergebnis wählen")}</p>
         <dl className="mt-6 space-y-2 border-t border-black/15 pt-6 font-sans text-sm">
           <div className="flex justify-between"><dt>{t("Results", "Ergebnisse")} ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>

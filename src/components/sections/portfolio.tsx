@@ -93,7 +93,7 @@ export function PortfolioCard({ project, className }: { project: Project; classN
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="t-btn pointer-events-none absolute z-20 hidden size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-0.5 rounded-full bg-primary text-[14px] text-primary-foreground md:flex"
+            className="t-btn pointer-events-none absolute z-20 hidden size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-0.5 rounded-full bg-primary text-sm text-primary-foreground md:flex"
           >
             {t("View", "Ansehen")} <ArrowUpRight className="size-4" />
           </motion.span>

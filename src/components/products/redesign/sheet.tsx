@@ -25,16 +25,16 @@ export function Sheet({ tone, id, className, children }: { tone: "dark" | "paper
 export function Head({ n, label, title, tone, children }: { n: string; label: string; title: string; tone?: string; children?: React.ReactNode }) {
   return (
     <Reveal className="mx-auto mb-12 max-w-[940px] text-center md:mb-20">
-      <p className="flex items-center justify-center gap-2.5 font-display text-xs font-medium uppercase tracking-[0.2em] text-foreground/70">
+      <p className="t-label flex items-center justify-center gap-2.5 text-foreground/70">
         <span aria-hidden className="size-1.5 rounded-full bg-current" />
         <span aria-hidden className="font-bold text-accent">{n}</span>
         {label}
       </p>
-      <h2 className="t-h2 mt-5 text-balance text-[clamp(36px,5vw,70px)] font-medium leading-[1.06] tracking-[-0.035em] text-foreground">
+      <h2 className="t-h2 mt-5 text-balance text-foreground">
         {title}
         {tone && <> <span className="inline-block text-foreground/50">{tone}</span></>}
       </h2>
-      {children && <p className="mx-auto mt-6 max-w-[620px] text-pretty font-sans text-base leading-relaxed text-foreground/70 md:text-lg md:leading-relaxed">{children}</p>}
+      {children && <p className="t-lead mx-auto mt-6 max-w-[620px] text-pretty text-foreground/70">{children}</p>}
     </Reveal>
   );
 }

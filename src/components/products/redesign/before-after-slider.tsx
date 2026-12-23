@@ -41,7 +41,7 @@ function OldPageSketch() {
 export function BeforeAfterSlider() {
   const t = useT();
   const [pos, setPos] = useState(38);
-  const tag = "pointer-events-none absolute top-3 rounded-full px-3 py-1.5 font-display text-[11px] font-medium uppercase tracking-[0.16em] md:top-5 md:px-4 md:py-2 md:text-xs";
+  const tag = "pointer-events-none absolute top-3 rounded-full px-3 py-1.5 font-display text-xs font-medium uppercase tracking-[0.16em] md:top-5 md:px-4 md:py-2";
   return (
     <div className="relative aspect-video select-none overflow-hidden rounded-[20px] has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary md:rounded-[28px]">
       <OldPageSketch />

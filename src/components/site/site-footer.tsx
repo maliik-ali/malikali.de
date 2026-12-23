@@ -15,7 +15,7 @@ export async function SiteFooter() {
         <div className="mx-auto max-w-[1084px]">
           <Reveal className="flex flex-col items-center text-center">
             <p className="t-giant text-primary light:text-foreground">{t("Let’s Talk", "Sprechen wir")}</p>
-            <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,80px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
+            <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,72px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
               {site.email}
             </a>
             <CircleButton href={site.contactForm} className="mt-14">{text.contact}</CircleButton>
@@ -23,8 +23,8 @@ export async function SiteFooter() {
 
           <div className="mt-24 grid gap-12 md:grid-cols-[282px_1fr_auto] md:gap-8">
             <div>
-              <p className="t-h4 text-foreground">{t("About me", "Über mich")}</p>
-              <p className="mt-8 font-sans text-base leading-[1.875] text-soft">
+              <p className="t-h4 text-foreground">{t("About Me", "Über mich")}</p>
+              <p className="mt-8 font-sans text-base leading-[1.75] text-soft">
                 {t(
                   "Digital Product Designer. I help startups & founders turn their ideas into clean, scalable digital products.",
                   "Digital Product Designer. Ich helfe Startups und Gründern, ihre Ideen in klare, skalierbare digitale Produkte zu verwandeln."

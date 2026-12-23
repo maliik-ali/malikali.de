@@ -7,8 +7,8 @@ import { Head, Marquee, Sheet } from "./sheet";
 export async function OneDesigner() {
   const t = await getT();
   const rows: [string, boolean?][][] = [
-    [[t("Product redesign", "Produkt-Redesign"), true], [t("Landing pages", "Landingpages")], [t("User flows", "User Flows")], [t("Onboarding", "Onboarding"), true], [t("Pricing pages", "Preisseiten")], [t("Checkout", "Checkout")]],
-    [[t("Cancel flows", "Kündigungsprozesse")], [t("Upgrade screens", "Upgrade-Screens"), true], [t("SaaS dashboards", "SaaS-Dashboards")], [t("Mobile screens", "Mobile Screens")], [t("Developer handoff", "Entwickler-Übergabe"), true], [t("Prototypes", "Prototypen")]],
+    [[t("Product Redesign", "Produkt-Redesign"), true], [t("Landing Pages", "Landingpages")], [t("User Flows", "User Flows")], [t("Onboarding", "Onboarding"), true], [t("Pricing Pages", "Preisseiten")], [t("Checkout", "Checkout")]],
+    [[t("Cancel Flows", "Kündigungsprozesse")], [t("Upgrade Screens", "Upgrade-Screens"), true], [t("SaaS Dashboards", "SaaS-Dashboards")], [t("Mobile Screens", "Mobile Screens")], [t("Developer Handoff", "Entwickler-Übergabe"), true], [t("Prototypes", "Prototypen")]],
   ];
   const compare = [
     [t("Price", "Preis"), t("An estimate that can grow", "Eine Schätzung, die wachsen kann"), t("Fixed, from €690", "Fest, ab 690 €")],
@@ -20,7 +20,7 @@ export async function OneDesigner() {
   return (
     <Sheet tone="dark">
       <div className="container-site">
-        <Head n="05" label={t("One senior designer", "Ein Senior-Designer")} title={t("From first sketch to handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("one point of contact.", "ein Ansprechpartner.")}>
+        <Head n="05" label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From First Sketch to Handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("One Point of Contact.", "ein Ansprechpartner.")}>
           {t("No agency layers, no junior hand-offs. You work directly with the designer who does the work.", "Keine Agentur-Ebenen, keine Weitergabe an Junioren. Sie arbeiten direkt mit dem Designer, der die Arbeit macht.")}
         </Head>
       </div>
@@ -28,7 +28,7 @@ export async function OneDesigner() {
         {rows.map((row, i) => (
           <Marquee key={i} reverse={i === 1} seconds={i ? 80 : 70}>
             {row.map(([label, on]) => (
-              <span key={label} className={cn("mr-3 whitespace-nowrap rounded-full px-6 py-3.5 font-display text-lg tracking-[-0.025em] md:px-8 md:py-5 md:text-[28px] md:leading-8", on ? "bg-primary text-ink" : "text-foreground/85 inset-ring inset-ring-foreground/20")}>{label}</span>
+              <span key={label} className={cn("t-h4 mr-3 whitespace-nowrap rounded-full px-6 py-3.5 md:px-8 md:py-5", on ? "bg-primary text-ink" : "text-foreground/85 inset-ring inset-ring-foreground/20")}>{label}</span>
             ))}
           </Marquee>
         ))}
@@ -37,9 +37,9 @@ export async function OneDesigner() {
         <table className="mx-auto w-full max-w-[940px] border-separate border-spacing-0 text-left font-sans text-sm sm:text-base">
           <caption className="sr-only">{t("Product Redesign compared with a typical agency project", "Produkt-Redesign im Vergleich zum typischen Agenturprojekt")}</caption>
           <thead>
-            <tr className="font-display text-base sm:text-lg">
+            <tr className="font-display text-base">
               <td className="w-[22%]" />
-              <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical agency project", "Typisches Agenturprojekt")}</th>
+              <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical Agency Project", "Typisches Agenturprojekt")}</th>
               <th scope="col" className="rounded-t-[22px] bg-primary p-3 align-bottom font-semibold text-primary-foreground sm:p-5">{t("Product Redesign", "Produkt-Redesign")}</th>
             </tr>
           </thead>
