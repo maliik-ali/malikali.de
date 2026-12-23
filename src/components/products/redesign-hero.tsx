@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { AuroraText } from "@/components/site/aurora-text";
 import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
-import { Ribbon } from "@/components/site/ribbon";
+import { Ripple } from "@/components/site/ripple";
 import { getT } from "@/lib/i18n-server";
 
 /** Centered hero of /product-redesign: who it is for, the result, one button. A dark rounded stage in both themes, like /offer. */
@@ -11,9 +11,7 @@ export async function ProductRedesignHero() {
   return (
     <section data-theme="dark" className="bg-background p-2 text-foreground md:p-3">
       <div className="relative isolate flex flex-col justify-center overflow-hidden rounded-[24px] bg-[#050505] pb-16 pt-32 md:min-h-[min(calc(100dvh-1.5rem),940px)] md:rounded-[32px] md:pb-14 md:pt-28">
-        {/* Same ribbon and glow as the case study heroes (PageBanner) */}
-        <Ribbon className="-z-10 opacity-90" />
-        <div aria-hidden className="glow -left-[70px] top-[400px] -z-10 size-[192px]" />
+        <Ripple className="-z-10" mainCircleSize={300} mainCircleOpacity={0.16} numCircles={8} gap={150} />
         <div className="container-site">
           <Reveal className="@container text-center">
             <p className="t-lead text-balance font-semibold text-foreground">
