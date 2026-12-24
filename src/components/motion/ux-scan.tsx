@@ -41,7 +41,7 @@ export function UxScan() {
       const marks = q("[data-mark]");
       setDone(false);
 
-      const line = gsap.timeline({ paused: true, onComplete: () => setDone(true) });
+      const line = gsap.timeline({ paused: true });
       line
         .set(stage.current, { "--pos": "100%" }, 0)
         .set(q("[data-after]"), { opacity: 0 }, 0)
@@ -64,7 +64,7 @@ export function UxScan() {
       const sweep = last + 1.7;
       line
         .to([marks, q("[data-tag]")], { opacity: 0, duration: 0.3 }, sweep - 0.15)
-        .set(q("[data-after]"), { opacity: 1 }, sweep)
+        .set(q("[data-after]"), { opacity: 1, onComplete: () => setDone(true) }, sweep)
         // Fast throw, small rebound, then a slow way back to the middle
         .to(stage.current, { "--pos": "14%", duration: 0.55, ease: "power3.out" }, sweep)
         .to(stage.current, { "--pos": "20%", duration: 0.4, ease: "power2.inOut" }, ">")
