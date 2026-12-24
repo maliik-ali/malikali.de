@@ -5,6 +5,23 @@ import { cn } from "@/lib/utils";
 import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
+/** One side of the comparison. Rows share a minimum height, so both cards line up. */
+function CompareList({ rows, good }: { rows: string[][]; good?: boolean }) {
+  return (
+    <ul className="mt-5 font-sans text-base">
+      {rows.map(([label, text]) => (
+        <li key={label} className="flex min-h-[66px] items-center gap-3.5 border-t border-ink/10 py-2.5 leading-snug">
+          <Mark good={good} />
+          <span>
+            <span className="block text-sm text-ink/65">{label}</span>
+            <span className={cn("block", good ? "font-semibold" : "text-ink/75")}>{text}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Why me: the person who does the work, the credentials, and the comparison with an agency project. */
 export async function OneDesigner() {
   const t = await getT();
@@ -21,7 +38,7 @@ export async function OneDesigner() {
     [t("If it’s late", "Bei Verspätung"), t("You wait", "Sie warten"), t("You get your money back", "Sie bekommen Ihr Geld zurück")],
   ];
   return (
-    <Sheet tone="white">
+    <Sheet tone="grey">
       <div className="container-site">
         <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From idea to live product,", "Von der Idee bis zum fertigen Produkt,")} tone={t("one point of contact.", "ein Ansprechpartner.")}>
           {t("You work directly with me. No account managers, no juniors.", "Sie arbeiten direkt mit mir. Keine Account-Manager, keine Junioren.")}
@@ -45,29 +62,16 @@ export async function OneDesigner() {
                 </div>
               ))}
             </dl>
-            <table className="w-full border-separate border-spacing-0 text-left font-sans text-sm sm:text-base">
-              <caption className="sr-only">{t("Working with me compared with a typical agency project", "Die Arbeit mit mir im Vergleich zum typischen Agenturprojekt")}</caption>
-              <thead>
-                <tr className="font-display">
-                  <td className="w-[19%] sm:w-[20%]" />
-                  <th scope="col" className="w-[42%] rounded-t-[22px] bg-primary px-3 pb-4 pt-5 align-bottom text-base font-semibold text-primary-foreground sm:px-6 sm:pt-7 sm:text-xl">{t("Working with me", "Arbeit mit mir")}</th>
-                  <th scope="col" className="px-3 pb-4 pt-5 align-bottom text-base font-medium text-foreground/70 sm:px-6 sm:pt-7 sm:text-xl">{t("Typical agency", "Typische Agentur")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {compare.map(([k, them, me], i) => (
-                  <tr key={k}>
-                    <th scope="row" className="border-t border-foreground/15 py-4 pr-2 font-semibold text-foreground sm:py-5">{k}</th>
-                    <td className={cn("border-t border-black/15 bg-primary px-3 py-4 font-semibold text-primary-foreground sm:px-6 sm:py-5", i === compare.length - 1 && "rounded-b-[22px]")}>
-                      <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"><Mark solid />{me}</span>
-                    </td>
-                    <td className="border-t border-foreground/15 px-3 py-4 text-foreground/70 sm:px-6 sm:py-5">
-                      <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"><Mark />{them}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="grid gap-3.5 sm:grid-cols-[1.12fr_1fr] sm:items-center sm:gap-0">
+              <div className="r-card relative z-10 bg-white p-6 text-ink shadow-[0_24px_50px_-22px_rgb(0_0_0/0.28)] sm:p-8">
+                <h3 className="font-display text-xl font-semibold">{t("Working with me", "Arbeit mit mir")}</h3>
+                <CompareList good rows={compare.map(([k, , me]) => [k, me])} />
+              </div>
+              <div className="rounded-[32px] bg-[#e4e7e2] p-6 text-ink sm:-ml-8 sm:rounded-l-none sm:py-6 sm:pl-16 sm:pr-7">
+                <h3 className="font-display text-xl font-medium text-ink/70">{t("Typical agency", "Typische Agentur")}</h3>
+                <CompareList rows={compare.map(([k, them]) => [k, them])} />
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>
