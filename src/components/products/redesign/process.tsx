@@ -1,8 +1,9 @@
 import { Reveal } from "@/components/site/reveal";
 import { getT } from "@/lib/i18n-server";
+import { StepPicture } from "./process-pictures";
 import { Head, Sheet } from "./sheet";
 
-/** Three short steps in one row, joined by a line. */
+/** Three steps, one card each: a small animated picture, how long it takes, and what happens. */
 export async function Process() {
   const t = await getT();
   const steps = [
@@ -16,16 +17,19 @@ export async function Process() {
         <Head label={t("How It Works", "So funktioniert es")} title={t("Three steps", "Drei Schritte")} tone={t("to screens that convert.", "zu Screens, die verkaufen.")}>
           {t("No calls needed. The clock starts when your form is complete.", "Kein Call nötig. Die Zeit läuft, sobald Ihr Formular vollständig ist.")}
         </Head>
-        <ol className="grid md:grid-cols-3">
+        <ol className="grid gap-3.5 lg:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <Reveal delay={0.1 * i} className="relative h-full pb-12 pl-20 md:pb-0 md:pl-0 md:pr-10">
-                {/* Line to the next step: down on phones, to the right from tablet up */}
-                {i < steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-7 top-14 w-px bg-foreground/20 md:bottom-auto md:left-14 md:right-0 md:top-7 md:h-px md:w-auto" />}
-                <span aria-hidden className="absolute left-0 top-0 grid size-14 place-items-center rounded-full bg-primary font-display text-xl font-semibold text-ink md:static">{i + 1}</span>
-                <p className="t-label pt-1 text-primary md:mt-8 md:pt-0">{s.time}</p>
-                <h3 className="t-h3 mt-3 text-balance">{s.title}</h3>
-                <p className="mt-3 max-w-[40ch] text-pretty font-sans text-base leading-relaxed text-foreground/70">{s.text}</p>
+              <Reveal delay={0.1 * i} className="r-card h-full bg-[#161616] p-3 inset-ring inset-ring-white/10 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center">
+                <StepPicture step={i} />
+                <div className="px-4 pb-6 pt-7 md:px-6">
+                  <p className="flex items-center gap-3 font-sans text-sm font-semibold">
+                    <span aria-hidden className="grid size-8 place-items-center rounded-full bg-primary font-display text-ink">{i + 1}</span>
+                    <span className="rounded-full px-3 py-1.5 text-white/85 inset-ring inset-ring-white/20">{s.time}</span>
+                  </p>
+                  <h3 className="t-h3 mt-5 text-balance">{s.title}</h3>
+                  <p className="mt-3 text-pretty font-sans text-base leading-relaxed text-foreground/70">{s.text}</p>
+                </div>
               </Reveal>
             </li>
           ))}
