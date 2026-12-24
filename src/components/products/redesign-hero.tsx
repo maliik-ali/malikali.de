@@ -19,7 +19,7 @@ export async function ProductRedesignHero() {
             <p className="t-lead text-balance font-semibold text-foreground">
               {t("For SaaS founders with more sign-ups than sales", "Für SaaS-Gründer mit mehr Registrierungen als Verkäufen")}
             </p>
-            {/* Sized so the first line runs from the logo to the header button */}
+            {/* Sized so the first line runs across the full content width */}
             <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case sm:text-[calc(100cqw/8.5)]">
               {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <AuroraText speed={1.5}>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
             </h1>
