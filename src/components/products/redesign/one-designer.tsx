@@ -32,9 +32,9 @@ export async function OneDesigner() {
   ];
   const compare = [
     [t("Price", "Preis"), t("An estimate that can grow", "Eine Schätzung, die wachsen kann"), t("Fixed, from €690", "Fest, ab 690 €")],
-    [t("Start", "Start"), t("Calls, a brief, a proposal", "Calls, Briefing, Angebot"), t("One form, 10 minutes", "Ein Formular, 10 Minuten")],
     [t("Delivery", "Lieferung"), t("Weeks or months", "Wochen oder Monate"), t("5–7 working days per result", "5–7 Werktage pro Ergebnis")],
-    [t("Your time", "Ihre Zeit"), t("Regular meetings", "Regelmäßige Meetings"), t("Comments in Figma", "Kommentare in Figma")],
+    [t("Your contact", "Ihr Kontakt"), t("An account manager", "Ein Account-Manager"), t("Me, directly", "Direkt ich")],
+    [t("Focus", "Fokus"), t("Every kind of client", "Kunden jeder Art"), t("SaaS and AI platforms", "SaaS- und KI-Plattformen")],
     [t("If it’s late", "Bei Verspätung"), t("You wait", "Sie warten"), t("You get your money back", "Sie bekommen Ihr Geld zurück")],
   ];
   return (
