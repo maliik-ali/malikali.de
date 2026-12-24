@@ -1,20 +1,14 @@
 import { Star } from "lucide-react";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
-import { testimonials } from "@/content/site";
+import { featuredTestimonial, testimonials } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
-import { cn } from "@/lib/utils";
-import { Head, Marquee, Sheet } from "./sheet";
-
-const Stars = ({ label, className }: { label: string; className?: string }) => (
-  <span role="img" aria-label={label} className={cn("flex gap-1 text-primary", className)}>
-    {[0, 1, 2, 3, 4].map((s) => <Star key={s} className="size-[18px] fill-current" strokeWidth={0} />)}
-  </span>
-);
+import { ReviewColumns, Stars } from "./review-columns";
+import { Head, Sheet } from "./sheet";
 
 /**
  * The numbers, then what clients say. Every figure comes from the site's own case studies or stats.
- * The reviews are real, from testimonials.json; the big one is two sentences of Andreas's, all others run below it.
+ * The reviews are real, from testimonials.json; the big one is two sentences of Andreas's, with his photo, all others drift in columns below it.
  */
 export async function Proof() {
   const t = await getT();
@@ -26,7 +20,12 @@ export async function Proof() {
   ];
   const reviews = testimonials(t);
   const lead = reviews.find((r) => r.name === "Andreas Schneider");
-  const more = reviews.filter((r) => r !== lead);
+  // Long and short reviews take turns, so the columns end up about the same height.
+  const order = ["Andrew Bennet", "Ismail Metaich", "Daniel Pantuso", "Torsten Daerr", "John Figueiredo", "Alexander Mueller"];
+  const more = reviews
+    .filter((r) => r !== lead)
+    .map((r) => ({ ...r, role: r.role.replace("🚀 ", "") }))
+    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
   const rating = t("5 out of 5 stars", "5 von 5 Sternen");
   return (
     <Sheet tone="dark">
@@ -47,30 +46,28 @@ export async function Proof() {
         </Reveal>
 
         <Reveal>
-          <figure className="mx-auto mt-24 flex max-w-[940px] flex-col items-center text-center md:mt-36">
-            <span aria-hidden className="h-[72px] font-display text-[150px] font-medium leading-none text-primary md:h-[96px] md:text-[200px]">“</span>
-            <blockquote lang="en">
-              <p className="t-h2 text-balance">I have no idea how someone can come up with so many good ideas in such a short amount of time.</p>
-              <p className="t-lead mx-auto mt-6 max-w-[620px] text-pretty text-foreground/70">This was the second time I hired Malik and it wasn’t the last time.</p>
-            </blockquote>
-            <Stars label={rating} className="mt-7" />
-            <figcaption className="mt-4 font-sans text-foreground/70"><span className="font-semibold text-foreground">{lead?.name}</span>, {lead?.role}</figcaption>
+          <figure className="mt-24 grid items-center gap-12 md:mt-36 md:grid-cols-[1fr_auto] md:gap-14 lg:gap-20">
+            <div>
+              <span aria-hidden className="block h-[60px] font-display text-[130px] font-medium leading-none text-primary md:h-[76px] md:text-[160px]">“</span>
+              <blockquote lang="en">
+                <p className="t-h2 text-balance">I have no idea how someone can come up with so many good ideas in such a short amount of time.</p>
+                <p className="t-lead mt-6 text-pretty text-foreground/70">This was the second time I hired Malik and it wasn’t the last time.</p>
+              </blockquote>
+              <figcaption className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 font-sans text-foreground/70">
+                <Stars label={rating} />
+                <span><span className="font-semibold text-foreground">{lead?.name}</span>, {lead?.role}</span>
+              </figcaption>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={featuredTestimonial(t).image} alt="Andreas Schneider" loading="lazy" className="r-card order-first ml-2 size-[170px] rotate-[6deg] border-[6px] border-white object-cover shadow-2xl md:order-none md:ml-0 md:mr-6 md:size-[200px] lg:size-[250px]" />
           </figure>
         </Reveal>
-      </div>
 
-      <ul className="sr-only">{more.map((r) => <li key={r.name} lang="en">{r.quote} {r.name}, {r.role}</li>)}</ul>
-      <Reveal className="mt-14 md:mt-20">
-        <Marquee seconds={140}>
-          {more.map((r) => (
-            <figure key={r.name} className="r-card mr-3.5 flex w-[min(440px,82vw)] shrink-0 flex-col bg-[#161616] p-7 inset-ring inset-ring-white/10 md:p-9">
-              <Stars label={rating} />
-              <blockquote lang="en" className="mt-5 text-pretty font-sans text-base leading-relaxed text-foreground/85">“{r.quote}”</blockquote>
-              <figcaption className="mt-auto pt-7 font-sans text-foreground/70"><span className="font-semibold text-foreground">{r.name}</span>, {r.role.replace("🚀 ", "")}</figcaption>
-            </figure>
-          ))}
-        </Marquee>
-      </Reveal>
+        <ul className="sr-only">{more.map((r) => <li key={r.name} lang="en">{r.quote} {r.name}, {r.role}</li>)}</ul>
+        <Reveal className="mt-14 md:mt-20">
+          <ReviewColumns reviews={more} rating={rating} />
+        </Reveal>
+      </div>
     </Sheet>
   );
 }
