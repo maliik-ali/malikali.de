@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Magnetic } from "./motion-bits";
 import { cn } from "@/lib/utils";
 
-type LinkProps = { href: string; children: React.ReactNode; className?: string };
+type LinkProps = { href: string; children: React.ReactNode; className?: string; onClick?: () => void };
 
 const isExternal = (href: string) => /^(https?:|mailto:|#)/.test(href);
 
@@ -58,6 +58,7 @@ export function PillButton({
   tone = "default",
   size = "md",
   disabled = false,
+  onClick,
 }: LinkProps & { tone?: keyof typeof PILL; size?: "md" | "lg"; disabled?: boolean }) {
   const c = PILL[tone];
   const lg = size === "lg";
@@ -97,7 +98,7 @@ export function PillButton({
     </>
   );
   if (disabled) return <a aria-disabled className={cls}>{inner}</a>;
-  return <SmartLink href={href} className={cls}>{inner}</SmartLink>;
+  return <SmartLink href={href} className={cls} onClick={onClick}>{inner}</SmartLink>;
 }
 
 /** 150px outlined circle with a lime dot that floods the circle on hover ("Default - Outline"). */

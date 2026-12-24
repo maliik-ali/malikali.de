@@ -12,7 +12,7 @@ export async function IntroStrip() {
   ];
   return (
     <section data-theme="dark" className="bg-background pb-8 pt-4 text-foreground md:pb-12 md:pt-6">
-      <p className="t-label mb-5 text-center text-foreground/70">{t("What You Get", "Was Sie bekommen")}</p>
+      <p className="t-label mb-5 text-center text-foreground/70">{t("What we aim for", "Unser Ziel")}</p>
       <ul className="sr-only">{outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
       <Marquee className="border-y border-foreground/10 py-6" seconds={60}>
         {outcomes.map((o) => (

@@ -114,7 +114,7 @@ export const modules = (t: T) => [
     id: "onboarding",
     name: t("More trials become customers", "Mehr Testnutzer werden Kunden"),
     screen: t("Onboarding", "Onboarding"),
-    outcome: t("New users reach their “aha” moment faster and stay to pay", "Neue Nutzer erreichen ihren „Aha“-Moment schneller und bleiben als zahlende Kunden"),
+    outcome: t("New users see the value sooner and start paying", "Neue Nutzer sehen den Nutzen früher und werden zahlende Kunden"),
     includes: t("Sign-up, welcome, setup and first-value screens (up to 5)", "Registrierung, Willkommen, Einrichtung und erste Erfolgserlebnisse (bis zu 5 Screens)"),
     days: 7,
     price: 1490,

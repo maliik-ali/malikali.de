@@ -7,15 +7,15 @@ import { Head, Sheet } from "./sheet";
 export async function Process() {
   const t = await getT();
   const steps = [
-    { time: t("10 Minutes", "10 Minuten"), title: t("Book and fill in the form", "Buchen & Formular ausfüllen"), text: t("Choose your result. You get an invoice and a short form: product link, test login and what should improve.", "Wählen Sie Ihr Ergebnis. Sie erhalten eine Rechnung und ein kurzes Formular: Produktlink, Test-Login und was besser werden soll.") },
-    { time: t("5–7 Working Days", "5–7 Werktage"), title: t("Redesign and prototype", "Redesign & Prototyp"), text: t("I study your product, redesign the screens for desktop and mobile, and link them into a clickable prototype.", "Ich analysiere Ihr Produkt, gestalte die Screens für Desktop und Mobile neu und verbinde sie zu einem klickbaren Prototyp.") },
-    { time: t("Your Review", "Ihr Feedback"), title: t("Revise and hand off", "Korrigieren & übergeben"), text: t("You comment in Figma and I revise once. Your developers get specs, states, assets and a video walkthrough.", "Sie kommentieren in Figma, ich überarbeite einmal. Ihre Entwickler bekommen Specs, Zustände, Assets und ein Video.") },
+    { time: t("10 minutes", "10 Minuten"), title: t("Book and fill in the form", "Buchen & Formular ausfüllen"), text: t("Choose your result. You get an invoice and a short form: product link, test login and what should improve.", "Wählen Sie Ihr Ergebnis. Sie erhalten eine Rechnung und ein kurzes Formular: Produktlink, Test-Login und was besser werden soll.") },
+    { time: t("5–7 working days", "5–7 Werktage"), title: t("Redesign and prototype", "Redesign & Prototyp"), text: t("I study your product, redesign the screens for desktop and mobile, and link them into a clickable prototype.", "Ich analysiere Ihr Produkt, gestalte die Screens für Desktop und Mobile neu und verbinde sie zu einem klickbaren Prototyp.") },
+    { time: t("Your review", "Ihr Feedback"), title: t("Revise and hand off", "Korrigieren & übergeben"), text: t("You comment in Figma and I revise once. Your developers get specs, states, assets and a video walkthrough.", "Sie kommentieren in Figma, ich überarbeite einmal. Ihre Entwickler bekommen Specs, Zustände, Assets und ein Video.") },
   ];
   return (
     <Sheet tone="dark">
       <div className="container-site">
         <Head label={t("How It Works", "So funktioniert es")} title={t("Three steps", "Drei Schritte")} tone={t("to screens that convert.", "zu Screens, die verkaufen.")}>
-          {t("No calls needed. The clock starts when your form is complete.", "Kein Call nötig. Die Zeit läuft, sobald Ihr Formular vollständig ist.")}
+          {t("The clock starts when your form is complete and the invoice is paid.", "Die Zeit läuft, sobald Ihr Formular vollständig und die Rechnung bezahlt ist.")}
         </Head>
         <ol className="grid gap-3.5 lg:grid-cols-3">
           {steps.map((s, i) => (

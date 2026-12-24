@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Link, useT } from "@/components/site/lang";
 import { site } from "@/content/site";
+import { useBooking } from "@/lib/booking";
 
 function Choice({ name, legend, options }: { name: string; legend: string; options: string[] }) {
   return (
@@ -23,17 +24,24 @@ function Choice({ name, legend, options }: { name: string; legend: string; optio
 
 const fieldClass = "mt-2 w-full rounded-[14px] bg-background px-4 font-sans text-base placeholder:text-foreground/60 focus:outline-2 focus:outline-foreground";
 
-/** For visitors who can't decide: they send their link and get a recommendation. Opens an email draft; nothing is stored. */
+/**
+ * For visitors who can't decide: they send their link and get a recommendation.
+ * After "Book now" the same form sends the booking. Opens an email draft; nothing is stored.
+ */
 export function LinkForm() {
   const t = useT();
-  const [draft, setDraft] = useState("");
+  const booking = useBooking();
+  const [sent, setSent] = useState({ href: "", booking });
+  const draft = sent.booking === booking ? sent.href : ""; // an old draft must not outlive a changed choice
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
     const body = [
-      `${t("Problem", "Problem")}: ${get("goal")}`,
+      ...(booking
+        ? [`${t("Results", "Ergebnisse")}: ${booking.results.join(", ")}`, `${t("Total", "Gesamt")}: ${booking.total}`, `${t("Delivery", "Lieferung")}: ${booking.days} ${t("working days", "Werktage")}`]
+        : [`${t("Problem", "Problem")}: ${get("goal")}`]),
       `${t("Product", "Produkt")}: ${get("kind")}`,
       `Link: ${get("link")}`,
       `Name: ${get("name")}`,
@@ -41,14 +49,31 @@ export function LinkForm() {
       "",
       get("message"),
     ].join("\n");
-    const href = `mailto:${site.email}?subject=${encodeURIComponent(t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"))}&body=${encodeURIComponent(body)}`;
-    setDraft(href);
+    const href = `mailto:${site.email}?subject=${encodeURIComponent(booking ? t("Booking: Product Redesign", "Buchung: Product Redesign") : t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"))}&body=${encodeURIComponent(body)}`;
+    setSent({ href, booking });
     window.location.href = href;
   };
 
   return (
     <form onSubmit={onSubmit} className="r-card grid gap-6 border border-foreground/10 bg-card p-6 shadow-[0_30px_60px_-30px_rgb(13_13_13/0.25)] md:p-10">
-      <Choice name="goal" legend={t("Where do you lose them?", "Wo verlieren Sie sie?")} options={[t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht"), t("Other issue", "Anderes Problem")]} />
+      {booking ? (
+        <div>
+          <p className="font-display text-base font-semibold">{t("Your choice", "Ihre Auswahl")}</p>
+          <div className="mt-2.5 rounded-[18px] bg-background p-5 font-sans">
+            <ul className="grid gap-2">
+              {booking.results.map((r) => (
+                <li key={r} className="flex items-center gap-3"><span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-ink"><Check className="size-3.5" strokeWidth={3} /></span>{r}</li>
+              ))}
+            </ul>
+            <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-4">
+              <span><strong className="t-h4">{booking.total}</strong> <span className="text-foreground/70">· {booking.days} {t("working days", "Werktage")}</span></span>
+              <a href="#calculator" className="py-1 text-sm underline underline-offset-4">{t("Change", "Ändern")}</a>
+            </p>
+          </div>
+        </div>
+      ) : (
+        <Choice name="goal" legend={t("Where do you lose them?", "Wo verlieren Sie sie?")} options={[t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht"), t("Other issue", "Anderes Problem")]} />
+      )}
       <Choice name="kind" legend={t("What do you want to improve?", "Was möchten Sie verbessern?")} options={[t("Web app / SaaS", "Web-App / SaaS"), t("Website / mobile app", "Website / Mobile App")]} />
       <div>
         <label htmlFor="lead-link" className="font-display text-base font-semibold">{t("Link to your product", "Link zu Ihrem Produkt")}</label>
@@ -70,7 +95,7 @@ export function LinkForm() {
         <textarea id="lead-message" name="message" rows={3} placeholder={t("e.g. Lots of sign-ups, but few users finish onboarding", "z. B. Viele Registrierungen, aber wenige beenden das Onboarding")} className={`${fieldClass} py-3.5`} />
       </div>
       <button type="submit" className="t-btn group flex h-14 cursor-pointer items-center justify-between rounded-full bg-ink pl-7 pr-1.5 text-white transition-colors hover:bg-primary hover:text-ink">
-        {t("Send your link", "Link senden")}
+        {booking ? t("Send your booking", "Buchung senden") : t("Send your link", "Link senden")}
         <span aria-hidden className="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform group-hover:-rotate-45"><ArrowRight className="size-5" strokeWidth={2.25} /></span>
       </button>
       <p role="status" className="font-sans text-sm leading-relaxed text-foreground/70">

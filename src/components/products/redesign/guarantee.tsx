@@ -7,7 +7,7 @@ import { Sheet } from "./sheet";
 export async function Guarantee() {
   const t = await getT();
   const promises = [
-    [t("Delivered on time, or you get every cent back.", "Pünktlich geliefert, oder Sie bekommen jeden Cent zurück."), t("If your screens aren’t delivered within the promised working days after your intake form is complete, you get a full refund.", "Wenn Ihre Screens nicht innerhalb der zugesagten Werktage nach vollständigem Formular geliefert werden, erhalten Sie den vollen Betrag zurück.")],
+    [t("Delivered on time, or you get every cent back.", "Pünktlich geliefert, oder Sie bekommen jeden Cent zurück."), t("If your screens aren’t delivered within the promised working days after your form is complete and the invoice is paid, you get a full refund.", "Wenn Ihre Screens nicht innerhalb der zugesagten Werktage nach vollständigem Formular und Zahlungseingang geliefert werden, erhalten Sie den vollen Betrag zurück.")],
     [t("One revision round is always included.", "Eine Korrekturrunde ist immer dabei."), t("Tell me what doesn’t feel right and I revise it before your developers start.", "Sagen Sie mir, was nicht passt, und ich überarbeite es, bevor Ihre Entwickler starten.")],
   ];
   return (

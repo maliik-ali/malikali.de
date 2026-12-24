@@ -11,9 +11,9 @@ export async function Offer() {
     <Sheet tone="grey" id="calculator">
       <div className="container-site">
         <Head label={t("The Offer", "Das Angebot")} title={t("Which result", "Welches Ergebnis")} tone={t("do you want first?", "möchten Sie zuerst?")}>
-          {t("Take the one that hurts most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}
+          {t("Pick the one you need most, or combine them and pay less.", "Nehmen Sie das dringendste oder kombinieren Sie und zahlen Sie weniger.")}
         </Head>
-        <ModuleCalculator initial="onboarding" />
+        <ModuleCalculator initial="onboarding" bookHref="#ask" />
 
         <Reveal className="mt-3.5 lg:mt-5">
           <Included />

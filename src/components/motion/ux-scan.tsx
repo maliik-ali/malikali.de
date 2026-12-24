@@ -10,10 +10,10 @@ type Tr = ReturnType<typeof useT>;
 
 /** Problems on the old MatheBibel home screen: areas in percent of the stage (the 1000 × 725 image, cut to 16:9 from the top). */
 const findings = (t: Tr) => [
-  { box: [39.9, 13, 34.4, 8.6], label: "right", text: t("Two Menus Compete", "Doppelte Menüs") },
-  { box: [26, 33.6, 29.4, 13.2], label: "above-right", text: t("Headline Shows No Benefit", "Überschrift ohne Nutzen") },
-  { box: [26, 47, 9.6, 4.8], label: "right", text: t("Main Button Is Easy to Miss", "Haupt-Button geht unter") },
-  { box: [26, 59.2, 48.2, 32.4], label: "below-left", text: t("Long Link Lists, Hard to Scan", "Lange Linklisten, schwer zu erfassen") },
+  { box: [39.9, 13, 34.4, 8.6], label: "right", text: t("Two menus compete", "Doppelte Menüs") },
+  { box: [26, 33.6, 29.4, 13.2], label: "above-right", text: t("Headline shows no benefit", "Überschrift ohne Nutzen") },
+  { box: [26, 47, 9.6, 4.8], label: "right", text: t("Main button is easy to miss", "Haupt-Button geht unter") },
+  { box: [26, 59.2, 48.2, 32.4], label: "below-left", text: t("Long link lists, hard to scan", "Lange Linklisten, schwer zu erfassen") },
 ];
 
 const SCAN = 3; // seconds from top to bottom; constant speed, so it reads as a machine
