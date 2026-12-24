@@ -1,3 +1,4 @@
+import { ZMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { aboutImage } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
@@ -52,6 +53,7 @@ export async function OneDesigner() {
               <span className="t-h3 block">Malik Ali</span>
               <span className="mt-1 block font-sans text-base text-white/80">{t("Senior Product Designer", "Senior Product Designer")}</span>
             </figcaption>
+            <ZMark className="absolute bottom-6 right-6 size-16 md:bottom-8 md:right-8 md:size-20" />
           </figure>
           <div className="grid min-w-0 gap-3.5">
             <dl className="r-card grid gap-px overflow-hidden bg-[#2b2b2b] text-white sm:grid-cols-3">
