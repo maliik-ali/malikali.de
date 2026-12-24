@@ -1,8 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { aboutImage } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
+import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
 /** Why me: the person who does the work, the credentials, and the comparison with an agency project. */
@@ -28,7 +28,7 @@ export async function OneDesigner() {
         </Head>
 
         <Reveal className="grid gap-3.5 lg:grid-cols-[4fr_7fr]">
-          <figure className="r-card relative min-h-[420px] overflow-hidden bg-ink text-white">
+          <figure className="r-card relative min-h-[420px] overflow-hidden bg-ink sm:max-lg:aspect-[6/7] text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={aboutImage} alt="Malik Ali" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-6 pt-24 md:p-8 md:pt-28">
@@ -46,33 +46,28 @@ export async function OneDesigner() {
               ))}
             </dl>
             <table className="w-full border-separate border-spacing-0 text-left font-sans text-sm sm:text-base">
-              <caption className="sr-only">{t("Product Redesign compared with a typical agency project", "Produkt-Redesign im Vergleich zum typischen Agenturprojekt")}</caption>
+              <caption className="sr-only">{t("Working with me compared with a typical agency project", "Die Arbeit mit mir im Vergleich zum typischen Agenturprojekt")}</caption>
               <thead>
-                <tr className="font-display text-base">
-                  <td className="w-[22%]" />
-                  <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical agency project", "Typisches Agenturprojekt")}</th>
-                  <th scope="col" className="rounded-t-[22px] bg-primary p-3 align-bottom font-semibold text-primary-foreground sm:p-5">{t("Product Redesign", "Produkt-Redesign")}</th>
+                <tr className="font-display">
+                  <td className="w-[19%] sm:w-[20%]" />
+                  <th scope="col" className="w-[42%] rounded-t-[22px] bg-primary px-3 pb-4 pt-5 align-bottom text-base font-semibold text-primary-foreground sm:px-6 sm:pt-7 sm:text-xl">{t("Working with me", "Arbeit mit mir")}</th>
+                  <th scope="col" className="px-3 pb-4 pt-5 align-bottom text-base font-medium text-foreground/70 sm:px-6 sm:pt-7 sm:text-xl">{t("Typical agency", "Typische Agentur")}</th>
                 </tr>
               </thead>
               <tbody>
                 {compare.map(([k, them, me], i) => (
                   <tr key={k}>
                     <th scope="row" className="border-t border-foreground/15 py-4 pr-2 font-semibold text-foreground sm:py-5">{k}</th>
-                    <td className="border-t border-foreground/15 p-3 text-foreground/70 sm:p-5">{them}</td>
-                    <td className={cn("border-t border-black/15 bg-primary p-3 font-semibold text-primary-foreground sm:p-5", i === compare.length - 1 && "rounded-b-[22px]")}>{me}</td>
+                    <td className={cn("border-t border-black/15 bg-primary px-3 py-4 font-semibold text-primary-foreground sm:px-6 sm:py-5", i === compare.length - 1 && "rounded-b-[22px]")}>
+                      <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"><Mark solid />{me}</span>
+                    </td>
+                    <td className="border-t border-foreground/15 px-3 py-4 text-foreground/70 sm:px-6 sm:py-5">
+                      <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"><Mark />{them}</span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="r-inner flex flex-col gap-3 bg-foreground/[0.05] p-5 font-sans text-base text-foreground/70 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
-              <span className="text-balance">
-                <strong className="font-semibold text-foreground">{t("Need developers too?", "Sie brauchen auch Entwickler?")}</strong>{" "}
-                {t("My agency Rayvens can build it, and I stay your contact.", "Meine Agentur Rayvens setzt es um, und ich bleibe Ihr Ansprechpartner.")}
-              </span>
-              <a href="https://www.rayvens.com/contact" target="_blank" rel="noopener" className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-foreground underline underline-offset-4">
-                {t("Contact Rayvens", "Rayvens kontaktieren")} <ArrowUpRight aria-hidden className="size-4" />
-              </a>
-            </p>
           </div>
         </Reveal>
       </div>
