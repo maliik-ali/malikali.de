@@ -10,7 +10,7 @@ export async function Problems() {
   const t = await getT();
   const problems = [
     {
-      title: t("New Users Never Pay", "Neue Nutzer zahlen nie"),
+      title: t("New users never pay", "Neue Nutzer zahlen nie"),
       flow: <PayFlow product={t("Your SaaS", "Ihre SaaS")} paid={t("Paid plan", "Bezahlt")} />,
       signs: [
         t("They sign up, click around and don’t come back", "Sie registrieren sich, klicken herum und kommen nicht wieder"),
@@ -20,7 +20,7 @@ export async function Problems() {
       fix: t("I redesign the way to the first success, and ask for the payment right after it.", "Ich gestalte den Weg zum ersten Erfolg neu und platziere das Upgrade direkt danach."),
     },
     {
-      title: t("Existing Users Never Upgrade", "Bestandskunden upgraden nie"),
+      title: t("Existing users never upgrade", "Bestandskunden upgraden nie"),
       flow: <UpgradeFlow product={t("Your SaaS", "Ihre SaaS")} feature={t("New feature", "Neues Feature")} small={t("Small plan", "Kleiner Tarif")} big={t("Bigger plan", "Größerer Tarif")} />,
       signs: [
         t("You launched a new feature and almost nobody opens it", "Sie haben ein neues Feature gelauncht und kaum jemand öffnet es"),
@@ -33,7 +33,7 @@ export async function Problems() {
   return (
     <Sheet tone="white">
       <div className="container-site">
-        <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS Works.", "Ihre SaaS funktioniert.")} tone={t("It Just Doesn’t Convert.", "Sie verkauft nur nicht.")}>
+        <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t convert.", "Sie verkauft nur nicht.")}>
           {t("Look at the signs. If you nod twice, your screens are losing you money. Visitors leave, trials go quiet and customers cancel.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld. Besucher gehen, Tests schlafen ein und Kunden kündigen.")}
         </Head>
         <div className="grid gap-3.5 md:grid-cols-2">

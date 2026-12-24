@@ -22,7 +22,7 @@ export async function OneDesigner() {
   return (
     <Sheet tone="white">
       <div className="container-site">
-        <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From First Sketch to Handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("One Point of Contact.", "ein Ansprechpartner.")}>
+        <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From first sketch to handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("one point of contact.", "ein Ansprechpartner.")}>
           {t("No agency layers, no junior hand-offs. You work directly with the designer who does the work.", "Keine Agentur-Ebenen, keine Weitergabe an Junioren. Sie arbeiten direkt mit dem Designer, der die Arbeit macht.")}
         </Head>
 
@@ -49,7 +49,7 @@ export async function OneDesigner() {
               <thead>
                 <tr className="font-display text-base">
                   <td className="w-[22%]" />
-                  <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical Agency Project", "Typisches Agenturprojekt")}</th>
+                  <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical agency project", "Typisches Agenturprojekt")}</th>
                   <th scope="col" className="rounded-t-[22px] bg-primary p-3 align-bottom font-semibold text-primary-foreground sm:p-5">{t("Product Redesign", "Produkt-Redesign")}</th>
                 </tr>
               </thead>

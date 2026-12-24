@@ -26,7 +26,7 @@ const projects = (t: Tr) => {
       slug: "mtb",
       tab: t("EdTech Platform", "EdTech-Plattform"),
       client: t("EdTech Platform · 1M+ Users", "EdTech-Plattform · über 1 Mio. Nutzer"),
-      title: t("From Cluttered Pages to Focused Learning", "Von überladenen Seiten zu fokussiertem Lernen"),
+      title: t("From cluttered pages to focused learning", "Von überladenen Seiten zu fokussiertem Lernen"),
       insight: t("The content was never the problem. The presentation was.", "Der Inhalt war nie das Problem. Die Darstellung war es."),
       before: {
         image: "/images/mathebibel-before.webp",
@@ -57,7 +57,7 @@ const projects = (t: Tr) => {
       slug: "b2b",
       tab: t("SaaS Platform", "SaaS-Plattform"),
       client: t("SaaS Platform · From Scratch", "SaaS-Plattform · von Grund auf"),
-      title: t("From Open Bidding to Guided Projects", "Von offenen Geboten zu geführten Projekten"),
+      title: t("From open bidding to guided projects", "Von offenen Geboten zu geführten Projekten"),
       insight: t("Homeowners needed guidance first, not more offers.", "Hausbesitzer brauchten zuerst Führung, nicht mehr Angebote."),
       image: framer("HbPqhrRP4TNDNVfXcEwwItfpJrc.png"),
       alt: t("Screens of the home renovation platform: a clear project list and a structured view of one offer", "Screens der Renovierungsplattform: eine klare Projektliste und die strukturierte Ansicht eines Angebots"),
@@ -84,7 +84,7 @@ const projects = (t: Tr) => {
       slug: "aip",
       tab: t("AI Platform", "KI-Plattform"),
       client: t("AI Platform · From Scratch", "KI-Plattform · von Grund auf"),
-      title: t("From Scattered Study Tools to One Clear Path", "Von vielen Lern-Tools zu einem klaren Weg"),
+      title: t("From scattered study tools to one clear path", "Von vielen Lern-Tools zu einem klaren Weg"),
       insight: t("Students didn’t need more features. They needed structure.", "Schüler brauchten nicht mehr Funktionen, sondern Struktur."),
       image: framer("g9c2gtOieqPd5XEghHVNsLPTaog.png"),
       alt: t("Phone screens of the AI learning app: home with study tools, an explained answer and a referral screen", "Handy-Screens der KI-Lern-App: Startseite mit Lern-Tools, eine erklärte Antwort und ein Empfehlungs-Screen"),
@@ -126,7 +126,7 @@ export function Projects() {
   return (
     <Sheet tone="grey" id="projects">
       <div className="container-site">
-        <Head label={t("Before & After", "Vorher & nachher")} title={t("Same Product.", "Gleiches Produkt.")} tone={t("A Completely Different First Impression.", "Ein ganz anderer erster Eindruck.")}>
+        <Head label={t("Before & After", "Vorher & nachher")} title={t("Same product.", "Gleiches Produkt.")} tone={t("A completely different first impression.", "Ein ganz anderer erster Eindruck.")}>
           {t("See how I helped good products finally look as good as they are.", "Sehen Sie, wie gute Produkte endlich so gut aussehen, wie sie sind.")}
         </Head>
         <Reveal>

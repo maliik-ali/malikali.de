@@ -31,7 +31,7 @@ export async function Proof() {
   return (
     <Sheet tone="dark">
       <div className="container-site">
-        <Head label={t("Proof", "Nachweis")} title={t("Real Products.", "Echte Produkte.")} tone={t("Measurable Results.", "Messbare Ergebnisse.")} />
+        <Head label={t("Proof", "Nachweis")} title={t("Real products.", "Echte Produkte.")} tone={t("Measurable results.", "Messbare Ergebnisse.")} />
         <Reveal>
           <dl className="grid grid-cols-2 border-t border-foreground/15 lg:grid-cols-4">
             {stats.map((s, i) => (

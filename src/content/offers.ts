@@ -103,7 +103,7 @@ export const offers = (t: T): Offer[] => [
 export const modules = (t: T) => [
   {
     id: "landing",
-    name: t("More Sign-ups", "Mehr Registrierungen"),
+    name: t("More sign-ups", "Mehr Registrierungen"),
     screen: t("Landing page", "Landingpage"),
     outcome: t("More visitors sign up or book a demo", "Mehr Besucher registrieren sich oder buchen eine Demo"),
     includes: t("Hero, value proposition, features, social proof and CTA sections", "Hero, Nutzenversprechen, Features, Social Proof und CTA-Bereiche"),
@@ -112,7 +112,7 @@ export const modules = (t: T) => [
   },
   {
     id: "onboarding",
-    name: t("More Trials Become Customers", "Mehr Testnutzer werden Kunden"),
+    name: t("More trials become customers", "Mehr Testnutzer werden Kunden"),
     screen: t("Onboarding", "Onboarding"),
     outcome: t("New users reach their “aha” moment faster and stay to pay", "Neue Nutzer erreichen ihren „Aha“-Moment schneller und bleiben als zahlende Kunden"),
     includes: t("Sign-up, welcome, setup and first-value screens (up to 5)", "Registrierung, Willkommen, Einrichtung und erste Erfolgserlebnisse (bis zu 5 Screens)"),
@@ -121,7 +121,7 @@ export const modules = (t: T) => [
   },
   {
     id: "pricing",
-    name: t("More Self-Serve Upgrades", "Mehr Upgrades ohne Sales-Call"),
+    name: t("More self-serve upgrades", "Mehr Upgrades ohne Sales-Call"),
     screen: t("Pricing & checkout", "Preise & Checkout"),
     outcome: t("Users upgrade on their own, without a sales call", "Nutzer upgraden selbstständig, ohne Verkaufsgespräch"),
     includes: t("Pricing page, in-app upgrade modal and checkout", "Preisseite, In-App-Upgrade-Dialog und Checkout"),
@@ -130,7 +130,7 @@ export const modules = (t: T) => [
   },
   {
     id: "cancel",
-    name: t("Fewer Cancellations", "Weniger Kündigungen"),
+    name: t("Fewer cancellations", "Weniger Kündigungen"),
     screen: t("Cancel flow", "Kündigungsprozess"),
     outcome: t("Customers who want to cancel stay, pause or downgrade instead", "Kunden, die kündigen wollen, bleiben, pausieren oder wechseln stattdessen den Tarif"),
     includes: t("Cancel reasons, pause option, save offer and confirmation", "Kündigungsgründe, Pausieren-Option, Halteangebot und Bestätigung"),
@@ -144,7 +144,7 @@ export const MODULES_TOTAL = 1290 + 1490 + 990 + 690;
 
 export const addOn = (t: T) => ({
   id: "demo",
-  name: t("Impress Investors", "Investoren überzeugen"),
+  name: t("Impress investors", "Investoren überzeugen"),
   screen: t("Investor demo kit", "Investoren-Demo-Kit"),
   outcome: t("Your product looks impressive in your deck, demo and website", "Ihr Produkt überzeugt in Pitch-Deck, Demo und auf der Website"),
   includes: t("Your redesigned screens as polished device mockups for your deck and website", "Ihre neu gestalteten Screens als hochwertige Geräte-Mockups für Deck und Website"),
@@ -156,7 +156,7 @@ export const BUNDLE_DISCOUNT = 0.1; // 2–3 modules
 export const ALL_FOUR_PRICE = 3490; // all 4 modules, instead of €4,460
 export const QUICK_WINS_VALUE = 290;
 export const quickWins = (t: T) => ({
-  name: t("Quick-Wins List", "Quick-Wins-Liste"),
+  name: t("Quick-wins list", "Quick-Wins-Liste"),
   value: QUICK_WINS_VALUE,
   text: t("10 fixes your team can ship this week", "10 Verbesserungen, die Ihr Team diese Woche umsetzen kann"),
 }); // free with 2+ modules
