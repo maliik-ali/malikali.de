@@ -39,7 +39,7 @@ export async function OneDesigner() {
           <div className="grid min-w-0 gap-3.5">
             <dl className="r-card grid gap-px overflow-hidden bg-[#2b2b2b] text-white sm:grid-cols-3">
               {creds.map(([a, b, text]) => (
-                <div key={text} className="flex flex-col-reverse justify-end bg-ink p-6">
+                <div key={text} className="flex flex-col-reverse items-center justify-end bg-ink p-6 text-center">
                   <dt className="mt-1.5 font-sans text-base text-white/70">{text}</dt>
                   <dd className="t-h3">{a} <span className="text-primary">{b}</span></dd>
                 </div>
