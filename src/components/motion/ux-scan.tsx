@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChevronsLeftRight, RotateCcw } from "lucide-react";
+import { useRef } from "react";
+import { ChevronsLeftRight } from "lucide-react";
 import { useT } from "@/components/site/lang";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -29,17 +29,13 @@ export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string;
   const list = findings(t);
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const range = useRef<HTMLInputElement>(null);
   const tl = useRef<gsap.core.Timeline>(null);
-  const [found, setFound] = useState(0);
-  const [done, setDone] = useState(true);
 
   useGSAP(
     () => {
       if (!window.matchMedia(MOTION_OK).matches) return;
       const q = gsap.utils.selector(root);
       const marks = q("[data-mark]");
-      setDone(false);
 
       const line = gsap.timeline({ paused: true });
       line
@@ -58,13 +54,14 @@ export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string;
           .fromTo(marks[i], { opacity: 0, inset: "-28px" }, { opacity: 1, inset: "0px", duration: 0.55, ease: "back.out(2)" }, at)
           .fromTo(q("[data-flash]")[i], { opacity: 0.35 }, { opacity: 0, duration: 0.6, ease: "none" }, at + 0.1)
           .fromTo(q("[data-tag]")[i], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "steps(14)" }, at + 0.18)
-          .fromTo(q("[data-count]")[0], { textContent: i }, { textContent: i + 1, duration: 0.01, snap: "textContent", onStart: () => setFound(i + 1), immediateRender: false }, at);
+          // Narrow screens: one caption at a time instead of the text in each tag
+          .set(q("[data-caption]"), { opacity: (k) => (k === i ? 1 : 0) }, at + 0.18);
       });
 
       const sweep = last + 1.7;
       line
-        .to([marks, q("[data-tag]")], { opacity: 0, duration: 0.3 }, sweep - 0.15)
-        .set(q("[data-after]"), { opacity: 1, onComplete: () => setDone(true) }, sweep)
+        .to([marks, q("[data-tag]"), q("[data-caption]")], { opacity: 0, duration: 0.3 }, sweep - 0.15)
+        .set(q("[data-after]"), { opacity: 1 }, sweep)
         // Fast throw, small rebound, then a slow way back to the middle
         .to(stage.current, { "--pos": "14%", duration: 0.55, ease: "power3.out" }, sweep)
         .to(stage.current, { "--pos": "20%", duration: 0.4, ease: "power2.inOut" }, ">")
@@ -89,12 +86,6 @@ export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string;
   const drag = (value: string) => {
     tl.current?.progress(1);
     stage.current!.style.setProperty("--pos", `${value}%`);
-  };
-  const replay = () => {
-    setFound(0);
-    setDone(false);
-    range.current!.value = "50";
-    tl.current?.restart();
   };
 
   const chip = "pointer-events-none absolute top-3 rounded-full px-2.5 py-1.5 font-display text-xs font-medium uppercase tracking-[0.04em] md:top-5 md:px-4 md:py-2 md:tracking-[0.16em]";
@@ -126,6 +117,11 @@ export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string;
               </span>
             </div>
           ))}
+          {list.map(({ text }) => (
+            <span key={text} data-caption className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 font-display text-xs font-medium text-white opacity-0 @[600px]:hidden">
+              {text}
+            </span>
+          ))}
           <div data-line className="absolute inset-x-0 h-0 opacity-0">
             <span className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-primary/45 to-transparent md:h-40" />
             <span className="absolute inset-x-0 bottom-0 h-0.5 bg-ink" />
@@ -140,7 +136,6 @@ export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string;
           <span className="absolute left-1/2 top-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-primary text-ink shadow-[0_10px_30px_rgb(0_0_0/0.45)] md:size-[52px]"><ChevronsLeftRight className="size-5" /></span>
         </span>
         <input
-          ref={range}
           type="range"
           min={0}
           max={100}
@@ -152,15 +147,6 @@ export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string;
       </div>
 
       <ul className="sr-only">{list.map((f) => <li key={f.text}>{f.text}</li>)}</ul>
-      <div className="r-inner mt-3.5 flex min-h-16 items-center gap-4 bg-ink py-3 pl-5 pr-3 text-white md:gap-6 md:pl-7">
-        <p aria-hidden className="t-label shrink-0 text-primary tabular-nums"><span data-count>{list.length}</span> / {list.length}</p>
-        <p aria-hidden className="min-w-0 flex-1 font-sans text-sm md:text-base">
-          {done ? t("+15% conversion rate after the redesign", "+15 % Conversion-Rate nach dem Redesign") : found ? list[found - 1].text : t("Scanning the old screen …", "Alter Screen wird geprüft …")}
-        </p>
-        <button type="button" onClick={replay} aria-label={t("Play again", "Noch einmal abspielen")} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/10 transition-colors hover:bg-primary hover:text-ink motion-reduce:hidden">
-          <RotateCcw className="size-4" />
-        </button>
-      </div>
     </div>
   );
 }
