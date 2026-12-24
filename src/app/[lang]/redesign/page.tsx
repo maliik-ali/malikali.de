@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ProductRedesignHero } from "@/components/products/redesign-hero";
 import { IntroStrip } from "@/components/products/redesign/intro-strip";
 import { LinkForm } from "@/components/products/redesign/link-form";
-import { LostRevenue } from "@/components/products/redesign/lost-revenue";
 import { Offer } from "@/components/products/redesign/offer";
 import { OneDesigner } from "@/components/products/redesign/one-designer";
 import { Problems } from "@/components/products/redesign/problems";
@@ -52,15 +51,7 @@ export default async function ProductRedesignPage() {
       <IntroStrip />
 
       <Problems />
-      <Sheet tone="dark">
-        <div className="container-site">
-          <Head label={t("Lost Revenue Calculator", "Umsatzrechner")} title={t("What is a confusing product", "Was kostet Sie ein verwirrendes Produkt")} tone={t("costing you every month?", "jeden Monat?")}>
-            {t("Enter your own numbers. The calculation uses a +15% lift, the result of my EdTech case study.", "Geben Sie Ihre Zahlen ein. Die Rechnung nutzt +15 % Conversion, das Ergebnis meiner EdTech-Fallstudie.")}
-          </Head>
-          <Reveal><LostRevenue /></Reveal>
-        </div>
-      </Sheet>
-
+      {/* Lost Revenue Calculator (lost-revenue.tsx) hidden on 2026-12-24 at Ali's request */}
       <Projects />
       <Proof />
       <OneDesigner />
