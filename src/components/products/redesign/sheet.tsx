@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Section with big round top corners that slides over the one before it.
- * Backgrounds: black, white and light grey, plus lime once per page, between two black sections. The tone is fixed, so dark and light take turns in both site themes.
+ * Backgrounds: black, white and light grey, plus lime once per page. The tone is fixed, so dark and light take turns in both site themes.
  */
 export function Sheet({ tone, id, className, children }: { tone: "dark" | "white" | "grey" | "lime"; id?: string; className?: string; children: React.ReactNode }) {
   return (

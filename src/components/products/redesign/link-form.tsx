@@ -9,11 +9,11 @@ function Choice({ name, legend, options }: { name: string; legend: string; optio
   return (
     <fieldset>
       <legend className="font-display text-base font-semibold">{legend}</legend>
-      <div className="mt-2.5 grid gap-1.5 rounded-[18px] bg-background p-1.5 sm:grid-cols-2">
+      <div className={`mt-2.5 grid gap-1.5 rounded-[18px] bg-background p-1.5 ${options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         {options.map((o, i) => (
           <label key={o} className="relative cursor-pointer">
             <input type="radio" name={name} value={o} defaultChecked={i === 0} className="peer sr-only" />
-            <span className="flex min-h-12 items-center justify-center rounded-[14px] px-3 py-2 text-center font-sans text-foreground/70 transition-colors peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">{o}</span>
+            <span className="flex h-full min-h-12 items-center justify-center rounded-[14px] px-3 py-2 text-balance text-center font-sans text-foreground/70 transition-colors peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">{o}</span>
           </label>
         ))}
       </div>
@@ -48,7 +48,7 @@ export function LinkForm() {
 
   return (
     <form onSubmit={onSubmit} className="r-card grid gap-6 border border-foreground/10 bg-card p-6 shadow-[0_30px_60px_-30px_rgb(13_13_13/0.25)] md:p-10">
-      <Choice name="goal" legend={t("Where do you lose them?", "Wo verlieren Sie sie?")} options={[t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht")]} />
+      <Choice name="goal" legend={t("Where do you lose them?", "Wo verlieren Sie sie?")} options={[t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht"), t("Other issue", "Anderes Problem")]} />
       <Choice name="kind" legend={t("What do you want to improve?", "Was möchten Sie verbessern?")} options={[t("Web app / SaaS", "Web-App / SaaS"), t("Website / mobile app", "Website / Mobile App")]} />
       <div>
         <label htmlFor="lead-link" className="font-display text-base font-semibold">{t("Link to your product", "Link zu Ihrem Produkt")}</label>

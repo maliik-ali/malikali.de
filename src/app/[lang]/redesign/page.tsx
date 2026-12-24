@@ -11,7 +11,6 @@ import { Projects } from "@/components/products/redesign/projects";
 import { Proof } from "@/components/products/redesign/proof";
 import { Head, Sheet } from "@/components/products/redesign/sheet";
 import { Reveal } from "@/components/site/reveal";
-import { aboutImage } from "@/content/site";
 import type { T } from "@/lib/i18n";
 import { getT, pageMeta } from "@/lib/i18n-server";
 
@@ -78,20 +77,20 @@ export default async function ProductRedesignPage() {
       <Guarantee />
 
       {/* For visitors who can't decide */}
-      <Sheet tone="dark" id="ask" className="md:pb-32">
+      <Sheet tone="white" id="ask" className="md:pb-32">
         <div className="container-site">
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-12">
               <h2 className="t-h2 text-balance">{t("Where is your product", "Wo verliert Ihr Produkt")} <span className="text-foreground/50">{t("losing customers?", "Kunden?")}</span></h2>
               <p className="t-lead mt-6 max-w-[480px] text-pretty text-foreground/70">{t("Not sure which result you need? Send me your link. I look at your product and tell you which one I would fix first. Free, by email, no call.", "Nicht sicher, welches Ergebnis Sie brauchen? Schicken Sie mir Ihren Link. Ich sehe mir Ihr Produkt an und sage Ihnen, womit ich anfangen würde. Kostenlos, per E-Mail, ohne Call.")}</p>
-              <p className="mt-6 flex items-center gap-3 font-sans text-foreground/70"><span aria-hidden className="size-2.5 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />{t("Reply within 24 hours, Mon–Fri, Stuttgart time", "Antwort innerhalb von 24 Stunden, Mo–Fr")}</p>
+              <p className="mt-6 flex items-center gap-3 font-sans text-foreground/70"><span aria-hidden className="size-2.5 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />{t("Reply within 24 hours, Mon–Fri, Germany time", "Antwort innerhalb von 24 Stunden, Mo–Fr")}</p>
               <div className="mt-9 flex items-center gap-4 border-t border-foreground/15 pt-7">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={aboutImage} alt="" loading="lazy" className="size-16 shrink-0 rounded-full object-cover object-top" />
-                <p className="font-sans text-foreground/70"><span className="t-h4 block text-foreground">Malik Ali</span>{t("Senior Product Designer, MSc UX Design", "Senior Product Designer, M.Sc. UX Design")}</p>
+                <img src="/images/malik-ali-portrait.webp" alt="" width={256} height={256} loading="lazy" className="size-16 shrink-0 rounded-full object-cover" />
+                <p className="font-sans text-foreground/70"><span className="t-h4 block text-foreground">Malik Ali</span>Senior Product Designer</p>
               </div>
             </Reveal>
-            <Reveal delay={0.08}><div data-theme="light" className="paper text-foreground"><LinkForm /></div></Reveal>
+            <Reveal delay={0.08}><LinkForm /></Reveal>
           </div>
         </div>
       </Sheet>

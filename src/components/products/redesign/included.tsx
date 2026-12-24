@@ -10,13 +10,14 @@ import { cn } from "@/lib/utils";
 
 /*
  * "Included with every result": six panels in one row, one of them open with its picture.
- * On large screens the next panel opens by itself while the row is on screen. That stops on hover
- * or keyboard focus, for good after a click, and never starts with reduced motion.
- * Below lg the same six are a list that opens on tap (no autoplay, so the page never jumps).
+ * The next panel opens by itself while the card is on screen, also under the mouse. A click opens a
+ * panel at once and it stays a little longer. Keyboard focus pauses it; reduced motion turns it off.
+ * Below lg the same six are a list. Every open item there has the same height, so the page never jumps.
  */
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const STEP = 3400;
+const STEP = 3000;
+const STEP_AFTER_CLICK = 7000;
 
 export function Included() {
   const t = tr(useLang());
@@ -29,20 +30,23 @@ export function Included() {
     { title: t("You own everything", "Alles gehört Ihnen"), text: t("All Figma files and assets are yours, with no subscription.", "Alle Figma-Dateien und Assets gehören Ihnen, ohne Abo.") },
   ];
 
-  const row = useRef<HTMLUListElement>(null);
-  const inView = useInView(row, { amount: 0.5 }); // the row is display:none below lg, so never in view there
+  const card = useRef<HTMLDivElement>(null);
+  const inView = useInView(card, { amount: 0.35 });
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(0);
   const [held, setHeld] = useState(false);
   const [picked, setPicked] = useState(false);
-  const playing = inView && !held && !picked && !reduced;
+  const playing = inView && !held && !reduced;
   const count = items.length;
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => setOpen((i) => (i + 1) % count), STEP);
+    const timer = setTimeout(() => {
+      setPicked(false);
+      setOpen((i) => (i + 1) % count);
+    }, picked ? STEP_AFTER_CLICK : STEP);
     return () => clearTimeout(timer);
-  }, [playing, open, count]);
+  }, [playing, open, picked, count]);
 
   const pick = (i: number) => {
     setPicked(true);
@@ -51,7 +55,12 @@ export function Included() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="r-card bg-ink p-2.5 text-white md:p-3">
+      <div
+        ref={card}
+        className="r-card bg-ink p-2.5 text-white md:p-3"
+        onFocus={(e) => setHeld(e.target.matches(":focus-visible"))}
+        onBlur={() => setHeld(false)}
+      >
         <div className="flex flex-col gap-1.5 px-4 pb-6 pt-5 md:flex-row md:items-center md:justify-between md:px-6">
           <h3 className="t-h3 text-balance">
             {t("Included", "Dabei")} <span className="text-white/55">{t("with every result", "bei jedem Ergebnis")}</span>
@@ -61,14 +70,7 @@ export function Included() {
 
         {/* large screens: one row. Closed panels are 84px wide, the open one takes the rest. */}
         <div className="@container hidden lg:block">
-          <ul
-            ref={row}
-            className="flex h-[400px] gap-2.5"
-            onMouseEnter={() => setHeld(true)}
-            onMouseLeave={() => setHeld(false)}
-            onFocus={() => setHeld(true)}
-            onBlur={() => setHeld(false)}
-          >
+          <ul className="flex h-[400px] gap-2.5">
             {items.map(({ title, text }, i) => {
               const on = i === open;
               return (
@@ -120,7 +122,7 @@ export function Included() {
                   </button>
                 </h4>
                 <motion.div id={`included-list-${i}`} initial={false} animate={{ height: on ? "auto" : 0, visibility: on ? "visible" : "hidden" }} transition={{ duration: 0.45, ease }} className="overflow-hidden">
-                  <p className="text-pretty px-4 pb-5 font-sans text-base leading-relaxed text-white/65">{text}</p>
+                  <p className="min-h-[98px] text-pretty px-4 pb-5 font-sans text-base leading-relaxed text-white/65 sm:min-h-[72px]">{text}</p>
                   <PictureBox className="h-[230px] sm:h-[330px]" step={i} show={on} size="scale-[0.62] sm:scale-90" />
                 </motion.div>
               </li>
