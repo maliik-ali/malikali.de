@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuroraText } from "@/components/site/aurora-text";
 import { Link } from "@/components/site/lang";
 import { BadgeCheck, Gauge, TrendingUp } from "lucide-react";
 import { PillButton } from "@/components/site/buttons";
@@ -43,7 +44,7 @@ export default async function SaasStorePage() {
         <div className="container-site">
           <Reveal>
             <SectionTag>{t("Malik Ali · SaaS UX/UI Designer", "Malik Ali · SaaS UX/UI Designer")}</SectionTag>
-            <h1 className="t-giant mt-6 max-w-[1150px] text-foreground">{t("Better Screens. More Paying Customers.", "Bessere Screens. Mehr zahlende Kunden.")}</h1>
+            <h1 className="t-giant mt-6 max-w-[1150px] max-[400px]:text-[14vw] text-foreground">{t("Better Screens.", "Bessere Screens.")} <AuroraText>{t("More Paying Customers.", "Mehr zahlende Kunden.")}</AuroraText></h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="t-lead mt-8 max-w-[860px]">{t("Design products for SaaS founders. Pick the result you want, pay a fixed price, and get your new screens in days. No sales calls, no 3-month agency project.", "Designprodukte für SaaS-Gründer. Wählen Sie Ihr Ergebnis, zahlen Sie einen Festpreis und erhalten Sie Ihre neuen Screens in wenigen Tagen. Keine Verkaufsgespräche, kein dreimonatiges Agenturprojekt.")}</p>

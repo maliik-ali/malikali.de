@@ -34,6 +34,7 @@
   --ribbon: 201 243 29;             /* rgb triple for the canvas ribbon lines */
   --glow-opacity: 0.55;
   --shape-thin: #c9f31d;            /* thin brand shapes (star) */
+  --aurora: linear-gradient(135deg, #c9f31d, #f6ffc2, #4fe39a, #9bea12, #c9f31d); /* moving fill of hero key words */
   color-scheme: dark;
 }
 
@@ -63,6 +64,7 @@
   --ribbon: 75 106 0;
   --glow-opacity: 0.35;
   --shape-thin: #c9f31d;
+  --aurora: linear-gradient(135deg, #4b6a00, #6f8f00, #0f6b45, #5b7f00, #4b6a00); /* dark enough to read on white */
   color-scheme: light;
 }
 

@@ -1,3 +1,4 @@
+import { AuroraText } from "./aurora-text";
 import { Rings } from "./icons";
 import { Ribbon } from "./ribbon";
 import { Reveal } from "./reveal";
@@ -38,7 +39,7 @@ export function PageBanner({
                 <span className="line-mask">
                   <span data-line className="flex items-center gap-4 md:gap-5">
                     <Rings className="hidden h-[73px] w-[332px] shrink-0 sm:block md:h-[86px] md:w-[392px]" />
-                    <span>{lines[1]}</span>
+                    <AuroraText>{lines[1]}</AuroraText>
                   </span>
                 </span>
               )}

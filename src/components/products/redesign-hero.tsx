@@ -21,7 +21,7 @@ export async function ProductRedesignHero() {
             </p>
             {/* Sized so the first line runs across the full content width */}
             <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case sm:text-[calc(100cqw/8.5)]">
-              {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <AuroraText speed={1.5}>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
+              {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <AuroraText>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] md:mt-9 flex-col items-center text-center">
