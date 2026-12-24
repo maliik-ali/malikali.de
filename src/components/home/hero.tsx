@@ -1,3 +1,4 @@
+import { AuroraText } from "@/components/site/aurora-text";
 import { CircleButton } from "@/components/site/buttons";
 import { Rings, StarBurst } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
@@ -38,7 +39,7 @@ export async function HomeHero() {
             <span className="line-mask">
               <span data-line className="flex items-center gap-4 md:gap-5">
                 <Rings className="hidden h-[64px] w-[290px] shrink-0 sm:block md:h-[82px] md:w-[372px]" />
-                {t("Partner", "Partner")}
+                <AuroraText>{t("Partner", "Partner")}</AuroraText>
               </span>
             </span>
           </h1>

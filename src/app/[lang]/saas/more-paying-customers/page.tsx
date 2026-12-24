@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuroraText } from "@/components/site/aurora-text";
 import { Link } from "@/components/site/lang";
 import { Check, X } from "lucide-react";
 import { ModuleCalculator } from "@/components/products/module-calculator";
@@ -80,7 +81,7 @@ export default async function MorePayingCustomersPage() {
           <Reveal>
             <SectionTag>{t("For SaaS Founders", "Für SaaS-Gründer")}</SectionTag>
             <h1 className="t-h1 mt-6 text-foreground">
-              {t("Turn More Trials Into Paying Customers.", "Mehr Testnutzer zu zahlenden Kunden machen.")} <span className="text-accent">{t("New Screens in 5 Days.", "Neue Screens in 5 Tagen.")}</span>
+              {t("Turn More Trials Into Paying Customers.", "Mehr Testnutzer zu zahlenden Kunden machen.")} <AuroraText>{t("New Screens in 5 Days.", "Neue Screens in 5 Tagen.")}</AuroraText>
             </h1>
             <p className="t-lead mt-6">{t("No sales calls. No 3-month agency project. One fixed price.", "Keine Verkaufsgespräche. Kein dreimonatiges Agenturprojekt. Ein Festpreis.")}</p>
             <BuyCta href={BUY} label={t("Choose Your Result", "Ergebnis wählen")} className="mt-10" />
