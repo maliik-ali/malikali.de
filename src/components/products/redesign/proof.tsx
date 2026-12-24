@@ -4,7 +4,7 @@ import { Reveal } from "@/components/site/reveal";
 import { testimonials } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
-import { Head, Sheet } from "./sheet";
+import { Head, Marquee, Sheet } from "./sheet";
 
 const Stars = ({ label, className }: { label: string; className?: string }) => (
   <span role="img" aria-label={label} className={cn("flex gap-1 text-primary", className)}>
@@ -14,7 +14,7 @@ const Stars = ({ label, className }: { label: string; className?: string }) => (
 
 /**
  * The numbers, then what clients say. Every figure comes from the site's own case studies or stats.
- * The reviews are real, from testimonials.json; the big one is two sentences of Andreas's.
+ * The reviews are real, from testimonials.json; the big one is two sentences of Andreas's, all others run below it.
  */
 export async function Proof() {
   const t = await getT();
@@ -26,7 +26,7 @@ export async function Proof() {
   ];
   const reviews = testimonials(t);
   const lead = reviews.find((r) => r.name === "Andreas Schneider");
-  const more = reviews.filter((r) => ["Andrew Bennet", "Ismail Metaich"].includes(r.name));
+  const more = reviews.filter((r) => r !== lead);
   const rating = t("5 out of 5 stars", "5 von 5 Sternen");
   return (
     <Sheet tone="dark">
@@ -57,18 +57,20 @@ export async function Proof() {
             <figcaption className="mt-4 font-sans text-foreground/70"><span className="font-semibold text-foreground">{lead?.name}</span>, {lead?.role}</figcaption>
           </figure>
         </Reveal>
-        <div className="mt-14 grid gap-3.5 md:mt-20 md:grid-cols-2">
-          {more.map((r, i) => (
-            <Reveal key={r.name} delay={0.08 * i} className="h-full">
-              <figure className="r-card flex h-full flex-col bg-[#161616] p-7 inset-ring inset-ring-white/10 md:p-9">
-                <Stars label={rating} />
-                <blockquote lang="en" className="mt-5 text-pretty font-sans text-base leading-relaxed text-foreground/85">“{r.quote}”</blockquote>
-                <figcaption className="mt-auto pt-7 font-sans text-foreground/70"><span className="font-semibold text-foreground">{r.name}</span>, {r.role}</figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
       </div>
+
+      <ul className="sr-only">{more.map((r) => <li key={r.name} lang="en">{r.quote} {r.name}, {r.role}</li>)}</ul>
+      <Reveal className="mt-14 md:mt-20">
+        <Marquee seconds={140}>
+          {more.map((r) => (
+            <figure key={r.name} className="r-card mr-3.5 flex w-[min(440px,82vw)] shrink-0 flex-col bg-[#161616] p-7 inset-ring inset-ring-white/10 md:p-9">
+              <Stars label={rating} />
+              <blockquote lang="en" className="mt-5 text-pretty font-sans text-base leading-relaxed text-foreground/85">“{r.quote}”</blockquote>
+              <figcaption className="mt-auto pt-7 font-sans text-foreground/70"><span className="font-semibold text-foreground">{r.name}</span>, {r.role.replace("🚀 ", "")}</figcaption>
+            </figure>
+          ))}
+        </Marquee>
+      </Reveal>
     </Sheet>
   );
 }
