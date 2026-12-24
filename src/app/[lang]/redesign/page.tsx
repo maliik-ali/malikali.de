@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProductRedesignHero } from "@/components/products/redesign-hero";
 import { IntroStrip } from "@/components/products/redesign/intro-strip";
+import { Guarantee } from "@/components/products/redesign/guarantee";
 import { LinkForm } from "@/components/products/redesign/link-form";
 import { Offer } from "@/components/products/redesign/offer";
 import { OneDesigner } from "@/components/products/redesign/one-designer";
@@ -9,7 +10,6 @@ import { Process } from "@/components/products/redesign/process";
 import { Projects } from "@/components/products/redesign/projects";
 import { Proof } from "@/components/products/redesign/proof";
 import { Head, Sheet } from "@/components/products/redesign/sheet";
-import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { aboutImage } from "@/content/site";
 import type { T } from "@/lib/i18n";
@@ -75,8 +75,10 @@ export default async function ProductRedesignPage() {
         </div>
       </Sheet>
 
+      <Guarantee />
+
       {/* For visitors who can't decide */}
-      <Sheet tone="white" id="ask" className="md:pb-32">
+      <Sheet tone="dark" id="ask" className="md:pb-32">
         <div className="container-site">
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-12">
@@ -88,10 +90,8 @@ export default async function ProductRedesignPage() {
                 <img src={aboutImage} alt="" loading="lazy" className="size-16 shrink-0 rounded-full object-cover object-top" />
                 <p className="font-sans text-foreground/70"><span className="t-h4 block text-foreground">Malik Ali</span>{t("Senior Product Designer, MSc UX Design", "Senior Product Designer, M.Sc. UX Design")}</p>
               </div>
-              <p className="mt-9 font-sans text-foreground/70">{t("Already know what you need?", "Sie wissen schon, was Sie brauchen?")}</p>
-              <PillButton href="#calculator" size="lg" className="mt-3">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
             </Reveal>
-            <Reveal delay={0.08}><LinkForm /></Reveal>
+            <Reveal delay={0.08}><div data-theme="light" className="paper text-foreground"><LinkForm /></div></Reveal>
           </div>
         </div>
       </Sheet>

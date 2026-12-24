@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Section with big round top corners that slides over the one before it.
- * Only three backgrounds: black, white and light grey. The tone is fixed, so dark and light take turns in both site themes.
+ * Backgrounds: black, white and light grey, plus lime once per page, between two black sections. The tone is fixed, so dark and light take turns in both site themes.
  */
-export function Sheet({ tone, id, className, children }: { tone: "dark" | "white" | "grey"; id?: string; className?: string; children: React.ReactNode }) {
+export function Sheet({ tone, id, className, children }: { tone: "dark" | "white" | "grey" | "lime"; id?: string; className?: string; children: React.ReactNode }) {
   return (
     <section
       id={id}
@@ -14,6 +14,7 @@ export function Sheet({ tone, id, className, children }: { tone: "dark" | "white
         "relative -mt-8 rounded-t-[32px] bg-background pb-28 pt-20 text-foreground md:-mt-12 md:rounded-t-[48px] md:pb-44 md:pt-32",
         tone === "grey" && "paper",
         tone === "white" && "plain",
+        tone === "lime" && "bg-primary",
         className
       )}
     >
