@@ -7,6 +7,7 @@ import { addOn as addOnText, ALL_FOUR_PRICE, BUNDLE_DISCOUNT, modules as modules
 import { useLang } from "@/components/site/lang";
 import { eur as formatEur, tr } from "@/lib/i18n";
 import { site } from "@/content/site";
+import { type Booking, setBooking, useBooking } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
 
@@ -14,7 +15,8 @@ import { cn } from "@/lib/utils";
 const ALL_RESULTS_HASH = "#all-results";
 
 /** Pick screen modules, see the fixed total, book by email (until online payment is set up). */
-export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) {
+/** `bookHref`: a form on the same page that takes over the choice. Without it "Book now" opens an email. */
+export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: string; bookHref?: string }) {
   const lang = useLang();
   const t = tr(lang);
   const eur = (n: number) => formatEur(lang, n);
@@ -43,6 +45,17 @@ export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) 
   })();
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  const booking = useBooking();
+  const choice = { results: [...chosen.map((m) => m.name), ...(demo ? [addOn.name] : []), ...(chosen.length >= 2 ? [`Bonus: ${QUICK_WINS.name}`] : [])], total: eur(total), days };
+  // After "Book now" the form keeps up when the visitor comes back and changes the choice.
+  const choiceKey = JSON.stringify(choice);
+  const booked = booking !== null;
+  useEffect(() => {
+    if (!booked) return;
+    const next = JSON.parse(choiceKey) as Booking;
+    setBooking(next.days ? next : null);
+  }, [booked, choiceKey]);
 
   const mail = `mailto:${site.email}?subject=${encodeURIComponent(t("Booking: Product Redesign", "Buchung: Product Redesign"))}&body=${encodeURIComponent(
     `${t("Results", "Ergebnisse")}: ${chosen.map((m) => `${m.name} (${m.screen})`).join(", ") || "-"}${demo ? `, ${addOn.name}` : ""}${chosen.length >= 2 ? `, ${t("bonus", "Bonus")} ${QUICK_WINS.name}` : ""}\n${t("Total", "Gesamt")}: ${eur(total)}\n\n${t("Product link:\nCompany:\nWhat should improve:", "Link zum Produkt:\nFirma:\nWas soll besser werden:")}`
@@ -99,7 +112,7 @@ export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) 
       <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
         <p className="t-label opacity-70">{t("Your Fixed Price", "Ihr Festpreis")}</p>
         <p className="t-h2 mt-4">{eur(total)}</p>
-        <p className="mt-3 font-sans text-sm opacity-75">{chosen.length ? t(`delivered in about ${days} working days`, `Lieferung in ca. ${days} Werktagen`) : t("choose at least one result", "mindestens ein Ergebnis wählen")}</p>
+        <p className="mt-3 font-sans text-sm opacity-75">{chosen.length ? t(`Delivered in ${days} working days`, `Lieferung in ${days} Werktagen`) : t("Choose at least one result", "Mindestens ein Ergebnis wählen")}</p>
         <dl className="mt-6 space-y-2 border-t border-black/15 pt-6 font-sans text-sm">
           <div className="flex justify-between"><dt>{t("Results", "Ergebnisse")} ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>
           {discount > 0 && (
@@ -118,9 +131,9 @@ export function ModuleCalculator({ initial = "pricing" }: { initial?: string }) 
             {t("and save", "und sparen Sie")} {eur(modules.reduce((a, m) => a + m.price, 0) - ALL_FOUR_PRICE)}.
           </button>
         )}
-        {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">{t(`Add one more result to get the ${QUICK_WINS.name} free.`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie die ${QUICK_WINS.name} gratis.`)}</p>}
-        <PillButton href={mail} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
-        <p className="mt-4 font-sans text-xs opacity-70">{t("You’ll get a short intake form and an invoice. Work starts when it’s paid.", "Sie erhalten ein kurzes Formular und eine Rechnung. Die Arbeit beginnt nach Zahlungseingang.")}</p>
+        {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">{t(`Add one more result and get 10 quick fixes free (worth ${eur(QUICK_WINS.value)}).`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie 10 schnelle Verbesserungen gratis (Wert ${eur(QUICK_WINS.value)}).`)}</p>}
+        <PillButton href={bookHref ?? mail} onClick={bookHref ? () => setBooking(choice) : undefined} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
+        <p className="mt-4 font-sans text-xs opacity-70">{bookHref ? t("Next: send your product link. You pay nothing now. The invoice and a short form come by email.", "Als Nächstes: Produktlink senden. Sie zahlen jetzt noch nichts. Rechnung und kurzes Formular kommen per E-Mail.") : t("This opens an email with your choice. You get a short form and an invoice. The clock starts when the form is complete and the invoice is paid.", "Es öffnet sich eine E-Mail mit Ihrer Auswahl. Sie erhalten ein kurzes Formular und eine Rechnung. Die Zeit läuft, sobald das Formular vollständig und die Rechnung bezahlt ist.")}</p>
       </aside>
     </div>
   );

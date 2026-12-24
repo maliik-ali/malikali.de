@@ -27,8 +27,8 @@ export async function ProductRedesignHero() {
           <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] md:mt-9 flex-col items-center text-center">
             <p className="t-lead text-pretty text-muted-foreground">
               {t(
-                "I find the screens where users drop off and redesign them in 5–7 working days. Fixed price. Late? You get your money back.",
-                "Ich finde die Screens, an denen Nutzer abspringen, und gestalte sie in 5–7 Werktagen neu. Festpreis. Zu spät? Sie bekommen Ihr Geld zurück."
+                "I find the screens where users drop off and redesign them. Your first result in 5–7 working days, at a fixed price. Late? You get your money back.",
+                "Ich finde die Screens, an denen Nutzer abspringen, und gestalte sie neu. Ihr erstes Ergebnis in 5–7 Werktagen, zum Festpreis. Zu spät? Sie bekommen Ihr Geld zurück."
               )}
             </p>
             <PillButton href="#calculator" size="lg" className="mt-8">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>

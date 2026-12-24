@@ -17,7 +17,7 @@ export async function Problems() {
         t("The trial ends before they see what your product can do for them", "Der Test endet, bevor sie den Nutzen Ihres Produkts sehen"),
         t("Your pricing page gets visits, but no upgrades", "Ihre Preisseite bekommt Besuche, aber keine Upgrades"),
       ],
-      fix: t("I redesign the way to the first success, and ask for the payment right after it.", "Ich gestalte den Weg zum ersten Erfolg neu und platziere das Upgrade direkt danach."),
+      fix: t("I get new users to their first win faster, then ask for the payment.", "Ich bringe neue Nutzer schneller zum ersten Erfolg und frage erst dann nach der Zahlung."),
     },
     {
       title: t("Existing users never upgrade", "Bestandskunden upgraden nie"),
@@ -33,7 +33,7 @@ export async function Problems() {
   return (
     <Sheet tone="white">
       <div className="container-site">
-        <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t convert.", "Sie verkauft nur nicht.")}>
+        <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t sell.", "Sie verkauft nur nicht.")}>
           {t("Look at the signs. If you nod twice, your screens are losing you money. Visitors leave, trials go quiet and customers cancel.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld. Besucher gehen, Tests schlafen ein und Kunden kündigen.")}
         </Head>
         <div className="grid gap-3.5 md:grid-cols-2">

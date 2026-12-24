@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductRedesignHero } from "@/components/products/redesign-hero";
+import { AskIntro } from "@/components/products/redesign/ask-intro";
 import { IntroStrip } from "@/components/products/redesign/intro-strip";
 import { Guarantee } from "@/components/products/redesign/guarantee";
 import { LinkForm } from "@/components/products/redesign/link-form";
@@ -38,7 +39,7 @@ const faq = (t: T) => [
   [t("Is this right for your product?", "Passt das zu Ihrem Produkt?"), t("Yes, if you have a live SaaS with real sign-ups and developers who can build the new screens. No, if you don’t have a product yet or need a full-time designer for months.", "Ja, wenn Sie eine live SaaS mit echten Registrierungen und Entwickler für die Umsetzung haben. Nein, wenn Sie noch kein Produkt haben oder monatelang einen Vollzeit-Designer brauchen.")],
   [t("Do you need a call to start?", "Brauchen Sie einen Call zum Start?"), t("No. Everything runs through the intake form and Figma comments. If you want a call, you can book one, but you don’t have to.", "Nein. Alles läuft über das Formular und Kommentare in Figma. Wenn Sie einen Call möchten, können Sie einen buchen, müssen aber nicht.")],
   [t("Is development included?", "Ist die Umsetzung enthalten?"), t("The fixed price covers design. Your developers get a clear handoff with specs, states and assets. I can review the build if you like.", "Der Festpreis deckt das Design ab. Ihre Entwickler bekommen eine klare Übergabe mit Specs, Zuständen und Assets. Auf Wunsch prüfe ich die Umsetzung.")],
-  [t("Which numbers should you share?", "Welche Zahlen sollten Sie teilen?"), t("Whatever you have: sign-ups, trial-to-paid, upgrade or churn rate. No analytics? No problem, I work from your product and a UX review.", "Was Sie haben: Registrierungen, Trial-to-Paid, Upgrade- oder Kündigungsrate. Keine Analytics? Kein Problem, ich arbeite mit Ihrem Produkt und einem UX-Review.")],
+  [t("What do I need from you?", "Was brauche ich von Ihnen?"), t("Your product link, a test login and any numbers you have: sign-ups, trial-to-paid, upgrade or churn rate. No analytics? No problem, I work from your product and a UX review.", "Ihren Produktlink, einen Test-Login und alle Zahlen, die Sie haben: Registrierungen, Trial-to-Paid, Upgrade- oder Kündigungsrate. Keine Analytics? Kein Problem, ich arbeite mit Ihrem Produkt und einem UX-Review.")],
   [t("Is an NDA possible?", "Ist eine NDA möglich?"), t("Yes. Send it with the intake form.", "Ja. Schicken Sie sie einfach mit dem Formular.")],
 ];
 
@@ -76,13 +77,12 @@ export default async function ProductRedesignPage() {
 
       <Guarantee />
 
-      {/* For visitors who can't decide */}
+      {/* For visitors who can't decide, and the last step after "Book now" */}
       <Sheet tone="white" id="ask" className="md:pb-32">
         <div className="container-site">
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-12">
-              <h2 className="t-h2 text-balance">{t("Where is your product", "Wo verliert Ihr Produkt")} <span className="text-foreground/50">{t("losing customers?", "Kunden?")}</span></h2>
-              <p className="t-lead mt-6 max-w-[480px] text-pretty text-foreground/70">{t("Not sure which result you need? Send me your link. I look at your product and tell you which one I would fix first. Free, by email, no call.", "Nicht sicher, welches Ergebnis Sie brauchen? Schicken Sie mir Ihren Link. Ich sehe mir Ihr Produkt an und sage Ihnen, womit ich anfangen würde. Kostenlos, per E-Mail, ohne Call.")}</p>
+              <AskIntro />
               <p className="mt-6 flex items-center gap-3 font-sans text-foreground/70"><span aria-hidden className="size-2.5 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />{t("Reply within 24 hours, Mon–Fri, Germany time", "Antwort innerhalb von 24 Stunden, Mo–Fr")}</p>
               <div className="mt-9 flex items-center gap-4 border-t border-foreground/15 pt-7">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
