@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { aboutImage } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
@@ -8,9 +9,9 @@ import { Head, Sheet } from "./sheet";
 export async function OneDesigner() {
   const t = await getT();
   const creds = [
-    [t("Top", "Top"), "3%", t("Toptal design talent", "Designtalente bei Toptal")],
-    ["Top Rated", "Plus", "Upwork"],
-    ["MSc", "UX", t("Ingolstadt, Germany", "Ingolstadt")],
+    ["Top", "Rated", t("Designer, Upwork", "Designer, Upwork")],
+    ["Top", "3%", t("UI Designer, Toptal", "UI-Designer, Toptal")],
+    ["MSc", "UX", t("Germany", "Deutschland")],
   ];
   const compare = [
     [t("Price", "Preis"), t("An estimate that can grow", "Eine Schätzung, die wachsen kann"), t("Fixed, from €690", "Fest, ab 690 €")],
@@ -22,8 +23,8 @@ export async function OneDesigner() {
   return (
     <Sheet tone="white">
       <div className="container-site">
-        <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From first sketch to handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("one point of contact.", "ein Ansprechpartner.")}>
-          {t("No agency layers, no junior hand-offs. You work directly with the designer who does the work.", "Keine Agentur-Ebenen, keine Weitergabe an Junioren. Sie arbeiten direkt mit dem Designer, der die Arbeit macht.")}
+        <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From idea to live product,", "Von der Idee bis zum fertigen Produkt,")} tone={t("one point of contact.", "ein Ansprechpartner.")}>
+          {t("You work directly with me. No account managers, no juniors.", "Sie arbeiten direkt mit mir. Keine Account-Manager, keine Junioren.")}
         </Head>
 
         <Reveal className="grid gap-3.5 lg:grid-cols-[4fr_7fr]">
@@ -63,6 +64,15 @@ export async function OneDesigner() {
                 ))}
               </tbody>
             </table>
+            <p className="r-inner flex flex-col gap-3 bg-foreground/[0.05] p-5 font-sans text-base text-foreground/70 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+              <span className="text-balance">
+                <strong className="font-semibold text-foreground">{t("Need developers too?", "Sie brauchen auch Entwickler?")}</strong>{" "}
+                {t("My agency Rayvens can build it, and I stay your contact.", "Meine Agentur Rayvens setzt es um, und ich bleibe Ihr Ansprechpartner.")}
+              </span>
+              <a href="https://www.rayvens.com/contact" target="_blank" rel="noopener" className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-foreground underline underline-offset-4">
+                {t("Contact Rayvens", "Rayvens kontaktieren")} <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+            </p>
           </div>
         </Reveal>
       </div>
