@@ -78,7 +78,7 @@ export default async function ProductRedesignPage() {
       <Guarantee />
 
       {/* For visitors who can't decide */}
-      <Sheet tone="dark" id="ask" className="md:pb-32">
+      <Sheet tone="white" id="ask" className="md:pb-32">
         <div className="container-site">
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-12">
@@ -91,7 +91,7 @@ export default async function ProductRedesignPage() {
                 <p className="font-sans text-foreground/70"><span className="t-h4 block text-foreground">Malik Ali</span>{t("Senior Product Designer, MSc UX Design", "Senior Product Designer, M.Sc. UX Design")}</p>
               </div>
             </Reveal>
-            <Reveal delay={0.08}><div data-theme="light" className="paper text-foreground"><LinkForm /></div></Reveal>
+            <Reveal delay={0.08}><LinkForm /></Reveal>
           </div>
         </div>
       </Sheet>

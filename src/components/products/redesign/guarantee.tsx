@@ -3,7 +3,7 @@ import { Reveal } from "@/components/site/reveal";
 import { getT } from "@/lib/i18n-server";
 import { Sheet } from "./sheet";
 
-/** The one lime section, between two black ones: the promise and the main button. */
+/** The one lime section: the promise on a black card and the main button. */
 export async function Guarantee() {
   const t = await getT();
   const promises = [
@@ -12,23 +12,30 @@ export async function Guarantee() {
   ];
   return (
     <Sheet tone="lime" id="guarantee">
-      <div className="container-site grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
-        <Reveal>
-          <p className="t-label flex items-center gap-2.5 text-ink/75"><span aria-hidden className="size-2 rounded-full bg-ink" />{t("Guarantee", "Garantie")}</p>
-          <h2 className="t-h2 mt-5 text-balance text-ink">{t("Your screens on time,", "Ihre Screens pünktlich,")} <span className="inline-block text-ink/55">{t("or they’re free.", "oder gratis.")}</span></h2>
-          <p className="t-lead mt-6 max-w-[520px] text-pretty text-ink/75">{t("The whole process runs online. You spend about 10 minutes on a form and one review. I handle the rest.", "Alles läuft online. Sie brauchen etwa 10 Minuten für ein Formular und eine Feedback-Runde. Den Rest übernehme ich.")}</p>
-          <PillButton href="#calculator" tone="ink" size="lg" className="mt-9">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
+      <div className="container-site">
+        <Reveal className="mx-auto mb-10 max-w-[1080px] text-center md:mb-16">
+          <p className="t-label flex items-center justify-center gap-2.5 text-ink/75"><span aria-hidden className="size-2 rounded-full bg-ink" />{t("Guarantee", "Garantie")}</p>
+          <h2 className="t-h2 mt-5 text-balance text-ink">{t("You take zero risk on timing.", "Sie tragen kein Zeitrisiko.")} <span className="inline-block text-ink/55 lg:block">{t("I take all of it.", "Das trage ich.")}</span></h2>
         </Reveal>
-        <Reveal delay={0.1}>
-          <Seal text={t("On time or it’s free · 100% money back · ", "Pünktlich oder gratis · 100 % Geld zurück · ")} label={t("Refund", "zurück")} />
-          <ul className="mt-10 border-b border-ink/20">
-            {promises.map(([title, text]) => (
-              <li key={title} className="border-t border-ink/20 py-6">
-                <p className="t-h4 text-balance text-ink">{title}</p>
-                <p className="mt-2 text-pretty font-sans text-base leading-relaxed text-ink/75">{text}</p>
-              </li>
-            ))}
-          </ul>
+        <Reveal>
+          <div className="r-card grid items-center gap-8 bg-ink p-6 text-white md:grid-cols-[auto_1fr] md:gap-14 md:p-12 lg:p-14">
+            <Seal text={t("On time or it’s free · 100% money back · ", "Pünktlich oder gratis · 100 % Geld zurück · ")} label={t("Refund", "zurück")} />
+            <div>
+              <h3 className="t-h3 text-balance">{t("The “on time or it’s free” guarantee", "Die Garantie: „Pünktlich oder gratis“")}</h3>
+              <ul className="mt-6 grid gap-6 md:mt-8 lg:grid-cols-2">
+                {promises.map(([title, text]) => (
+                  <li key={title} className="border-t border-white/15 pt-5">
+                    <p className="t-h4 text-balance">{title}</p>
+                    <p className="mt-2 text-pretty font-sans text-base leading-relaxed text-white/70">{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal className="mt-10 flex flex-col items-center gap-6 text-center md:mt-14">
+          <PillButton href="#calculator" tone="ink" size="lg">{t("Choose Your Result", "Ergebnis wählen")}</PillButton>
+          <p className="max-w-[560px] text-pretty font-sans text-base leading-relaxed text-ink/75">{t("The whole process runs online. You spend about 10 minutes on a form and one review. I handle the rest.", "Alles läuft online. Sie brauchen etwa 10 Minuten für ein Formular und eine Feedback-Runde. Den Rest übernehme ich.")}</p>
         </Reveal>
       </div>
     </Sheet>
@@ -37,14 +44,14 @@ export async function Guarantee() {
 
 function Seal({ text, label }: { text: string; label: string }) {
   return (
-    <div aria-hidden className="relative size-[170px] md:size-[210px]">
+    <div aria-hidden className="relative mx-auto size-[170px] md:size-[210px]">
       <svg viewBox="0 0 150 150" className="absolute inset-0 size-full animate-[spin_40s_linear_infinite]">
         <path id="seal-path" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" fill="none" />
-        <text className="fill-ink font-display text-[11.5px] font-semibold uppercase">
+        <text className="fill-white font-display text-[11.5px] font-semibold uppercase">
           <textPath href="#seal-path" textLength="386" lengthAdjust="spacing">{text}</textPath>
         </text>
       </svg>
-      <div className="absolute inset-[20%] flex flex-col items-center justify-center rounded-full bg-ink">
+      <div className="absolute inset-[20%] flex flex-col items-center justify-center rounded-full bg-white/8">
         <span className="t-h3 text-primary">100%</span>
         <span className="mt-1.5 font-display text-xs uppercase tracking-[0.16em] text-white">{label}</span>
       </div>
