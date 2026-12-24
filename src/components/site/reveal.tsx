@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { splitLines } from "@/lib/split-lines";
 
 /**
  * Plays once when the block scrolls into view.
@@ -45,9 +46,9 @@ export function Reveal({ children, delay = 0, className, y = 40 }: { children: R
         // Titles with shapes in them mark their own lines; plain ones are split where the text wraps
         let lines: Element[] = q("[data-line]");
         if (!lines.length) {
-          const split = SplitText.create(title, { type: "lines", mask: "lines", linesClass: "split-line" });
+          const split = splitLines(title);
           lines = split.lines;
-          // Put the original text back afterwards, so it wraps normally on resize
+          // Show the real title again afterwards, so it wraps normally on resize
           tl.call(() => split.revert(), undefined, 0.9 + 0.1 * (lines.length - 1) + 0.05);
         }
         tl.from(lines, { yPercent: 110, duration: 0.9, stagger: 0.1, clearProps: "transform" }, 0);
