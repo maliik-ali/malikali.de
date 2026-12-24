@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 
 type Tr = ReturnType<typeof useT>;
 
-/** Areas of the old screen in percent of the stage (the 1000 × 725 image, cut to 16:9 from the top). */
+/** Problems on the old MatheBibel home screen: areas in percent of the stage (the 1000 × 725 image, cut to 16:9 from the top). */
 const findings = (t: Tr) => [
-  { box: [39.9, 13, 34.4, 8.6], label: "below-right", text: t("Two Menus Compete", "Zwei Menüs konkurrieren") },
+  { box: [39.9, 13, 34.4, 8.6], label: "right", text: t("Two Menus Compete", "Doppelte Menüs") },
   { box: [26, 33.6, 29.4, 13.2], label: "above-right", text: t("Headline Shows No Benefit", "Überschrift ohne Nutzen") },
   { box: [26, 47, 9.6, 4.8], label: "right", text: t("Main Button Is Easy to Miss", "Haupt-Button geht unter") },
   { box: [26, 59.2, 48.2, 32.4], label: "below-left", text: t("Long Link Lists, Hard to Scan", "Lange Linklisten, schwer zu erfassen") },
@@ -24,7 +24,7 @@ const corners = ["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2
  * It ends as a normal before/after slider. With reduced motion it is only the slider.
  * Idea: shots "scanline-annotate-focus" and "before-after-slider-scrub" from video-shotcraft, rebuilt with GSAP.
  */
-export function UxScan() {
+export function UxScan({ before, after, beforeAlt, afterAlt }: { before: string; after: string; beforeAlt: string; afterAlt: string }) {
   const t = useT();
   const list = findings(t);
   const root = useRef<HTMLDivElement>(null);
@@ -99,10 +99,10 @@ export function UxScan() {
 
   const chip = "pointer-events-none absolute top-3 rounded-full px-2.5 py-1.5 font-display text-xs font-medium uppercase tracking-[0.04em] md:top-5 md:px-4 md:py-2 md:tracking-[0.16em]";
   return (
-    <div ref={root}>
+    <div ref={root} className="@container min-w-0">
       <div ref={stage} style={{ "--pos": "50%" } as React.CSSProperties} className="r-card relative aspect-video select-none overflow-hidden bg-[#ededed] has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/mathebibel-before.webp" alt={t("Old home screen of the EdTech platform: long lists of text links under four topics", "Alte Startseite der EdTech-Plattform: lange Listen mit Textlinks unter vier Themen")} width={1000} height={725} className="absolute inset-0 size-full object-cover object-top" />
+        <img src={before} alt={beforeAlt} width={1000} height={725} className="absolute inset-0 size-full object-cover object-top" />
 
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {list.map(({ box: [left, top, width, height], label, text }, i) => (
@@ -115,15 +115,14 @@ export function UxScan() {
                 data-tag
                 style={{ clipPath: "inset(0 100% 0 0)" }}
                 className={cn(
-                  "absolute flex items-center gap-2 whitespace-nowrap rounded-full bg-ink p-0.5 font-display text-sm font-medium text-white md:p-1 md:pr-4",
-                  label === "above-right" && "bottom-full right-0 mb-1 md:mb-2",
-                  label === "below-left" && "left-0 top-full mt-0.5 md:mt-1.5",
-                  label === "below-right" && "right-0 top-full mt-1 md:mt-2",
-                  label === "right" && "left-full top-1/2 ml-1.5 -translate-y-1/2 md:ml-3"
+                  "absolute flex items-center gap-2 whitespace-nowrap rounded-full bg-ink p-0.5 font-display text-xs font-medium text-white @[600px]:pr-3 @[900px]:p-1 @[900px]:pr-4 @[900px]:text-sm",
+                  label === "above-right" && "bottom-full right-0 mb-1 @[900px]:mb-2",
+                  label === "below-left" && "left-full top-1/2 ml-1.5 -translate-y-1/2 @[600px]:left-0 @[600px]:top-full @[600px]:ml-0 @[600px]:mt-0.5 @[600px]:translate-y-0 @[900px]:mt-1.5",
+                  label === "right" && "left-full top-1/2 ml-1.5 -translate-y-1/2 @[900px]:ml-3"
                 )}
               >
-                <span className="grid size-5 place-items-center rounded-full bg-primary text-xs text-ink md:size-7 md:text-sm">{i + 1}</span>
-                <span className="hidden md:inline">{text}</span>
+                <span className="grid size-5 place-items-center rounded-full bg-primary text-xs text-ink @[900px]:size-7 @[900px]:text-sm">{i + 1}</span>
+                <span className="hidden @[600px]:inline">{text}</span>
               </span>
             </div>
           ))}
@@ -134,7 +133,7 @@ export function UxScan() {
         </div>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/mathebibel-after.webp" alt={t("Redesigned home screen of the EdTech platform: clear headline, two buttons and four topic cards", "Neu gestaltete Startseite der EdTech-Plattform: klare Überschrift, zwei Buttons und vier Themenkarten")} width={1000} height={725} className="absolute inset-0 size-full object-cover object-top" style={{ clipPath: "inset(0 0 0 var(--pos))" }} />
+        <img src={after} alt={afterAlt} width={1000} height={725} className="absolute inset-0 size-full object-cover object-top" style={{ clipPath: "inset(0 0 0 var(--pos))" }} />
         <span className={cn(chip, "left-3 bg-ink text-white md:left-5")}>{t("Before", "Vorher")}</span>
         <span data-after className={cn(chip, "right-3 bg-primary text-ink md:right-5")}>{t("After", "Nachher")}</span>
         <span data-after aria-hidden className="pointer-events-none absolute inset-y-0 -ml-px w-0.5 bg-primary" style={{ left: "var(--pos)" }}>

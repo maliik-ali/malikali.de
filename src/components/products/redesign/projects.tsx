@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
+import { UxScan } from "@/components/motion/ux-scan";
 import { Link, useT } from "@/components/site/lang";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
 import { cn, framer } from "@/lib/utils";
-import { BeforeAfterSlider } from "./before-after-slider";
 import { Mark } from "./mark";
 import { Head, Sheet } from "./sheet";
 
@@ -161,7 +161,7 @@ export function Projects() {
                 className={cn("col-start-1 row-start-1 grid min-w-0 content-start gap-3.5 transition-[opacity,translate] duration-500 lg:grid-cols-[7fr_5fr]", open === i ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0")}
               >
                 {p.before ? (
-                  <BeforeAfterSlider before={p.before.image} beforeAlt={p.before.alt} after={p.image} afterAlt={p.alt} />
+                  <UxScan before={p.before.image} beforeAlt={p.before.alt} after={p.image} afterAlt={p.alt} />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image} alt={p.alt} width={1600} height={900} loading="lazy" className="r-card aspect-video w-full object-cover object-top" />
