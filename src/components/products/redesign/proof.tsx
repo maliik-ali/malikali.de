@@ -1,10 +1,15 @@
 import { Star } from "lucide-react";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
+import { featuredTestimonial, testimonials } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
+import { ReviewColumns, Stars } from "./review-columns";
 import { Head, Sheet } from "./sheet";
 
-/** Numbers only; the projects behind them follow in <Projects>. Every figure comes from the site's own case studies or stats. */
+/**
+ * The numbers, then what clients say. Every figure comes from the site's own case studies or stats.
+ * The reviews are real, from testimonials.json; the big one is two sentences of Andreas's, with his photo, all others drift in columns below it.
+ */
 export async function Proof() {
   const t = await getT();
   const stats = [
@@ -13,12 +18,19 @@ export async function Proof() {
     { value: "1M+", text: t("Users reached by products I’ve designed", "Nutzer von Produkten, die ich gestaltet habe") },
     { value: "5.0", star: true, text: t("Client rating", "Kundenbewertung") },
   ];
+  const reviews = testimonials(t);
+  const lead = reviews.find((r) => r.name === "Andreas Schneider");
+  // Long and short reviews take turns, so the columns end up about the same height.
+  const order = ["Andrew Bennet", "Ismail Metaich", "Daniel Pantuso", "Torsten Daerr", "John Figueiredo", "Alexander Mueller"];
+  const more = reviews
+    .filter((r) => r !== lead)
+    .map((r) => ({ ...r, role: r.role.replace("🚀 ", "") }))
+    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  const rating = t("5 out of 5 stars", "5 von 5 Sternen");
   return (
     <Sheet tone="dark">
       <div className="container-site">
-        <Head label={t("Proof", "Nachweis")} title={t("Real Redesigns.", "Echte Redesigns.")} tone={t("Measurable Results.", "Messbare Ergebnisse.")}>
-          {t("I take SaaS products that work but don’t sell, and make them clear, trustworthy and easy to buy.", "Ich mache SaaS-Produkte, die funktionieren, aber nicht verkaufen, klar, vertrauenswürdig und einfach zu kaufen.")}
-        </Head>
+        <Head label={t("Proof", "Nachweis")} title={t("Real products.", "Echte Produkte.")} tone={t("Measurable results.", "Messbare Ergebnisse.")} />
         <Reveal>
           <dl className="grid grid-cols-2 border-t border-foreground/15 lg:grid-cols-4">
             {stats.map((s, i) => (
@@ -31,6 +43,29 @@ export async function Proof() {
               </div>
             ))}
           </dl>
+        </Reveal>
+
+        <Reveal>
+          <figure className="mt-24 grid items-center gap-12 md:mt-36 md:grid-cols-[1fr_auto] md:gap-14 lg:gap-20">
+            <div>
+              <span aria-hidden className="block h-[60px] font-display text-[130px] font-medium leading-none text-primary md:h-[76px] md:text-[160px]">“</span>
+              <blockquote lang="en">
+                <p className="t-h2 text-balance">I have no idea how someone can come up with so many good ideas in such a short amount of time.</p>
+                <p className="t-lead mt-6 text-pretty text-foreground/70">This was the second time I hired Malik and it wasn’t the last time.</p>
+              </blockquote>
+              <figcaption className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 font-sans text-foreground/70">
+                <Stars label={rating} />
+                <span><span className="font-semibold text-foreground">{lead?.name}</span>, {lead?.role}</span>
+              </figcaption>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={featuredTestimonial(t).image} alt="Andreas Schneider" loading="lazy" className="r-card order-first ml-2 size-[170px] rotate-[6deg] border-[6px] border-white object-cover shadow-2xl md:order-none md:ml-0 md:mr-6 md:size-[200px] lg:size-[250px]" />
+          </figure>
+        </Reveal>
+
+        <ul className="sr-only">{more.map((r) => <li key={r.name} lang="en">{r.quote} {r.name}, {r.role}</li>)}</ul>
+        <Reveal className="mt-14 md:mt-20">
+          <ReviewColumns reviews={more} rating={rating} />
         </Reveal>
       </div>
     </Sheet>

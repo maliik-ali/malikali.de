@@ -5,10 +5,10 @@ import { Marquee } from "./sheet";
 export async function IntroStrip() {
   const t = await getT();
   const outcomes = [
-    t("More Trials Become Paying Customers", "Mehr Testnutzer werden zahlende Kunden"),
-    t("More Users Upgrade on Their Own", "Mehr Nutzer upgraden von selbst"),
-    t("New Features Get Used, Not Ignored", "Neue Features werden genutzt statt ignoriert"),
-    t("Fewer Customers Cancel", "Weniger Kunden kündigen"),
+    t("More trials become paying customers", "Mehr Testnutzer werden zahlende Kunden"),
+    t("More users upgrade on their own", "Mehr Nutzer upgraden von selbst"),
+    t("New features get used, not ignored", "Neue Features werden genutzt statt ignoriert"),
+    t("Fewer customers cancel", "Weniger Kunden kündigen"),
   ];
   return (
     <section data-theme="dark" className="bg-background pb-8 pt-4 text-foreground md:pb-12 md:pt-6">
