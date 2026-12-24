@@ -2,27 +2,11 @@
 
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { BotTrap, Choice, fieldClass, labelClass } from "@/components/site/form-fields";
 import { Link, useT } from "@/components/site/lang";
 import { site } from "@/content/site";
 import { useBooking } from "@/lib/booking";
-
-function Choice({ name, legend, options }: { name: string; legend: string; options: string[] }) {
-  return (
-    <fieldset>
-      <legend className="font-display text-base font-semibold">{legend}</legend>
-      <div className={`mt-2.5 grid gap-1.5 rounded-[18px] bg-background p-1.5 ${options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        {options.map((o, i) => (
-          <label key={o} className="relative cursor-pointer">
-            <input type="radio" name={name} value={o} defaultChecked={i === 0} className="peer sr-only" />
-            <span className="flex h-full min-h-12 items-center justify-center rounded-[14px] px-3 py-2 text-balance text-center font-sans text-foreground/70 transition-colors peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">{o}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-const fieldClass = "mt-2 w-full rounded-[14px] bg-background px-4 font-sans text-base placeholder:text-foreground/60 focus:outline-2 focus:outline-foreground";
+import { sendLead } from "@/lib/send-lead";
 
 /**
  * For visitors who can't decide: they send their link and get a recommendation.
@@ -53,11 +37,7 @@ export function LinkForm() {
     ].join("\n");
     const href = `mailto:${site.email}?subject=${encodeURIComponent(booking ? t("Booking: Product Redesign", "Buchung: Product Redesign") : t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"))}&body=${encodeURIComponent(body)}`;
     setSent({ state: "sending", href, booking });
-    const ok = await fetch("/api/lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...Object.fromEntries(data), ...(booking && { results: booking.results.join(", "), total: booking.total, days: String(booking.days) }) }),
-    }).then((r) => r.ok, () => false);
+    const ok = await sendLead({ ...Object.fromEntries(data), ...(booking && { results: booking.results.join(", "), total: booking.total, days: String(booking.days) }) });
     setSent({ state: ok ? "done" : "draft", href, booking });
     if (ok) form.reset();
     else window.location.href = href;
@@ -85,28 +65,25 @@ export function LinkForm() {
       )}
       <Choice name="kind" legend={t("What do you want to improve?", "Was möchten Sie verbessern?")} options={[t("Web app / SaaS", "Web-App / SaaS"), t("Website / mobile app", "Website / Mobile App")]} />
       <div>
-        <label htmlFor="lead-link" className="font-display text-base font-semibold">{t("Link to your product", "Link zu Ihrem Produkt")}</label>
+        <label htmlFor="lead-link" className={labelClass}>{t("Link to your product", "Link zu Ihrem Produkt")}</label>
         <input id="lead-link" name="link" required inputMode="url" autoComplete="url" placeholder="https://" aria-describedby="lead-link-hint" className={`${fieldClass} h-14`} />
         <p id="lead-link-hint" className="mt-2 font-sans text-sm text-foreground/70">{t("A website, app store page or demo link is enough.", "Website, App-Store-Seite oder Demo-Link reicht.")}</p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 sm:gap-4">
         <div>
-          <label htmlFor="lead-name" className="font-display text-base font-semibold">Name</label>
+          <label htmlFor="lead-name" className={labelClass}>Name</label>
           <input id="lead-name" name="name" required autoComplete="name" className={`${fieldClass} h-14`} />
         </div>
         <div>
-          <label htmlFor="lead-email" className="font-display text-base font-semibold">{t("Email", "E-Mail")}</label>
+          <label htmlFor="lead-email" className={labelClass}>{t("Email", "E-Mail")}</label>
           <input id="lead-email" name="email" type="email" required autoComplete="email" className={`${fieldClass} h-14`} />
         </div>
       </div>
       <div>
-        <label htmlFor="lead-message" className="font-display text-base font-semibold">{t("Your biggest problem right now", "Ihr größtes Problem gerade")} <span className="font-normal text-foreground/70">({t("optional", "optional")})</span></label>
+        <label htmlFor="lead-message" className={labelClass}>{t("Your biggest problem right now", "Ihr größtes Problem gerade")} <span className="font-normal text-foreground/70">({t("optional", "optional")})</span></label>
         <textarea id="lead-message" name="message" rows={3} placeholder={t("e.g. Lots of sign-ups, but few users finish onboarding", "z. B. Viele Registrierungen, aber wenige beenden das Onboarding")} className={`${fieldClass} py-3.5`} />
       </div>
-      {/* Trap for bots: people never see or reach this field */}
-      <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
-        <label>Company <input name="company" tabIndex={-1} autoComplete="off" /></label>
-      </div>
+      <BotTrap />
       <button type="submit" aria-disabled={state === "sending"} className="t-btn group flex h-14 cursor-pointer items-center justify-between rounded-full bg-ink pl-7 pr-1.5 text-white transition-colors hover:bg-primary hover:text-ink">
         {state === "sending" ? t("Sending …", "Wird gesendet …") : booking ? t("Send your booking", "Buchung senden") : t("Send your link", "Link senden")}
         <span aria-hidden className="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform group-hover:-rotate-45"><ArrowRight className="size-5" strokeWidth={2.25} /></span>

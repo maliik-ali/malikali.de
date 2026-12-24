@@ -12,6 +12,11 @@ export function ChromeSwitch({ landing, children }: { landing: React.ReactNode; 
   return landingPages.includes(useBarePath()) ? landing : children;
 }
 
+/** Leaves its content out on /contact, where the page itself already asks to get in touch. */
+export function NotOnContact({ children }: { children: React.ReactNode }) {
+  return useBarePath() === "/contact" ? null : children;
+}
+
 /** Lies on top of the dark hero stage, so it stays dark in both themes. */
 export function LandingHeader() {
   const t = useT();
