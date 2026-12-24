@@ -1,14 +1,16 @@
 import { Reveal } from "@/components/site/reveal";
+import { aboutImage } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
-import { Head, Marquee, Sheet } from "./sheet";
+import { Head, Sheet } from "./sheet";
 
-/** One point of contact: what the work covers as two running rows, then the comparison with an agency project. */
+/** Why me: the person who does the work, the credentials, and the comparison with an agency project. */
 export async function OneDesigner() {
   const t = await getT();
-  const rows: [string, boolean?][][] = [
-    [[t("Product Redesign", "Produkt-Redesign"), true], [t("Landing Pages", "Landingpages")], [t("User Flows", "User Flows")], [t("Onboarding", "Onboarding"), true], [t("Pricing Pages", "Preisseiten")], [t("Checkout", "Checkout")]],
-    [[t("Cancel Flows", "Kündigungsprozesse")], [t("Upgrade Screens", "Upgrade-Screens"), true], [t("SaaS Dashboards", "SaaS-Dashboards")], [t("Mobile Screens", "Mobile Screens")], [t("Developer Handoff", "Entwickler-Übergabe"), true], [t("Prototypes", "Prototypen")]],
+  const creds = [
+    [t("Top", "Top"), "3%", t("Toptal design talent", "Designtalente bei Toptal")],
+    ["Top Rated", "Plus", "Upwork"],
+    ["MSc", "UX", t("Ingolstadt, Germany", "Ingolstadt")],
   ];
   const compare = [
     [t("Price", "Preis"), t("An estimate that can grow", "Eine Schätzung, die wachsen kann"), t("Fixed, from €690", "Fest, ab 690 €")],
@@ -23,37 +25,47 @@ export async function OneDesigner() {
         <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From First Sketch to Handoff,", "Vom ersten Entwurf bis zur Übergabe,")} tone={t("One Point of Contact.", "ein Ansprechpartner.")}>
           {t("No agency layers, no junior hand-offs. You work directly with the designer who does the work.", "Keine Agentur-Ebenen, keine Weitergabe an Junioren. Sie arbeiten direkt mit dem Designer, der die Arbeit macht.")}
         </Head>
+
+        <Reveal className="grid gap-3.5 lg:grid-cols-[4fr_7fr]">
+          <figure className="r-card relative min-h-[420px] overflow-hidden bg-ink text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-6 pt-24 md:p-8 md:pt-28">
+              <span className="t-h3 block">Malik Ali</span>
+              <span className="mt-1 block font-sans text-base text-white/80">{t("Senior Product Designer", "Senior Product Designer")}</span>
+            </figcaption>
+          </figure>
+          <div className="grid min-w-0 gap-3.5">
+            <dl className="r-card grid gap-px overflow-hidden bg-[#2b2b2b] text-white sm:grid-cols-3">
+              {creds.map(([a, b, text]) => (
+                <div key={text} className="flex flex-col-reverse justify-end bg-ink p-6">
+                  <dt className="mt-1.5 font-sans text-base text-white/70">{text}</dt>
+                  <dd className="t-h3">{a} <span className="text-primary">{b}</span></dd>
+                </div>
+              ))}
+            </dl>
+            <table className="w-full border-separate border-spacing-0 text-left font-sans text-sm sm:text-base">
+              <caption className="sr-only">{t("Product Redesign compared with a typical agency project", "Produkt-Redesign im Vergleich zum typischen Agenturprojekt")}</caption>
+              <thead>
+                <tr className="font-display text-base">
+                  <td className="w-[22%]" />
+                  <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical Agency Project", "Typisches Agenturprojekt")}</th>
+                  <th scope="col" className="rounded-t-[22px] bg-primary p-3 align-bottom font-semibold text-primary-foreground sm:p-5">{t("Product Redesign", "Produkt-Redesign")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {compare.map(([k, them, me], i) => (
+                  <tr key={k}>
+                    <th scope="row" className="border-t border-foreground/15 py-4 pr-2 font-semibold text-foreground sm:py-5">{k}</th>
+                    <td className="border-t border-foreground/15 p-3 text-foreground/70 sm:p-5">{them}</td>
+                    <td className={cn("border-t border-black/15 bg-primary p-3 font-semibold text-primary-foreground sm:p-5", i === compare.length - 1 && "rounded-b-[22px]")}>{me}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
       </div>
-      <div className="grid gap-3">
-        {rows.map((row, i) => (
-          <Marquee key={i} reverse={i === 1} seconds={i ? 80 : 70}>
-            {row.map(([label, on]) => (
-              <span key={label} className={cn("t-h4 mr-3 whitespace-nowrap rounded-full px-6 py-3.5 md:px-8 md:py-5", on ? "bg-primary text-ink" : "text-foreground/85 inset-ring inset-ring-foreground/20")}>{label}</span>
-            ))}
-          </Marquee>
-        ))}
-      </div>
-      <Reveal className="container-site mt-16 md:mt-24">
-        <table className="mx-auto w-full max-w-[940px] border-separate border-spacing-0 text-left font-sans text-sm sm:text-base">
-          <caption className="sr-only">{t("Product Redesign compared with a typical agency project", "Produkt-Redesign im Vergleich zum typischen Agenturprojekt")}</caption>
-          <thead>
-            <tr className="font-display text-base">
-              <td className="w-[22%]" />
-              <th scope="col" className="p-3 align-bottom font-medium text-foreground/70 sm:p-5">{t("Typical Agency Project", "Typisches Agenturprojekt")}</th>
-              <th scope="col" className="rounded-t-[22px] bg-primary p-3 align-bottom font-semibold text-primary-foreground sm:p-5">{t("Product Redesign", "Produkt-Redesign")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {compare.map(([k, them, me], i) => (
-              <tr key={k}>
-                <th scope="row" className="border-t border-foreground/15 py-4 pr-2 font-semibold text-foreground sm:py-5">{k}</th>
-                <td className="border-t border-foreground/15 p-3 text-foreground/70 sm:p-5">{them}</td>
-                <td className={cn("border-t border-black/15 bg-primary p-3 font-semibold text-primary-foreground sm:p-5", i === compare.length - 1 && "rounded-b-[22px]")}>{me}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Reveal>
     </Sheet>
   );
 }
