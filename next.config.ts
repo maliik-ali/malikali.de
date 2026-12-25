@@ -31,15 +31,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
   cacheComponents: true,
   partialPrefetching: true,
   // Styles travel inside the HTML, so the first view does not wait for a second request
   experimental: { inlineCss: true },
   async headers() {
     return [
+      { source: "/:path*", headers: securityHeaders },
       // File names are unique per image and width, so browsers may keep them for good
       { source: "/images/site/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/:dir(images|videos)/:file", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
