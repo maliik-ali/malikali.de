@@ -9,13 +9,16 @@ import { site } from "@/content/site";
 import { useBooking } from "@/lib/booking";
 import { sendLead } from "@/lib/send-lead";
 
+/** Texts of the form that differ per service. `service` is also the name in the email subject and the key of the booking. */
+export type AskCopy = { service: string; title: string; tone: string; text: string; subject: string; question: string; options: string[]; example: string };
+
 /**
  * For visitors who can't decide: they send their link and get a recommendation.
  * After "Book now" the same form sends the booking. /api/lead mails it; if that fails, an email draft opens instead. Nothing is stored.
  */
-export function LinkForm() {
+export function LinkForm({ copy }: { copy: AskCopy }) {
   const t = useT();
-  const booking = useBooking();
+  const booking = useBooking(copy.service);
   const [sent, setSent] = useState<{ state: "idle" | "sending" | "done" | "draft"; href: string; booking: typeof booking }>({ state: "idle", href: "", booking });
   const state = sent.booking === booking ? sent.state : "idle"; // an old answer must not outlive a changed choice
 
@@ -36,9 +39,9 @@ export function LinkForm() {
       "",
       get("message"),
     ].join("\n");
-    const href = `mailto:${site.email}?subject=${encodeURIComponent(booking ? t("Booking: Product Redesign", "Buchung: Product Redesign") : t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"))}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${site.email}?subject=${encodeURIComponent(booking ? `${t("Booking", "Buchung")}: ${copy.service}` : copy.subject)}&body=${encodeURIComponent(body)}`;
     setSent({ state: "sending", href, booking });
-    const ok = await sendLead({ ...Object.fromEntries(data), lang: t("en", "de"), ...(booking && { results: booking.results.join(", "), total: booking.total, days: String(booking.days) }) });
+    const ok = await sendLead({ ...Object.fromEntries(data), lang: t("en", "de"), service: copy.service, ...(booking && { results: booking.results.join(", "), total: booking.total, days: String(booking.days) }) });
     setSent({ state: ok ? "done" : "draft", href, booking });
     if (ok) form.reset();
     else window.location.href = href;
@@ -63,7 +66,7 @@ export function LinkForm() {
           </div>
         </div>
       ) : (
-        <Choice name="goal" legend={t("Where do you lose them?", "Wo verlieren Sie sie?")} options={[t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht"), t("Other issue", "Anderes Problem")]} />
+        <Choice name="goal" legend={copy.question} options={copy.options} />
       )}
       <Choice name="kind" legend={t("What do you want to improve?", "Was möchten Sie verbessern?")} options={[t("Web app / SaaS", "Web-App / SaaS"), t("Website / mobile app", "Website / Mobile App")]} />
       <div>
@@ -83,7 +86,7 @@ export function LinkForm() {
       </div>
       <div>
         <label htmlFor="lead-message" className={labelClass}>{t("Your biggest problem right now", "Ihr größtes Problem gerade")} <span className="font-normal text-foreground/70">({t("optional", "optional")})</span></label>
-        <textarea id="lead-message" name="message" rows={3} placeholder={t("e.g. Lots of sign-ups, but few users finish onboarding", "z. B. Viele Registrierungen, aber wenige beenden das Onboarding")} className={`${fieldClass} py-3.5`} />
+        <textarea id="lead-message" name="message" rows={3} placeholder={copy.example} className={`${fieldClass} py-3.5`} />
       </div>
       <BotTrap />
       <button type="submit" aria-disabled={state === "sending"} className="t-btn group flex h-14 cursor-pointer items-center justify-between rounded-full bg-ink pl-7 pr-1.5 text-white transition-colors hover:bg-primary hover:text-ink">

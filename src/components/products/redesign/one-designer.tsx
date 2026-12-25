@@ -23,14 +23,9 @@ function CompareList({ rows, good }: { rows: string[][]; good?: boolean }) {
   );
 }
 
-/** Why me: the person who does the work, the credentials, and the comparison with an agency project. */
+/** The comparison on /redesign: me or an agency project. */
 export async function OneDesigner() {
   const t = await getT();
-  const creds = [
-    ["Top", "Rated", t("Designer, Upwork", "Designer, Upwork")],
-    ["Top", "3%", t("UI Designer, Toptal", "UI-Designer, Toptal")],
-    ["MSc", "UX", t("Germany", "Deutschland")],
-  ];
   const compare = [
     [t("Price", "Preis"), t("An estimate that can grow", "Eine Schätzung, die wachsen kann"), t("Fixed, from €690", "Fest, ab 690 €")],
     [t("Delivery", "Lieferung"), t("Weeks or months", "Wochen oder Monate"), t("5–7 working days per result", "5–7 Werktage pro Ergebnis")],
@@ -39,11 +34,31 @@ export async function OneDesigner() {
     [t("If it’s late", "Bei Verspätung"), t("You wait", "Sie warten"), t("You get your money back", "Sie bekommen Ihr Geld zurück")],
   ];
   return (
+    <WhyMe
+      title={t("From first look to final handoff,", "Vom ersten Blick bis zur Übergabe,")}
+      tone={t("one point of contact.", "ein Ansprechpartner.")}
+      other={t("Typical agency", "Typische Agentur")}
+      compare={compare}
+    >
+      {t("You work directly with me. No account managers, no juniors.", "Sie arbeiten direkt mit mir. Keine Account-Manager, keine Junioren.")}
+    </WhyMe>
+  );
+}
+
+type WhyMeProps = { title: string; tone: string; other: string; /** [row, other way, with me] */ compare: string[][]; children: React.ReactNode };
+
+/** Why me: the person who does the work, the credentials, and the comparison with the other way to get it done. */
+export async function WhyMe({ title, tone, other, compare, children }: WhyMeProps) {
+  const t = await getT();
+  const creds = [
+    ["Top", "Rated", t("Designer, Upwork", "Designer, Upwork")],
+    ["Top", "3%", t("UI Designer, Toptal", "UI-Designer, Toptal")],
+    ["MSc", "UX", t("Germany", "Deutschland")],
+  ];
+  return (
     <Sheet tone="grey">
       <div className="container-site">
-        <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={t("From first look to final handoff,", "Vom ersten Blick bis zur Übergabe,")} tone={t("one point of contact.", "ein Ansprechpartner.")}>
-          {t("You work directly with me. No account managers, no juniors.", "Sie arbeiten direkt mit mir. Keine Account-Manager, keine Junioren.")}
-        </Head>
+        <Head label={t("One Senior Designer", "Ein Senior-Designer")} title={title} tone={tone}>{children}</Head>
 
         <Reveal className="grid gap-3.5 lg:grid-cols-[4fr_7fr]">
           <figure className="r-card relative min-h-[420px] overflow-hidden bg-ink sm:max-lg:aspect-[6/7] text-white">
@@ -70,7 +85,7 @@ export async function OneDesigner() {
                 <CompareList good rows={compare.map(([k, , me]) => [k, me])} />
               </div>
               <div className="rounded-[32px] bg-[#e4e7e2] p-6 text-ink sm:-ml-8 sm:rounded-l-none sm:py-6 sm:pl-16 sm:pr-7">
-                <h3 className="font-display text-xl font-medium text-ink/70">{t("Typical agency", "Typische Agentur")}</h3>
+                <h3 className="font-display text-xl font-medium text-ink/70">{other}</h3>
                 <CompareList rows={compare.map(([k, them]) => [k, them])} />
               </div>
             </div>

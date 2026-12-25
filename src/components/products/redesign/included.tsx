@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, MousePointer2, Play } from "lucide-react";
+import { Check, MousePointer2, Play, X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/site/lang";
@@ -9,7 +9,7 @@ import { tr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /*
- * "Included with every result": six panels in one row, one of them open with its picture.
+ * What is included: six panels in one row, one of them open with its picture.
  * The next panel opens by itself while the card is on screen, also under the mouse. A click opens a
  * panel at once and it stays a little longer. Keyboard focus pauses it; reduced motion turns it off.
  * Below lg the same six are a list. Every open item there has the same height, so the page never jumps.
@@ -19,16 +19,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const STEP = 3000;
 const STEP_AFTER_CLICK = 7000;
 
-export function Included() {
-  const t = tr(useLang());
-  const items = [
-    { title: t("Your key screens, redesigned", "Ihre wichtigsten Screens, neu gestaltet"), text: t("In Figma, for desktop and mobile.", "In Figma, für Desktop und Mobile.") },
-    { title: t("A reason for every change", "Ein Grund für jede Änderung"), text: t("A short note on each screen: where users drop off and what the new design does about it.", "Eine kurze Notiz pro Screen: wo Nutzer abspringen und was das neue Design dagegen tut.") },
-    { title: t("Clickable prototype", "Klickbarer Prototyp"), text: t("Click through it, share it with your team, test it with users.", "Zum Durchklicken, Teilen im Team und Testen mit Nutzern.") },
-    { title: t("Developer-ready handoff", "Übergabe für Entwickler"), text: t("Specs, states and assets your team can build from.", "Specs, Zustände und Assets, mit denen Ihr Team direkt bauen kann.") },
-    { title: t("10-minute video walkthrough", "Video-Erklärung, 10 Minuten"), text: t("Recorded, so nobody needs a meeting.", "Aufgezeichnet, damit niemand ein Meeting braucht.") },
-    { title: t("You own everything", "Alles gehört Ihnen"), text: t("All Figma files and assets are yours, with no subscription.", "Alle Figma-Dateien und Assets gehören Ihnen, ohne Abo.") },
-  ];
+export type IncludedItem = { picture: keyof typeof pictures; title: string; text: string; /** names in the "files" picture */ files?: string[] };
+
+/** `title` + `tone`: the two-part heading, `note`: the line on the right. */
+export function Included({ title: heading, tone, note, items }: { title: string; tone: string; note: string; items: IncludedItem[] }) {
 
   const card = useRef<HTMLDivElement>(null);
   const inView = useInView(card, { amount: 0.35 });
@@ -63,9 +57,9 @@ export function Included() {
       >
         <div className="flex flex-col gap-1.5 px-4 pb-6 pt-5 md:flex-row md:items-center md:justify-between md:px-6">
           <h3 className="t-h3 text-balance">
-            {t("Included", "Alles dabei")} <span className="text-white/55">{t("with every result", "bei jedem Ergebnis")}</span>
+            {heading} <span className="text-white/55">{tone}</span>
           </h3>
-          <p className="font-sans text-base text-white/65">{t("Six things, one fixed price.", "Sechs Dinge, ein Festpreis.")}</p>
+          <p className="font-sans text-base text-white/65">{note}</p>
         </div>
 
         {/* large screens: one row. Closed panels are 84px wide, the open one takes the rest. */}
@@ -89,7 +83,7 @@ export function Included() {
                       <p className="t-h4">{title}</p>
                       <p className="mt-2 text-pretty font-sans text-base leading-relaxed text-white/65">{text}</p>
                     </div>
-                    <PictureBox className="h-full" step={i} show={on} size="scale-[0.6] xl:scale-[0.84]" />
+                    <PictureBox className="h-full" item={items[i]} show={on} size="scale-[0.6] xl:scale-[0.84]" />
                   </div>
                   <h4 className="absolute inset-0">
                     <button
@@ -123,7 +117,7 @@ export function Included() {
                 </h4>
                 <motion.div id={`included-list-${i}`} initial={false} animate={{ height: on ? "auto" : 0, visibility: on ? "visible" : "hidden" }} transition={{ duration: 0.45, ease }} className="overflow-hidden">
                   <p className="min-h-[98px] text-pretty px-4 pb-5 font-sans text-base leading-relaxed text-white/65 sm:min-h-[72px]">{text}</p>
-                  <PictureBox className="h-[230px] sm:h-[330px]" step={i} show={on} size="scale-[0.62] sm:scale-90" />
+                  <PictureBox className="h-[230px] sm:h-[330px]" item={items[i]} show={on} size="scale-[0.62] sm:scale-90" />
                 </motion.div>
               </li>
             );
@@ -144,14 +138,31 @@ function Tick({ on, className }: { on: boolean; className?: string }) {
 
 /* ---- the pictures: drawn, decorative, they play each time their panel opens ---- */
 
-function PictureBox({ step, show, size, className }: { step: number; show: boolean; size: string; className?: string }) {
-  const Picture = [ScreensPicture, NotePicture, PrototypePicture, SpecsPicture, VideoPicture, FilesPicture][step];
+const pictures = {
+  screens: ScreensPicture,
+  note: NotePicture,
+  prototype: PrototypePicture,
+  specs: SpecsPicture,
+  video: VideoPicture,
+  files: FilesPicture,
+  pins: PinsPicture,
+  ranking: RankingPicture,
+  wins: WinsPicture,
+  contrast: ContrastPicture,
+  library: LibraryPicture,
+  tokens: TokensPicture,
+  code: CodePicture,
+  docs: DocsPicture,
+};
+
+function PictureBox({ item, show, size, className }: { item: IncludedItem; show: boolean; size: string; className?: string }) {
+  const Picture = pictures[item.picture];
   return (
     <div aria-hidden className={cn("relative overflow-hidden bg-[radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1px)] [background-size:18px_18px]", className)}>
       <AnimatePresence>
         {show && (
           <motion.div key="picture" exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className={cn("absolute left-1/2 top-1/2 -translate-1/2", size)}>
-            <Picture />
+            <Picture files={item.files ?? []} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -255,15 +266,139 @@ function VideoPicture() {
   );
 }
 
-function FilesPicture() {
+function FilesPicture({ files }: { files: string[] }) {
   const t = tr(useLang());
-  const files = [t("Key screens", "Wichtige Screens"), t("Prototype", "Prototyp"), t("Specs and assets", "Specs und Assets")];
   return (
     <div className="grid w-[340px] gap-2.5 font-sans">
       {files.map((file, i) => (
         <motion.p key={file} {...enter(0, 16, 0.3 + i * 0.14)} className="flex items-center justify-between rounded-[18px] bg-[#262626] px-5 py-4 font-semibold">
           {file}<span className="rounded-full bg-primary px-3 py-1 text-xs text-ink">{t("Yours", "Ihres")}</span>
         </motion.p>
+      ))}
+    </div>
+  );
+}
+
+/* ---- UX audit ---- */
+
+const Pin = ({ n, className }: { n: number; className?: string }) => <span className={cn("grid size-9 place-items-center rounded-full bg-primary font-display text-base font-semibold text-ink shadow-[0_6px_18px_rgb(0_0_0/0.35)]", className)}>{n}</span>;
+
+function PinsPicture() {
+  return (
+    <div className="relative">
+      <Desktop />
+      {["left-[176px] top-[42px]", "left-[330px] top-[120px]", "left-[60px] top-[92px]"].map((at, i) => (
+        <motion.span key={at} {...enter(0, -18, 0.35 + i * 0.35, 0.5)} className={cn("absolute", at)}><Pin n={i + 1} /></motion.span>
+      ))}
+    </div>
+  );
+}
+
+function RankingPicture() {
+  const t = tr(useLang());
+  const [high, medium, low] = [t("High", "Hoch"), t("Medium", "Mittel"), t("Low", "Gering")];
+  const rows = [[t("Yearly price is hidden", "Jahrespreis versteckt"), high, low], [t("Three equal buttons", "Drei gleiche Buttons"), high, low], [t("Long sign-up form", "Langes Formular"), high, medium], [t("Text too light", "Text zu hell"), medium, low]];
+  return (
+    <div className="w-[430px] rounded-[18px] bg-white p-5 font-sans text-sm text-ink">
+      <p className="grid grid-cols-[1fr_70px_70px] gap-2 border-b border-ink/10 pb-3 text-xs text-ink/65"><span>{t("Finding", "Befund")}</span><span>{t("Impact", "Wirkung")}</span><span>{t("Effort", "Aufwand")}</span></p>
+      {rows.map(([name, impact, effort], i) => (
+        <motion.p key={name} {...enter(0, 14, 0.25 + i * 0.2)} className="grid grid-cols-[1fr_70px_70px] items-center gap-2 border-b border-ink/10 py-3 font-medium last:border-0 last:pb-0">
+          <span>{i + 1}. {name}</span>
+          <span><span className={cn("rounded-full px-2.5 py-1 text-xs", impact === high ? "bg-ink text-white" : "bg-ink/10")}>{impact}</span></span>
+          <span><span className={cn("rounded-full px-2.5 py-1 text-xs", effort === low ? "bg-primary" : "bg-ink/10")}>{effort}</span></span>
+        </motion.p>
+      ))}
+    </div>
+  );
+}
+
+function WinsPicture() {
+  return (
+    <div className="grid w-[340px] grid-cols-5 gap-3 font-display text-lg font-semibold">
+      {Array.from({ length: 10 }, (_, i) => (
+        <motion.span key={i} {...enter(0, 16, 0.2 + i * 0.1, 0.6)} className="grid aspect-square place-items-center rounded-[14px] bg-primary text-ink"><Check className="size-6" strokeWidth={3} /></motion.span>
+      ))}
+    </div>
+  );
+}
+
+function ContrastPicture() {
+  const t = tr(useLang());
+  const rows = [["text-[#a3a3a3]", "2.5 : 1", false], ["text-[#595959]", "7 : 1", true]] as const;
+  return (
+    <div className="grid w-[380px] gap-3 font-sans">
+      {rows.map(([color, ratio, ok], i) => (
+        <motion.div key={ratio} {...enter(0, 18, 0.3 + i * 0.5)} className="flex items-center justify-between rounded-[18px] bg-white p-5">
+          <span className={cn("text-lg", color)}>{t("Cancel anytime", "Jederzeit kündbar")}</span>
+          <span className={cn("flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold", ok ? "bg-primary text-ink" : "bg-[#f8e3e4] text-[#9c3f4a]")}>{ok ? <Check className="size-4" strokeWidth={3} /> : <X className="size-4" strokeWidth={3} />}{ratio}</span>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/* ---- design system ---- */
+
+function LibraryPicture() {
+  const t = tr(useLang());
+  const box = "rounded-[16px] bg-white p-5";
+  return (
+    <div className="grid w-[430px] grid-cols-2 gap-3 font-sans text-sm font-semibold text-ink">
+      <motion.div {...enter(0, 18, 0.2)} className={cn(box, "col-span-2 flex items-center justify-between")}>
+        <span className="rounded-full bg-primary px-5 py-2.5">{t("Save", "Speichern")}</span>
+        <span className="rounded-full bg-ink px-5 py-2.5 text-white">{t("Save", "Speichern")}</span>
+        <span className="rounded-full px-5 py-2.5 inset-ring inset-ring-ink/25">{t("Save", "Speichern")}</span>
+      </motion.div>
+      <motion.div {...enter(0, 18, 0.4)} className={box}>
+        <p className="font-normal text-ink/65">{t("Company", "Firma")}</p>
+        <p className="mt-2 rounded-[10px] px-3 py-2.5 font-normal inset-ring-2 inset-ring-ink">Acme GmbH</p>
+      </motion.div>
+      <motion.div {...enter(0, 18, 0.6)} className={cn(box, "grid content-between gap-3")}>
+        <span className="flex items-center justify-between font-normal">{t("Invoices", "Rechnungen")}<span className="flex h-7 w-12 items-center justify-end rounded-full bg-ink p-1"><span className="size-5 rounded-full bg-primary" /></span></span>
+        <span className="flex items-center justify-between font-normal">{t("Reports", "Berichte")}<span className="flex h-7 w-12 items-center rounded-full bg-ink/20 p-1"><span className="size-5 rounded-full bg-white" /></span></span>
+      </motion.div>
+    </div>
+  );
+}
+
+function TokensPicture() {
+  const colors = ["bg-primary", "bg-ink inset-ring inset-ring-white/25", "bg-white", "bg-[#6f9c00]", "bg-[#b4525c]"];
+  return (
+    <div className="w-[380px] rounded-[18px] bg-[#262626] p-7 text-white">
+      <div className="flex gap-3">{colors.map((c, i) => <motion.span key={c} {...enter(0, 14, 0.2 + i * 0.1, 0.6)} className={cn("size-14 rounded-full", c)} />)}</div>
+      <motion.p {...enter(0, 14, 0.8)} className="mt-6 flex items-baseline gap-5 font-display font-semibold"><span className="text-4xl">Aa</span><span className="text-2xl">Aa</span><span className="text-lg">Aa</span><span className="text-sm">Aa</span></motion.p>
+      <div className="mt-6 flex items-end gap-3">{[8, 16, 24, 32, 48].map((size, i) => <motion.span key={size} {...enter(0, 14, 1 + i * 0.08)} className="rounded-[4px] bg-primary/80" style={{ width: size, height: size }} />)}</div>
+    </div>
+  );
+}
+
+function CodePicture() {
+  const props = [["variant", "primary"], ["size", "md"], ["state", "loading"]];
+  return (
+    <div className="grid w-[380px] gap-3">
+      <div className="rounded-[18px] bg-[#262626] p-6 font-mono text-base leading-loose text-white/65">
+        <p>&lt;<span className="text-primary">Button</span></p>
+        {props.map(([name, value], i) => <motion.p key={name} {...enter(-12, 0, 0.3 + i * 0.2)} className="pl-5">{name}=<span className="text-white">&quot;{value}&quot;</span></motion.p>)}
+        <p>/&gt;</p>
+      </div>
+    </div>
+  );
+}
+
+function DocsPicture() {
+  const t = tr(useLang());
+  const cards = [[true, t("One main button per screen", "Ein Haupt-Button pro Screen")], [false, t("Two main buttons side by side", "Zwei Haupt-Buttons nebeneinander")]] as const;
+  return (
+    <div className="grid w-[430px] grid-cols-2 gap-3 font-sans text-sm text-ink">
+      {cards.map(([good, text], i) => (
+        <motion.div key={text} {...enter(0, 18, 0.25 + i * 0.35)} className="rounded-[18px] bg-white p-5">
+          <div className="grid h-24 content-center justify-items-center gap-2 rounded-[12px] bg-[#f3f5f2]">
+            <Bar className="h-6 w-24 bg-primary" />
+            <Bar className={cn("h-6 w-24", good ? "inset-ring inset-ring-ink/25" : "bg-primary")} />
+          </div>
+          <p className="mt-4 flex items-center gap-2 font-semibold">{good ? <Check className="size-4 text-[#4b6a00]" strokeWidth={3} /> : <X className="size-4 text-[#b4525c]" strokeWidth={3} />}{good ? t("Do", "Richtig") : t("Don’t", "Falsch")}</p>
+          <p className="mt-1 leading-relaxed text-ink/70">{text}</p>
+        </motion.div>
       ))}
     </div>
   );

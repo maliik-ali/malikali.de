@@ -1,31 +1,15 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
-import { PillButton } from "@/components/site/buttons";
-import { addOn as addOnText, ALL_FOUR_PRICE, bonusFixes, BUNDLE_DISCOUNT, modules as modulesText, PROJECTS_PER_MONTH } from "@/content/offers";
-import { Mark } from "@/components/products/redesign/mark";
+import { addOn as addOnText, ALL_FOUR_PRICE, bonusFixes, BUNDLE_DISCOUNT, modules as modulesText } from "@/content/offers";
+import { PriceCard, usePlaces } from "@/components/products/price-card";
 import { useLang } from "@/components/site/lang";
 import { eur as formatEur, tr } from "@/lib/i18n";
-import { type Booking, setBooking, useBooking } from "@/lib/booking";
 import { cn } from "@/lib/utils";
-
 
 /** Links to this hash scroll to the calculator and select all four results. */
 const ALL_RESULTS_HASH = "#all-results";
-
-const noStore = () => () => {};
-/** The month new bookings go into, as "2026-12". From the 21st on that is next month. Null on the server. */
-const bookingMonth = () => {
-  const now = new Date();
-  return `${now.getFullYear()}-${now.getMonth() + (now.getDate() > 20 ? 1 : 0)}`;
-};
-function useStartMonth(lang: string) {
-  const key = useSyncExternalStore(noStore, bookingMonth, () => null);
-  if (!key) return null;
-  const [year, month] = key.split("-").map(Number);
-  return new Date(year, month, 1).toLocaleDateString(lang === "de" ? "de-DE" : "en-US", { month: "long" });
-}
 
 /** Pick screen modules, see the fixed total, book. `bookHref`: the form on the same page that takes over the choice. */
 export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: string; bookHref: string }) {
@@ -57,19 +41,10 @@ export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: 
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
-  const month = useStartMonth(lang);
+  const places = usePlaces();
   const fixes = t(`${bonusFixes(chosen.length)} quick fixes`, `${bonusFixes(chosen.length)} schnelle Verbesserungen`);
 
-  const booking = useBooking();
   const choice = { results: [...chosen.map((m) => m.name), ...(demo ? [addOn.name] : []), ...(chosen.length ? [`Bonus: ${fixes}`] : [])], total: eur(total), days };
-  // After "Book now" the form keeps up when the visitor comes back and changes the choice.
-  const choiceKey = JSON.stringify(choice);
-  const booked = booking !== null;
-  useEffect(() => {
-    if (!booked) return;
-    const next = JSON.parse(choiceKey) as Booking;
-    setBooking(next.days ? next : null);
-  }, [booked, choiceKey]);
 
   return (
     <div id={ALL_RESULTS_HASH.slice(1)} className="grid scroll-mt-8 gap-5 lg:grid-cols-[1.5fr_1fr]">
@@ -119,31 +94,19 @@ export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: 
         </label>
       </fieldset>
 
-      <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
-        <p className="t-label opacity-70">{t("Your Fixed Price", "Ihr Festpreis")}</p>
-        <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-          <span className="t-h2">{eur(total)}</span>
-          {discount > 0 && <s className="font-sans text-base opacity-60"><span className="sr-only">{t("instead of", "statt")} </span>{eur(total + discount)}</s>}
-        </p>
-        {chosen.length ? (
-          <ul className="mt-7 space-y-3.5 font-sans text-base">
-            {[
-              t(`Ready in ${days} working days`, `Fertig in ${days} Werktagen`),
-              t(`${fixes} for free`, `${fixes} gratis`),
-              month ? t(`Only ${PROJECTS_PER_MONTH} projects in ${month}`, `Nur ${PROJECTS_PER_MONTH} Projekte im ${month}`) : t(`Only ${PROJECTS_PER_MONTH} projects a month`, `Nur ${PROJECTS_PER_MONTH} Projekte im Monat`),
-            ].map((line) => <li key={line} className="flex items-center gap-3"><Mark solid />{line}</li>)}
-          </ul>
-        ) : (
-          <p className="mt-7 font-sans text-base">{t("Choose at least one result", "Mindestens ein Ergebnis wählen")}</p>
-        )}
-        <PillButton href={bookHref} onClick={() => setBooking(choice)} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
-        <p className="mt-4 text-center font-sans text-sm opacity-75">{t("Pay later by invoice.", "Zahlung später per Rechnung.")}</p>
+      <PriceCard
+        choice={{ service: "Product Redesign", ...choice }}
+        before={discount > 0 ? eur(total + discount) : undefined}
+        lines={[t(`Ready in ${days} working days`, `Fertig in ${days} Werktagen`), t(`${fixes} for free`, `${fixes} gratis`), places]}
+        missing={chosen.length ? undefined : t("Choose at least one result", "Mindestens ein Ergebnis wählen")}
+        bookHref={bookHref}
+      >
         {chosen.length < modules.length && (
           <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 border-t border-black/15 pt-6 text-center font-sans text-sm font-semibold underline decoration-black/30 underline-offset-4 hover:decoration-black">
             {t(`Get all 4 results for ${eur(ALL_FOUR_PRICE)}`, `Alle 4 Ergebnisse für ${eur(ALL_FOUR_PRICE)}`)}
           </button>
         )}
-      </aside>
+      </PriceCard>
     </div>
   );
 }
