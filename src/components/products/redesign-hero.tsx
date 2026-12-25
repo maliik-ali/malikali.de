@@ -4,6 +4,7 @@ import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { Ribbon } from "@/components/site/ribbon";
 import { getT } from "@/lib/i18n-server";
+import { cn } from "@/lib/utils";
 
 /** Centered hero of /redesign: who it is for, the result, one button. A dark rounded stage in both themes, like /offer. */
 export async function ProductRedesignHero() {
@@ -20,8 +21,8 @@ export async function ProductRedesignHero() {
               {t("For SaaS founders with more sign-ups than sales", "Für SaaS-Gründer mit mehr Registrierungen als Verkäufen")}
             </p>
             {/* Sized so the first line runs across the full content width */}
-            <h1 className="t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case sm:text-[calc(100cqw/8.5)]">
-              {t("Turn Free Users Into", "Aus Gratis-Nutzern werden")} <AuroraText>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
+            <h1 className={cn("t-giant mt-4 text-balance leading-none tracking-[-0.035em] text-foreground normal-case", t("sm:text-[calc(100cqw/8.5)]", "sm:text-[calc(100cqw/8.9)]"))}>
+              {t("Turn Free Users Into", "Aus Nutzern werden")} <AuroraText className={t("", "sm:block")}>{t("Paying Customers", "zahlende Kunden")}</AuroraText>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="mx-auto mt-6 flex max-w-[720px] md:mt-9 flex-col items-center text-center">

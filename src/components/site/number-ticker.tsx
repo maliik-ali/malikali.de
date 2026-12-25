@@ -14,8 +14,8 @@ export function NumberTicker({ value, active = true, delay = 0, shadow, classNam
   const text = useRef<HTMLSpanElement>(null);
   const still = useReducedMotion();
   const seen = useInView(ref, { once: true, margin: "0px 0px -60px" });
-  const [, before = "", digits = "", after = ""] = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/) ?? [];
-  const decimals = digits.split(".")[1]?.length ?? 0;
+  const [, before = "", digits = "", after = ""] = value.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/) ?? [];
+  const decimals = digits.split(/[.,]/)[1]?.length ?? 0;
   const target = useMotionValue(0);
   const spring = useSpring(target, { damping: 42, stiffness: 120 });
 
@@ -23,7 +23,7 @@ export function NumberTicker({ value, active = true, delay = 0, shadow, classNam
     if (still || !seen || !active || !digits) return;
     const write = (n: number) => {
       if (!text.current) return;
-      const now = before + n.toFixed(decimals) + after;
+      const now = before + (digits.includes(",") ? n.toFixed(decimals).replace(".", ",") : n.toFixed(decimals)) + after;
       text.current.textContent = now;
       text.current.dataset.text = now; // the shadow draws this copy
     };
@@ -31,11 +31,11 @@ export function NumberTicker({ value, active = true, delay = 0, shadow, classNam
     spring.jump(0);
     write(0);
     const off = spring.on("change", write);
-    const timer = setTimeout(() => target.set(Number(digits)), delay * 1000);
+    const timer = setTimeout(() => target.set(Number(digits.replace(",", "."))), delay * 1000);
     return () => {
       clearTimeout(timer);
       off();
-      write(Number(digits));
+      write(Number(digits.replace(",", ".")));
     };
   }, [active, after, before, decimals, delay, digits, seen, spring, still, target]);
 

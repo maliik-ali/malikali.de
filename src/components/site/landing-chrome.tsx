@@ -2,9 +2,10 @@
 
 import { framer } from "@/lib/utils";
 import { CookieSettingsButton } from "./cookie-consent";
+import { LangSwitch } from "./lang-switch";
 import { Link, useBarePath, useT } from "./lang";
 
-/** Sales pages: small header with only the logo and a one-line footer, so the offer is the only choice. */
+/** Sales pages: small header with only the logo and the language switch, and a one-line footer, so the offer is the only choice. */
 const landingPages = ["/redesign"];
 
 /** Shows `landing` on sales pages and the normal site header or footer everywhere else. */
@@ -25,11 +26,12 @@ export function LandingHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         {t("Skip to content", "Zum Inhalt springen")}
       </a>
-      <div className="container-site flex h-[80px] items-center md:h-[98px]">
+      <div className="container-site flex h-[80px] items-center justify-between gap-6 md:h-[98px]">
         <Link href="/" aria-label={t("Malik Ali, home", "Malik Ali, Startseite")} className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={framer("7cXb6anrbv5rId1Ay1NlaR4K8Zc.svg")} alt="Malik Ali" width={159} height={40} className="h-8 w-auto md:h-10" />
         </Link>
+        <LangSwitch />
       </div>
     </header>
   );

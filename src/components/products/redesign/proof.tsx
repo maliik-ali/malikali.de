@@ -16,7 +16,7 @@ export async function Proof() {
     { value: "10+", text: t("Years designing SaaS and AI platforms", "Jahre Design für SaaS- und KI-Plattformen") },
     { value: "132+", text: t("Projects delivered", "Abgeschlossene Projekte") },
     { value: "1M+", text: t("Users reached by products I’ve designed", "Nutzer von Produkten, die ich gestaltet habe") },
-    { value: "5.0", star: true, text: t("Client rating", "Kundenbewertung") },
+    { value: t("5.0", "5,0"), star: true, text: t("Client rating", "Kundenbewertung") },
   ];
   const reviews = testimonials(t);
   const lead = reviews.find((r) => r.name === "Andreas Schneider");
