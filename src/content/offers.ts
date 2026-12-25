@@ -139,9 +139,6 @@ export const modules = (t: T) => [
   },
 ];
 
-/** Sum of all module prices (same in every language). */
-export const MODULES_TOTAL = 1290 + 1490 + 990 + 690;
-
 export const addOn = (t: T) => ({
   id: "demo",
   name: t("Impress investors", "Investoren überzeugen"),
@@ -151,15 +148,8 @@ export const addOn = (t: T) => ({
   price: 490,
 });
 
-export const SPRINT_PRICE = 4900;
 export const BUNDLE_DISCOUNT = 0.1; // 2–3 modules
 export const ALL_FOUR_PRICE = 3490; // all 4 modules, instead of €4,460
-export const QUICK_WINS_VALUE = 290;
-export const quickWins = (t: T) => ({
-  name: t("Quick-wins list", "Quick-Wins-Liste"),
-  value: QUICK_WINS_VALUE,
-  text: t("10 fixes your team can ship this week", "10 Verbesserungen, die Ihr Team diese Woche umsetzen kann"),
-}); // free with 2+ modules
 
 /** Bonus on /redesign: every booking gets quick fixes, two or more results get more of them. */
 export const bonusFixes = (results: number) => (results >= 2 ? 10 : 3);

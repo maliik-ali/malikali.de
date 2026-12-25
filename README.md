@@ -9,9 +9,9 @@ Same stack as malik-ali.com: Next.js 16 (App Router) · Tailwind CSS v4 · shadc
 |---|---|
 | `/` | Home: hero video, about, core focus marquee, services, portfolio, testimonial, awards |
 | `/about` | About, work process, tools, education & experience, services, testimonial ticker |
-| `/project` | All case studies |
+| `/project` | All case studies, plus Deutli and WerkUI |
 | `/aip`, `/b2b`, `/sag`, `/mtb` | Case studies (content in `src/content/projects.ts`) |
-| `/products` | Deutli and WerkUI |
+| `/redesign` | Product Redesign sales page (not on Google yet) |
 | `/contact`, `/imprint`, `/privacy` | Contact and legal pages |
 
 Content lives in `src/content/` (case studies in Supabase table `case_studies`). Images and the hero video are in the public Supabase Storage bucket `site`, built with `framer()` / `ASSETS` in `src/lib/utils.ts` (file names kept from Framer).

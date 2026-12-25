@@ -32,6 +32,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, API routes, the static /offer page and any file (icon.svg, sitemap.xml, images…)
-  matcher: ["/((?!_next|api|offer|.*\\..*).*)"],
+  // Skip Next internals, API routes and any file (icon.svg, sitemap.xml, images…)
+  matcher: ["/((?!_next|api|.*\\..*).*)"],
 };
