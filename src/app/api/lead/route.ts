@@ -52,10 +52,13 @@ const fail = (status: number, error: string) => Response.json({ ok: false, error
 // Slows down one sender, and how often one address gets a confirmation. Each server instance counts on its own, so this is a brake, not a wall.
 const WINDOW = 10 * 60_000;
 const LIMIT = 5;
+/** Confirmations to all addresses together per window. Above it Ali still gets the request, only the automatic reply is left out. */
+const CONFIRMATIONS = 10;
 const hits = new Map<string, number[]>();
 function tooMany(who: string, limit = LIMIT) {
   const now = Date.now();
-  if (hits.size > 1000) hits.clear();
+  // Forget only what has run out, so a flood of new senders can't reset the counts of the others
+  if (hits.size > 1000) for (const [key, times] of hits) if (now - times[times.length - 1] >= WINDOW) hits.delete(key);
   const recent = (hits.get(who) ?? []).filter((time) => now - time < WINDOW);
   hits.set(who, [...recent, now]);
   return recent.length >= limit;
@@ -105,7 +108,7 @@ export async function POST(req: Request) {
 
   const lead = { to: [site.email], reply_to: email, subject: `${results ? `Booking: ${service}` : topic ? `Contact: ${topic}` : `New request: ${service}`} · ${name}`, text };
   if (await send(key, { from: FROM, ...lead })) {
-    if (!tooMany(email.toLowerCase(), 1)) after(() => send(key, confirmation(email, data.lang === "de" ? "de" : "en", results !== "")));
+    if (!tooMany(email.toLowerCase(), 1) && !tooMany("all confirmations", CONFIRMATIONS)) after(() => send(key, confirmation(email, data.lang === "de" ? "de" : "en", results !== "")));
     return Response.json({ ok: true });
   }
   return (await send(key, { from: BACKUP_FROM, ...lead })) ? Response.json({ ok: true }) : fail(502, "send");
