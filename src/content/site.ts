@@ -6,7 +6,6 @@ export const site = {
   name: "Malik Ali",
   url: "https://malikali.de",
   email: "hello.malikali@gmail.com",
-  contactForm: "https://forms.gle/Jn3nLZUcn5d6kyWv7",
   socials: [
     { href: "https://www.linkedin.com/in/maliik-ali/", label: "LinkedIn", icon: framer("jMSsOJPq9OlousUC1LU8db2VS4.svg") },
     { href: "https://www.figma.com/@malik_ali", label: "Figma", icon: framer("6jAjmH3lPkhBlYr0mQy7im3YUJk.svg") },

@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 
 /**
- * Sends the /redesign form to Ali by email (Resend). Needs RESEND_API_KEY.
+ * Sends the forms on /redesign and /contact to Ali by email (Resend). Needs RESEND_API_KEY.
  * Without the key, or when sending fails, the form opens an email draft instead.
  * LEAD_FROM is optional: Resend's test sender may write to the address of the Resend account only, which is all we need.
  */
@@ -43,7 +43,8 @@ export async function POST(req: Request) {
   const email = line("email");
   const link = line("link", 500);
   const message = typeof data.message === "string" ? data.message.trim().slice(0, 3000) : "";
-  if (!name || !link || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return fail(400, "fields");
+  const topic = line("topic", 60); // only the contact form asks for a topic
+  if (!name || !(topic ? message : link) || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return fail(400, "fields");
   if ((message.match(/https?:\/\//gi) ?? []).length > 3) return fail(400, "links");
   if (tooMany(req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown")) return fail(429, "rate");
 
@@ -52,9 +53,8 @@ export async function POST(req: Request) {
 
   const results = line("results", 300);
   const text = [
-    ...(results ? [`Results: ${results}`, `Total: ${line("total", 40)}`, `Delivery: ${line("days", 10)} working days`] : [`Problem: ${line("goal")}`]),
-    `Product: ${line("kind")}`,
-    `Link: ${link}`,
+    ...(results ? [`Results: ${results}`, `Total: ${line("total", 40)}`, `Delivery: ${line("days", 10)} working days`] : topic ? [`Topic: ${topic}`] : [`Problem: ${line("goal")}`]),
+    ...(topic ? [] : [`Product: ${line("kind")}`, `Link: ${link}`]),
     `Name: ${name}`,
     `Email: ${email}`,
     "",
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [site.email], reply_to: email, subject: `${results ? "Booking: Product Redesign" : "New request"} · ${name}`, text }),
+      body: JSON.stringify({ from: FROM, to: [site.email], reply_to: email, subject: `${results ? "Booking: Product Redesign" : topic ? `Contact: ${topic}` : "New request"} · ${name}`, text }),
       signal: AbortSignal.timeout(8000),
     });
     if (res.ok) return Response.json({ ok: true });

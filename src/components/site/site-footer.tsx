@@ -1,6 +1,7 @@
 import { Link } from "@/components/site/lang";
 import { CircleButton } from "./buttons";
 import { ArcBadge } from "./arc-badge";
+import { NotOnContact } from "./landing-chrome";
 import { Reveal } from "./reveal";
 import { CookieSettingsButton } from "./cookie-consent";
 import { site, siteText } from "@/content/site";
@@ -13,15 +14,17 @@ export async function SiteFooter() {
     <footer className="relative overflow-hidden bg-card pt-24 pb-10 md:pt-40">
       <div className="container-site">
         <div className="mx-auto max-w-[1084px]">
-          <Reveal className="flex flex-col items-center text-center">
-            <p className="t-giant text-primary light:text-foreground">{t("Let’s Talk", "Sprechen wir")}</p>
-            <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,72px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
-              {site.email}
-            </a>
-            <CircleButton href={site.contactForm} className="mt-14">{text.contact}</CircleButton>
-          </Reveal>
+          <NotOnContact>
+            <Reveal className="mb-24 flex flex-col items-center text-center">
+              <p className="t-giant text-primary light:text-foreground">{t("Let’s Talk", "Sprechen wir")}</p>
+              <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,72px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
+                {site.email}
+              </a>
+              <CircleButton href="/contact" className="mt-14">{text.contact}</CircleButton>
+            </Reveal>
+          </NotOnContact>
 
-          <div className="mt-24 grid gap-12 md:grid-cols-[282px_1fr_auto] md:gap-8">
+          <div className="grid gap-12 md:grid-cols-[282px_1fr_auto] md:gap-8">
             <div>
               <p className="t-h4 text-foreground">{t("About Me", "Über mich")}</p>
               <p className="mt-8 font-sans text-base leading-[1.75] text-soft">
