@@ -45,8 +45,8 @@ export function LinkForm() {
   };
 
   return (
-    <form method="post" onSubmit={onSubmit} className="r-card relative grid gap-6 border border-foreground/10 bg-card p-6 shadow-[0_30px_60px_-30px_rgb(13_13_13/0.25)] md:p-10">
-      <BorderBeam className="from-accent via-primary" />
+    <form method="post" onSubmit={onSubmit} className="r-card relative isolate grid gap-6 border border-foreground/10 bg-card [--beam-card:var(--card)] p-6 shadow-[0_30px_60px_-30px_rgb(13_13_13/0.25)] md:p-10">
+      <BorderBeam />
       {booking ? (
         <div>
           <p className="font-display text-base font-semibold">{t("Your choice", "Ihre Auswahl")}</p>
