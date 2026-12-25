@@ -3,7 +3,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Check } from "lucide-react";
 import { PillButton } from "@/components/site/buttons";
-import { addOn as addOnText, ALL_FOUR_PRICE, bonusFixes, BUNDLE_DISCOUNT, EXAMPLE_PLAN, modules as modulesText, PROJECTS_PER_MONTH, quickWins } from "@/content/offers";
+import { addOn as addOnText, ALL_FOUR_PRICE, bonusFixes, BUNDLE_DISCOUNT, modules as modulesText, PROJECTS_PER_MONTH, quickWins } from "@/content/offers";
+import { Mark } from "@/components/products/redesign/mark";
 import { useLang } from "@/components/site/lang";
 import { eur as formatEur, tr } from "@/lib/i18n";
 import { site } from "@/content/site";
@@ -15,16 +16,16 @@ import { cn } from "@/lib/utils";
 const ALL_RESULTS_HASH = "#all-results";
 
 const noStore = () => () => {};
-/** The month new bookings go into and the one after, as "2026-12". From the 21st on that is next month. Null on the server. */
+/** The month new bookings go into, as "2026-12". From the 21st on that is next month. Null on the server. */
 const bookingMonth = () => {
   const now = new Date();
   return `${now.getFullYear()}-${now.getMonth() + (now.getDate() > 20 ? 1 : 0)}`;
 };
-function useStartMonths(lang: string) {
+function useStartMonth(lang: string) {
   const key = useSyncExternalStore(noStore, bookingMonth, () => null);
   if (!key) return null;
   const [year, month] = key.split("-").map(Number);
-  return [month, month + 1].map((m) => new Date(year, m, 1).toLocaleDateString(lang === "de" ? "de-DE" : "en-US", { month: "long" }));
+  return new Date(year, month, 1).toLocaleDateString(lang === "de" ? "de-DE" : "en-US", { month: "long" });
 }
 
 /** Pick screen modules, see the fixed total, book by email (until online payment is set up). */
@@ -59,9 +60,8 @@ export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: 
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
-  const months = useStartMonths(lang);
+  const month = useStartMonth(lang);
   const fixes = t(`${bonusFixes(chosen.length)} quick fixes`, `${bonusFixes(chosen.length)} schnelle Verbesserungen`);
-  const payback = Math.ceil(total / (EXAMPLE_PLAN * 12)); // customers needed within a year
 
   const booking = useBooking();
   const choice = { results: [...chosen.map((m) => m.name), ...(demo ? [addOn.name] : []), ...(chosen.length ? [`Bonus: ${fixes}`] : [])], total: eur(total), days };
@@ -126,55 +126,60 @@ export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: 
         </label>
       </fieldset>
 
-      <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
-        <p className="t-label opacity-70">{t("Your Fixed Price", "Ihr Festpreis")}</p>
-        <p className="t-h2 mt-4">{eur(total)}</p>
-        <p className="mt-3 font-sans text-sm opacity-75">{chosen.length ? t(`Delivered in ${days} working days`, `Lieferung in ${days} Werktagen`) : t("Choose at least one result", "Mindestens ein Ergebnis wählen")}</p>
-        {bookHref && chosen.length > 0 && (
-          <p className="r-inner mt-5 bg-black/8 p-4 text-pretty font-sans text-base leading-snug">
-            {t(`If your plan costs ${eur(EXAMPLE_PLAN)} a month,`, `Kostet Ihr Tarif ${eur(EXAMPLE_PLAN)} im Monat,`)}{" "}
-            <strong className="font-semibold">{t(`${payback} extra customers pay this back in a year.`, `holen ${payback} zusätzliche Kunden das in einem Jahr wieder rein.`)}</strong>
+      {bookHref ? (
+        <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
+          <p className="t-label opacity-70">{t("Your Fixed Price", "Ihr Festpreis")}</p>
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
+            <span className="t-h2">{eur(total)}</span>
+            {discount > 0 && <s className="font-sans text-base opacity-60"><span className="sr-only">{t("instead of", "statt")} </span>{eur(total + discount)}</s>}
           </p>
-        )}
-        <dl className="mt-6 space-y-2 border-t border-black/15 pt-6 font-sans text-sm">
-          <div className="flex justify-between"><dt>{t("Results", "Ergebnisse")} ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>
-          {discount > 0 && (
-            <div className="flex justify-between font-semibold">
-              <dt>{chosen.length === modules.length ? t("All 4 results bundle", "Paket: alle 4 Ergebnisse") : t("Bundle discount (−10%)", "Paketrabatt (−10 %)")}</dt>
-              <dd>−{eur(discount)}</dd>
-            </div>
-          )}
-          {bookHref && chosen.length > 0 ? (
-            <div>
-              <div className="flex justify-between gap-3 font-semibold"><dt>Bonus: {fixes}</dt><dd className="shrink-0">{chosen.length >= 2 ? <>{t("free (worth", "gratis (Wert")} {eur(QUICK_WINS.value)})</> : t("free", "gratis")}</dd></div>
-              <dd className="mt-1 text-pretty text-xs opacity-75">{t("Small improvements on your other screens that your team can ship within a week.", "Kleine Verbesserungen auf Ihren anderen Screens, die Ihr Team in einer Woche umsetzen kann.")}</dd>
-            </div>
+          {chosen.length ? (
+            <ul className="mt-7 space-y-3.5 font-sans text-base">
+              {[
+                t(`Ready in ${days} working days`, `Fertig in ${days} Werktagen`),
+                t(`${fixes} for free`, `${fixes} gratis`),
+                month ? t(`Only ${PROJECTS_PER_MONTH} projects in ${month}`, `Nur ${PROJECTS_PER_MONTH} Projekte im ${month}`) : t(`Only ${PROJECTS_PER_MONTH} projects a month`, `Nur ${PROJECTS_PER_MONTH} Projekte im Monat`),
+              ].map((line) => <li key={line} className="flex items-center gap-3"><Mark solid />{line}</li>)}
+            </ul>
           ) : (
-            chosen.length >= 2 && <div className="flex justify-between"><dt>Bonus: {QUICK_WINS.name}</dt><dd>{t("free (worth", "gratis (Wert")} {eur(QUICK_WINS.value)})</dd></div>
+            <p className="mt-7 font-sans text-base">{t("Choose at least one result", "Mindestens ein Ergebnis wählen")}</p>
           )}
-          {demo && <div className="flex justify-between"><dt>{addOn.name}</dt><dd>{eur(addOn.price)}</dd></div>}
-        </dl>
-        {chosen.length > 0 && chosen.length < modules.length && (
-          <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="r-inner mt-6 bg-ink p-4 text-left font-sans text-sm text-white">
-            {t("Want all 4 results?", "Alle 4 Ergebnisse?")}{" "}
-            <strong className="text-primary">{t(`Get the bundle for ${eur(ALL_FOUR_PRICE)}`, `Das Paket für ${eur(ALL_FOUR_PRICE)}`)}</strong>{" "}
-            {t("and save", "und sparen Sie")} {eur(modules.reduce((a, m) => a + m.price, 0) - ALL_FOUR_PRICE)}.
-          </button>
-        )}
-        {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">{bookHref
-          ? t(`Add one more result and get 10 quick fixes instead of 3 (worth ${eur(QUICK_WINS.value)}).`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie 10 statt 3 schnelle Verbesserungen (Wert ${eur(QUICK_WINS.value)}).`)
-          : t(`Add one more result and get 10 quick fixes free (worth ${eur(QUICK_WINS.value)}).`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie 10 schnelle Verbesserungen gratis (Wert ${eur(QUICK_WINS.value)}).`)}</p>}
-        {bookHref && (
-          <p className="mt-6 border-t border-black/15 pt-6 text-pretty font-sans text-base leading-snug">
-            <strong className="font-semibold">{t(`I take on only ${PROJECTS_PER_MONTH} projects a month.`, `Ich nehme nur ${PROJECTS_PER_MONTH} Projekte im Monat an.`)}</strong>{" "}
-            {months
-              ? t(`Once ${months[0]} is full, the next start is in ${months[1]}.`, `Ist der ${months[0]} voll, ist der nächste Start im ${months[1]}.`)
-              : t("Once a month is full, the next start is the month after.", "Ist ein Monat voll, ist der nächste Start im Monat danach.")}
-          </p>
-        )}
-        <PillButton href={bookHref ?? mail} onClick={bookHref ? () => setBooking(choice) : undefined} tone="ink" size="lg" disabled={!chosen.length} className={bookHref ? "mt-5" : "mt-8"}>{t("Book now", "Jetzt buchen")}</PillButton>
-        <p className="mt-4 font-sans text-xs opacity-70">{bookHref ? t("Next: send your product link. You pay nothing now. The invoice and a short form come by email.", "Als Nächstes: Produktlink senden. Sie zahlen jetzt noch nichts. Rechnung und kurzes Formular kommen per E-Mail.") : t("This opens an email with your choice. You get a short form and an invoice. The clock starts when the form is complete and the invoice is paid.", "Es öffnet sich eine E-Mail mit Ihrer Auswahl. Sie erhalten ein kurzes Formular und eine Rechnung. Die Zeit läuft, sobald das Formular vollständig und die Rechnung bezahlt ist.")}</p>
-      </aside>
+          <PillButton href={bookHref} onClick={() => setBooking(choice)} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
+          <p className="mt-4 text-center font-sans text-sm opacity-75">{t("You pay nothing now.", "Sie zahlen jetzt noch nichts.")}</p>
+          {chosen.length < modules.length && (
+            <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 border-t border-black/15 pt-6 text-center font-sans text-sm font-semibold underline decoration-black/30 underline-offset-4 hover:decoration-black">
+              {t(`Get all 4 results for ${eur(ALL_FOUR_PRICE)}`, `Alle 4 Ergebnisse für ${eur(ALL_FOUR_PRICE)}`)}
+            </button>
+          )}
+        </aside>
+      ) : (
+        <aside className="r-card flex flex-col bg-primary p-8 text-primary-foreground md:p-10 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
+          <p className="t-label opacity-70">{t("Your Fixed Price", "Ihr Festpreis")}</p>
+          <p className="t-h2 mt-4">{eur(total)}</p>
+          <p className="mt-3 font-sans text-sm opacity-75">{chosen.length ? t(`Delivered in ${days} working days`, `Lieferung in ${days} Werktagen`) : t("Choose at least one result", "Mindestens ein Ergebnis wählen")}</p>
+          <dl className="mt-6 space-y-2 border-t border-black/15 pt-6 font-sans text-sm">
+            <div className="flex justify-between"><dt>{t("Results", "Ergebnisse")} ({chosen.length})</dt><dd>{eur(subtotal)}</dd></div>
+            {discount > 0 && (
+              <div className="flex justify-between font-semibold">
+                <dt>{chosen.length === modules.length ? t("All 4 results bundle", "Paket: alle 4 Ergebnisse") : t("Bundle discount (−10%)", "Paketrabatt (−10 %)")}</dt>
+                <dd>−{eur(discount)}</dd>
+              </div>
+            )}
+            {chosen.length >= 2 && <div className="flex justify-between"><dt>Bonus: {QUICK_WINS.name}</dt><dd>{t("free (worth", "gratis (Wert")} {eur(QUICK_WINS.value)})</dd></div>}
+            {demo && <div className="flex justify-between"><dt>{addOn.name}</dt><dd>{eur(addOn.price)}</dd></div>}
+          </dl>
+          {chosen.length > 0 && chosen.length < modules.length && (
+            <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="r-inner mt-6 bg-ink p-4 text-left font-sans text-sm text-white">
+              {t("Want all 4 results?", "Alle 4 Ergebnisse?")}{" "}
+              <strong className="text-primary">{t(`Get the bundle for ${eur(ALL_FOUR_PRICE)}`, `Das Paket für ${eur(ALL_FOUR_PRICE)}`)}</strong>{" "}
+              {t("and save", "und sparen Sie")} {eur(modules.reduce((a, m) => a + m.price, 0) - ALL_FOUR_PRICE)}.
+            </button>
+          )}
+          {chosen.length === 1 && <p className="mt-3 font-sans text-xs opacity-75">{t(`Add one more result and get 10 quick fixes free (worth ${eur(QUICK_WINS.value)}).`, `Wählen Sie ein weiteres Ergebnis und erhalten Sie 10 schnelle Verbesserungen gratis (Wert ${eur(QUICK_WINS.value)}).`)}</p>}
+          <PillButton href={mail} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
+          <p className="mt-4 font-sans text-xs opacity-70">{t("This opens an email with your choice. You get a short form and an invoice. The clock starts when the form is complete and the invoice is paid.", "Es öffnet sich eine E-Mail mit Ihrer Auswahl. Sie erhalten ein kurzes Formular und eine Rechnung. Die Zeit läuft, sobald das Formular vollständig und die Rechnung bezahlt ist.")}</p>
+        </aside>
+      )}
     </div>
   );
 }

@@ -165,5 +165,3 @@ export const quickWins = (t: T) => ({
 export const bonusFixes = (results: number) => (results >= 2 ? 10 : 3);
 /** Real limit, set by Ali on 2026-12-25. Change it here when his capacity changes. */
 export const PROJECTS_PER_MONTH = 3;
-/** Example plan price behind "customers pay this back in a year". */
-export const EXAMPLE_PLAN = 49;
