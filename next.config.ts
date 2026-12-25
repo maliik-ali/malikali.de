@@ -16,10 +16,10 @@ const nextConfig: NextConfig = {
     return [
       // Old Framer aliases
       { source: "/projects", destination: "/project", permanent: true },
-      // Renamed 2026-12-23 (English-only page, so /de goes to the same address)
+      // Renamed 2026-12-23
       ...["/product-redesign", "/revenue-screen-redesign"].flatMap((old) => [
         { source: old, destination: "/redesign", permanent: true },
-        { source: `/de${old}`, destination: "/redesign", permanent: true },
+        { source: `/de${old}`, destination: "/de/redesign", permanent: true },
       ]),
     ];
   },

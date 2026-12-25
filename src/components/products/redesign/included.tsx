@@ -26,7 +26,7 @@ export function Included() {
     { title: t("A reason for every change", "Ein Grund für jede Änderung"), text: t("A short note on each screen: where users drop off and what the new design does about it.", "Eine kurze Notiz pro Screen: wo Nutzer abspringen und was das neue Design dagegen tut.") },
     { title: t("Clickable prototype", "Klickbarer Prototyp"), text: t("Click through it, share it with your team, test it with users.", "Zum Durchklicken, Teilen im Team und Testen mit Nutzern.") },
     { title: t("Developer-ready handoff", "Übergabe für Entwickler"), text: t("Specs, states and assets your team can build from.", "Specs, Zustände und Assets, mit denen Ihr Team direkt bauen kann.") },
-    { title: t("10-minute video walkthrough", "10-minütiger Video-Walkthrough"), text: t("Recorded, so nobody needs a meeting.", "Aufgezeichnet, damit niemand ein Meeting braucht.") },
+    { title: t("10-minute video walkthrough", "Video-Erklärung, 10 Minuten"), text: t("Recorded, so nobody needs a meeting.", "Aufgezeichnet, damit niemand ein Meeting braucht.") },
     { title: t("You own everything", "Alles gehört Ihnen"), text: t("All Figma files and assets are yours, with no subscription.", "Alle Figma-Dateien und Assets gehören Ihnen, ohne Abo.") },
   ];
 
@@ -63,7 +63,7 @@ export function Included() {
       >
         <div className="flex flex-col gap-1.5 px-4 pb-6 pt-5 md:flex-row md:items-center md:justify-between md:px-6">
           <h3 className="t-h3 text-balance">
-            {t("Included", "Dabei")} <span className="text-white/55">{t("with every result", "bei jedem Ergebnis")}</span>
+            {t("Included", "Alles dabei")} <span className="text-white/55">{t("with every result", "bei jedem Ergebnis")}</span>
           </h3>
           <p className="font-sans text-base text-white/65">{t("Six things, one fixed price.", "Sechs Dinge, ein Festpreis.")}</p>
         </div>
