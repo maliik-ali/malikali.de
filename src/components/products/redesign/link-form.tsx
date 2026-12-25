@@ -37,7 +37,7 @@ export function LinkForm() {
     ].join("\n");
     const href = `mailto:${site.email}?subject=${encodeURIComponent(booking ? t("Booking: Product Redesign", "Buchung: Product Redesign") : t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"))}&body=${encodeURIComponent(body)}`;
     setSent({ state: "sending", href, booking });
-    const ok = await sendLead({ ...Object.fromEntries(data), ...(booking && { results: booking.results.join(", "), total: booking.total, days: String(booking.days) }) });
+    const ok = await sendLead({ ...Object.fromEntries(data), lang: t("en", "de"), ...(booking && { results: booking.results.join(", "), total: booking.total, days: String(booking.days) }) });
     setSent({ state: ok ? "done" : "draft", href, booking });
     if (ok) form.reset();
     else window.location.href = href;

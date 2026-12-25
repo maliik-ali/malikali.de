@@ -24,7 +24,7 @@ export function ContactForm() {
     const body = [`${t("Topic", "Thema")}: ${get("topic")}`, `Name: ${get("name")}`, `${t("Email", "E-Mail")}: ${get("email")}`, "", get("message")].join("\n");
     const href = `mailto:${site.email}?subject=${encodeURIComponent(`${t("Project request", "Projektanfrage")}: ${get("topic")}`)}&body=${encodeURIComponent(body)}`;
     setSent({ state: "sending", href });
-    const ok = await sendLead(Object.fromEntries(data));
+    const ok = await sendLead({ ...Object.fromEntries(data), lang: t("en", "de") });
     setSent({ state: ok ? "done" : "draft", href });
     if (ok) form.reset();
     else window.location.href = href;
