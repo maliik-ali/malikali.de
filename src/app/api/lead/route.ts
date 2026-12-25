@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { tr } from "@/lib/i18n";
 
 /**
- * Sends the forms on /redesign and /contact to Ali by email (Resend). Needs RESEND_API_KEY.
+ * Sends the forms on the service pages and /contact to Ali by email (Resend). Needs RESEND_API_KEY.
  * Without the key, or when sending fails, the form opens an email draft instead.
  * The sender talks as malikali.de, which is verified at Resend. Its test sender is the backup:
  * it reaches only the address of the Resend account, so Ali still gets the request if the domain ever fails.
@@ -92,7 +92,9 @@ export async function POST(req: Request) {
   if (!key) return fail(503, "not configured");
 
   const results = line("results", 300);
+  const service = line("service", 60); // only the service pages send it
   const text = [
+    ...(service ? [`Service: ${service}`] : []),
     ...(results ? [`Results: ${results}`, `Total: ${line("total", 40)}`, `Delivery: ${line("days", 10)} working days`] : topic ? [`Topic: ${topic}`] : [`Problem: ${line("goal")}`]),
     ...(topic ? [] : [`Product: ${line("kind")}`, `Link: ${link}`]),
     `Name: ${name}`,
@@ -101,7 +103,7 @@ export async function POST(req: Request) {
     message,
   ].join("\n");
 
-  const lead = { to: [site.email], reply_to: email, subject: `${results ? "Booking: Product Redesign" : topic ? `Contact: ${topic}` : "New request"} · ${name}`, text };
+  const lead = { to: [site.email], reply_to: email, subject: `${results ? `Booking: ${service}` : topic ? `Contact: ${topic}` : `New request: ${service}`} · ${name}`, text };
   if (await send(key, { from: FROM, ...lead })) {
     if (!tooMany(email.toLowerCase(), 1)) after(() => send(key, confirmation(email, data.lang === "de" ? "de" : "en", results !== "")));
     return Response.json({ ok: true });

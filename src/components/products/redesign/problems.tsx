@@ -31,11 +31,20 @@ export async function Problems() {
     },
   ];
   return (
+    <ProblemCards label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t sell.", "Sie verkauft nur nicht.")} problems={problems}>
+      {t("Look at the signs. If you nod twice, your screens are losing you money. Visitors leave, trials go quiet and customers cancel.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld. Besucher gehen, Testphasen schlafen ein und Kunden kündigen.")}
+    </ProblemCards>
+  );
+}
+
+type Problem = { title: string; flow: React.ReactNode; signs: string[]; fix: string };
+
+/** Two problems side by side: a picture, the signs, and what I do about it. */
+export function ProblemCards({ label, title, tone, problems, children }: { label: string; title: string; tone: string; problems: Problem[]; children: React.ReactNode }) {
+  return (
     <Sheet tone="white">
       <div className="container-site">
-        <Head label={t("Sound Familiar?", "Kommt Ihnen das bekannt vor?")} title={t("Your SaaS works.", "Ihre SaaS funktioniert.")} tone={t("It just doesn’t sell.", "Sie verkauft nur nicht.")}>
-          {t("Look at the signs. If you nod twice, your screens are losing you money. Visitors leave, trials go quiet and customers cancel.", "Achten Sie auf die Anzeichen. Wenn Sie zweimal nicken, kosten Ihre Screens Sie Geld. Besucher gehen, Testphasen schlafen ein und Kunden kündigen.")}
-        </Head>
+        <Head label={label} title={title} tone={tone}>{children}</Head>
         <div className="grid gap-3.5 md:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p.title} delay={0.08 * i} className="h-full">
@@ -69,7 +78,7 @@ export async function Problems() {
 const W = 400;
 const H = 220;
 
-function Stage({ children, lines }: { children: React.ReactNode; lines: { d: string; blocked?: boolean; delay?: number }[] }) {
+export function Stage({ children, lines }: { children: React.ReactNode; lines: { d: string; blocked?: boolean; delay?: number }[] }) {
   return (
     <div aria-hidden className="r-inner relative aspect-[400/220] overflow-hidden bg-background">
       <div className="absolute inset-0 bg-[radial-gradient(rgb(13_13_13/0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(closest-side,#000,transparent)]" />
@@ -87,15 +96,15 @@ function Stage({ children, lines }: { children: React.ReactNode; lines: { d: str
 }
 
 /** Places its content on a grid point: centered, or with its right edge there. */
-function At({ x, y, end, children }: { x: number; y: number; end?: boolean; children: React.ReactNode }) {
+export function At({ x, y, end, children }: { x: number; y: number; end?: boolean; children: React.ReactNode }) {
   return <span className={cn("absolute -translate-y-1/2", end ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` }}>{children}</span>;
 }
 
-const Person = () => <span className="grid size-8 place-items-center rounded-full bg-card text-foreground/85 inset-ring inset-ring-foreground/20 lg:size-12"><UserRound className="size-4 lg:size-5" /></span>;
-const Product = ({ children }: { children: string }) => <span className="grid h-10 place-items-center whitespace-nowrap rounded-full bg-primary px-3 font-display text-xs font-semibold text-ink shadow-[0_0_44px_rgb(201_243_29/0.35)] lg:h-14 lg:px-6 lg:text-base">{children}</span>;
-const Cross = () => <span className="grid size-5 place-items-center rounded-full bg-foreground text-background lg:size-6"><X className="size-3 lg:size-3.5" strokeWidth={3} /></span>;
+export const Person = () => <span className="grid size-8 place-items-center rounded-full bg-card text-foreground/85 inset-ring inset-ring-foreground/20 lg:size-12"><UserRound className="size-4 lg:size-5" /></span>;
+export const Product = ({ children }: { children: string }) => <span className="grid h-10 place-items-center whitespace-nowrap rounded-full bg-primary px-3 font-display text-xs font-semibold text-ink shadow-[0_0_44px_rgb(201_243_29/0.35)] lg:h-14 lg:px-6 lg:text-base">{children}</span>;
+export const Cross = () => <span className="grid size-5 place-items-center rounded-full bg-foreground text-background lg:size-6"><X className="size-3 lg:size-3.5" strokeWidth={3} /></span>;
 
-function Pill({ icon: Icon, off, children }: { icon: typeof X; off?: boolean; children: string }) {
+export function Pill({ icon: Icon, off, children }: { icon: typeof X; off?: boolean; children: string }) {
   return (
     <span className={cn("flex h-8 items-center gap-1 whitespace-nowrap rounded-full bg-card px-2.5 font-sans text-xs font-semibold inset-ring lg:h-11 lg:gap-2 lg:px-4 lg:text-sm", off ? "text-foreground/60 inset-ring-foreground/20" : "text-foreground inset-ring-accent/60")}>
       <Icon className="size-3.5 lg:size-4" />{children}
@@ -115,7 +124,7 @@ function PayFlow({ product, paid }: { product: string; paid: string }) {
   );
 }
 
-function UpgradeFlow({ product, feature, small, big }: { product: string; feature: string; small: string; big: string }) {
+export function UpgradeFlow({ product, feature, small, big }: { product: string; feature: string; small: string; big: string }) {
   return (
     <Stage
       lines={[

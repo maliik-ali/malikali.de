@@ -25,7 +25,7 @@ export type Offer = {
 
 export const offers = (t: T): Offer[] => [
   {
-    slug: "bfsg-ready-check",
+    slug: "ux-audit",
     number: "03",
     label: t("For Clarity", "Für Klarheit"),
     name: t("Fix What's Holding Your SaaS Back", "Beheben, was Ihre SaaS ausbremst"),
@@ -42,7 +42,7 @@ export const offers = (t: T): Offer[] => [
       t("Accessible for every user (WCAG 2.2 AA)", "Barrierefrei für alle Nutzer (WCAG 2.2 AA)"),
       t("Ready for enterprise and public-sector clients", "Bereit für Enterprise- und Behördenkunden"),
     ],
-    href: "/contact",
+    href: t("/ux-audit", "/contact"), // English-only for now
     cta: t("Get my audit", "Audit anfragen"),
     pillar: t("Stay Compliant", "Rechtssicher bleiben"),
     save: t("Prioritized fix list in 3 days", "Priorisierte Fix-Liste in 3 Tagen"),
@@ -74,7 +74,7 @@ export const offers = (t: T): Offer[] => [
     save: t("All 4 together: you save €970", "Alle 4 zusammen: Sie sparen 970 €"),
   },
   {
-    slug: "ship-faster-design-system",
+    slug: "design-system",
     number: "02",
     label: t("For Team Speed", "Für Team-Tempo"),
     name: t("Be Consistent Everywhere", "Überall einheitlich"),
@@ -92,7 +92,7 @@ export const offers = (t: T): Offer[] => [
       t("Developers who stop guessing", "Entwickler, die nicht mehr raten müssen"),
       t("New team members productive from week one", "Neue Teammitglieder ab Woche eins produktiv"),
     ],
-    href: "/contact",
+    href: t("/design-system", "/contact"), // English-only for now
     cta: t("Get my design system", "Design-System anfragen"),
     pillar: t("Ship Faster", "Schneller liefern"),
     save: t("Figma library + developer docs", "Figma-Bibliothek + Entwickler-Doku"),
@@ -153,5 +153,9 @@ export const ALL_FOUR_PRICE = 3490; // all 4 modules, instead of €4,460
 
 /** Bonus on /redesign: every booking gets quick fixes, two or more results get more of them. */
 export const bonusFixes = (results: number) => (results >= 2 ? 10 : 3);
+/** /ux-audit. The price is credited when the client books a redesign within 30 days (Ali, 2026-12-19). */
+export const AUDIT = { price: 490, days: 3, flows: 5 };
+/** /design-system */
+export const DESIGN_SYSTEM = { price: 5990, days: 10 };
 /** Real limit, set by Ali on 2026-12-25. Change it here when his capacity changes. */
 export const PROJECTS_PER_MONTH = 3;

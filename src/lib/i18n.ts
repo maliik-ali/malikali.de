@@ -9,11 +9,11 @@ export const defaultLang: Lang = "en";
 export const isLang = (v: string): v is Lang => (locales as readonly string[]).includes(v);
 
 /**
- * Pages that stay English-only until Ali finalizes them (2026-12-21; /redesign is in German since 2026-12-25).
+ * Pages that stay English-only until Ali approves the English version.
  * /de/... of these redirects to English and the language switch is hidden there.
- * Their German draft text is already in the page files; remove a path here to switch it on.
+ * Their own texts are plain English; the shared sections are in both languages already.
  */
-export const englishOnly: string[] = [];
+export const englishOnly: string[] = ["/ux-audit", "/design-system"];
 export const isEnglishOnly = (path: string) => englishOnly.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}#`));
 
 /** Pick the text for a language: `const t = tr(lang); t("Hello", "Hallo")`. Works for any value, not only strings. */

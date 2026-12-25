@@ -1,0 +1,45 @@
+"use client";
+
+import { Check, ChevronDown, X } from "lucide-react";
+import { PriceCard, usePlaces } from "@/components/products/price-card";
+import { useLang } from "@/components/site/lang";
+import { DESIGN_SYSTEM } from "@/content/offers";
+import { eur } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+const Knob = ({ on }: { on?: boolean }) => <span className={cn("flex h-6 w-11 items-center rounded-full p-0.5", on ? "justify-end bg-ink" : "bg-ink/20")}><span className={cn("size-5 rounded-full", on ? "bg-primary" : "bg-white")} /></span>;
+
+/** The core parts, drawn as they look in a finished system. */
+const parts = [
+  ["Buttons", "Every variant and state", <><span key="a" className="rounded-full bg-primary px-4 py-2 font-semibold">Save</span><span key="b" className="rounded-full px-4 py-2 font-semibold inset-ring inset-ring-ink/25">Cancel</span></>],
+  ["Forms", "Fields, switches, checkboxes", <><span key="a" className="flex-1 rounded-[10px] px-3 py-2 text-ink/70 inset-ring inset-ring-ink/20">Email</span><Knob key="b" on /></>],
+  ["Navigation", "Menus, tabs, breadcrumbs", <span key="a" className="flex w-full justify-between gap-1 rounded-full bg-white p-1 inset-ring inset-ring-ink/10"><span className="rounded-full bg-ink px-3 py-1.5 font-semibold text-white">Home</span><span className="px-2 py-1.5">Reports</span><span className="px-2 py-1.5">Team</span></span>],
+  ["Tables", "Sorting, filters, empty states", <span key="a" className="grid w-full gap-1.5"><span className="flex justify-between text-xs text-ink/65"><span className="flex items-center gap-1">Customer <ChevronDown className="size-3" /></span><span>Plan</span></span>{[["Acme", "Pro"], ["Nord AG", "Team"]].map(([a, b]) => <span key={a} className="flex justify-between border-t border-ink/10 pt-1.5"><span>{a}</span><span className="font-semibold">{b}</span></span>)}</span>],
+  ["Dialogs", "Windows, menus, tooltips", <span key="a" className="w-full rounded-[12px] bg-white p-3 shadow-[0_12px_26px_-12px_rgb(0_0_0/0.3)]"><span className="flex items-center justify-between font-semibold">Delete report? <X className="size-3.5" /></span><span className="mt-2 inline-block rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">Delete</span></span>],
+  ["Feedback", "Messages, badges, loading", <span key="a" className="flex w-full items-center gap-2.5 rounded-full bg-ink px-3 py-2 text-white"><span className="grid size-5 place-items-center rounded-full bg-primary text-ink"><Check className="size-3" strokeWidth={3.5} /></span>Changes saved</span>],
+] as const;
+
+export function SystemOffer({ service, bookHref }: { service: string; bookHref: string }) {
+  const lang = useLang();
+  const places = usePlaces();
+  return (
+    <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {parts.map(([name, text, picture]) => (
+          <li key={name} className="r-card flex flex-col bg-card p-3">
+            <div aria-hidden className="r-inner flex h-[124px] items-center justify-center bg-background p-5"><div className="flex w-full max-w-[230px] items-center justify-center gap-2.5 font-sans text-sm text-ink">{picture}</div></div>
+            <div className="px-3 pb-3 pt-4">
+              <h3 className="t-h4">{name}</h3>
+              <p className="mt-1 font-sans text-base text-foreground/70">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <PriceCard
+        choice={{ service, results: [`${service} in Figma and React`], total: eur(lang, DESIGN_SYSTEM.price), days: DESIGN_SYSTEM.days }}
+        lines={[`Ready in ${DESIGN_SYSTEM.days} working days`, "On time, or it’s free", places]}
+        bookHref={bookHref}
+      />
+    </div>
+  );
+}

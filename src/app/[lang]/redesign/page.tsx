@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { ProductRedesignHero } from "@/components/products/redesign-hero";
-import { AskIntro } from "@/components/products/redesign/ask-intro";
+import { Ask } from "@/components/products/redesign/ask";
 import { IntroStrip } from "@/components/products/redesign/intro-strip";
 import { Guarantee } from "@/components/products/redesign/guarantee";
-import { LinkForm } from "@/components/products/redesign/link-form";
+import type { AskCopy } from "@/components/products/redesign/link-form";
 import { Offer } from "@/components/products/redesign/offer";
 import { OneDesigner } from "@/components/products/redesign/one-designer";
 import { Problems } from "@/components/products/redesign/problems";
 import { Process } from "@/components/products/redesign/process";
 import { Projects } from "@/components/products/redesign/projects";
 import { Proof } from "@/components/products/redesign/proof";
-import { Head, Sheet } from "@/components/products/redesign/sheet";
-import { Reveal } from "@/components/site/reveal";
+import { Questions } from "@/components/products/redesign/questions";
 import type { T } from "@/lib/i18n";
 import { getT, pageMeta } from "@/lib/i18n-server";
 
@@ -47,6 +46,16 @@ const faq = (t: T) => [
 
 export default async function ProductRedesignPage() {
   const t = await getT();
+  const ask: AskCopy = {
+    service: "Product Redesign",
+    title: t("Where is your product", "Wo verliert Ihr Produkt"),
+    tone: t("losing customers?", "Kunden?"),
+    text: t("Not sure which result you need? Send me your link. I look at your product and tell you which one I would fix first. Free, by email, no call.", "Nicht sicher, welches Ergebnis Sie brauchen? Schicken Sie mir Ihren Link. Ich sehe mir Ihr Produkt an und sage Ihnen, womit ich anfangen würde. Kostenlos, per E-Mail, ohne Call."),
+    subject: t("Which result do I need first?", "Welches Ergebnis brauche ich zuerst?"),
+    question: t("Where do you lose them?", "Wo verlieren Sie sie?"),
+    options: [t("New users don’t pay", "Neue Nutzer zahlen nicht"), t("Existing users don’t upgrade", "Bestandskunden upgraden nicht"), t("Other issue", "Anderes Problem")],
+    example: t("e.g. Lots of sign-ups, but few users finish onboarding", "z. B. Viele Registrierungen, aber wenige beenden das Onboarding"),
+  };
   return (
     <>
       <ProductRedesignHero />
@@ -60,42 +69,10 @@ export default async function ProductRedesignPage() {
       <Process />
       <Offer />
 
-      <Sheet tone="dark">
-        <div className="container-site">
-          <Head label={t("Questions", "Fragen")} title={t("Questions", "Fragen")} tone={t("before you book.", "vor der Buchung.")} />
-          <div className="mx-auto max-w-[860px] border-t border-foreground/15">
-            {faq(t).map(([q, a]) => (
-              <details key={q} className="group border-b border-foreground/15">
-                <summary className="t-h4 flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-foreground [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full text-2xl font-light transition-[rotate,background-color] inset-ring inset-ring-foreground/20 group-open:rotate-45 group-open:bg-primary group-open:text-ink">+</span>
-                </summary>
-                <p className="t-body pb-6 pr-14">{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </Sheet>
+      <Questions items={faq(t)} />
 
       <Guarantee />
-
-      {/* For visitors who can't decide, and the last step after "Book now" */}
-      <Sheet tone="white" id="ask" className="md:pb-32">
-        <div className="container-site">
-          <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <Reveal className="lg:sticky lg:top-12">
-              <AskIntro />
-              <p className="mt-6 flex items-center gap-3 font-sans text-foreground/70"><span aria-hidden className="size-2.5 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />{t("Reply within 24 hours, Mon–Fri, Germany time", "Antwort innerhalb von 24 Stunden, Mo⁠–⁠Fr")}</p>
-              <div className="mt-9 flex items-center gap-4 border-t border-foreground/15 pt-7">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/malik-ali-portrait.webp" alt="" width={256} height={256} loading="lazy" className="size-16 shrink-0 rounded-full object-cover" />
-                <p className="font-sans text-foreground/70"><span className="t-h4 block text-foreground">Malik Ali</span>Senior Product Designer</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}><LinkForm /></Reveal>
-          </div>
-        </div>
-      </Sheet>
+      <Ask copy={ask} />
     </>
   );
 }

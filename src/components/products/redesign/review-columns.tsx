@@ -5,6 +5,7 @@ type Review = { name: string; role: string; quote: string };
 
 /** The part of each review that stands out. Must match the quote in testimonials.json word for word. */
 const highlights: Record<string, string> = {
+  "Andreas Schneider": "He is definitely my favorite UX/UI designer",
   "Andrew Bennet": "He identified critical conversion friction points that we hadn't noticed",
   "Alexander Mueller": "He was able what 5 designers could not do",
   "Ismail Metaich": "what I liked most working with Malik was his perfectionism",
