@@ -3,10 +3,12 @@ import { PageBanner } from "@/components/site/page-banner";
 import { ArcBadge } from "@/components/site/arc-badge";
 import { CircleButton } from "@/components/site/buttons";
 import { Calendar, Check, Mail, ZMark } from "@/components/site/icons";
+import { SiteImage } from "@/components/site/site-image";
+import { EmailLink, EmailText } from "@/components/site/email";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { TestimonialTicker } from "@/components/sections/testimonials";
-import { aboutImage, experience, process, site, skills, tools } from "@/content/site";
+import { aboutImage, experience, process, skills, tools } from "@/content/site";
 import { cn, framer } from "@/lib/utils";
 import { getT, pageMeta } from "@/lib/i18n-server";
 
@@ -40,17 +42,17 @@ export default async function AboutPage() {
               <p>{t("I’ve spent the past several years helping founders turn complex ideas into clean, simple, and scaleable products — dashboards, platforms, marketplaces, and AI-powered tools across Fintech, Edtech, SaaS, and beyond.", "Seit vielen Jahren helfe ich Gründern, komplexe Ideen in klare, einfache und skalierbare Produkte zu verwandeln: Dashboards, Plattformen, Marktplätze und KI-gestützte Tools in Fintech, Edtech, SaaS und darüber hinaus.")}</p>
               <p>{t("My goal is simple: design products users understand, and developers can build with confidence.", "Mein Ziel ist einfach: Produkte gestalten, die Nutzer verstehen und die Entwickler mit Sicherheit umsetzen können.")}</p>
             </div>
-            <a href={`mailto:${site.email}`} className="group mt-10 flex items-center gap-6">
+            <EmailLink className="group mt-10 flex items-center gap-6">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary"><Mail className="h-[18px] w-5" /></span>
               <span>
                 <span className="block font-sans text-base text-muted-foreground">{t("Email me", "Schreiben Sie mir")}</span>
-                <span className="t-h4 block text-foreground transition-colors group-hover:text-accent">{site.email}</span>
+                <span className="t-h4 block text-foreground transition-colors group-hover:text-accent"><EmailText /></span>
               </span>
-            </a>
+            </EmailLink>
           </Reveal>
           <Reveal delay={0.1} className="relative">
-            <img src={framer("tRj01KExPucMbMBTjGK8pbKGw.png")} alt="" aria-hidden className="r-card absolute inset-0 size-full object-cover" />
-            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="r-card relative aspect-[502/802] w-full object-cover" />
+            <SiteImage src={framer("tRj01KExPucMbMBTjGK8pbKGw.png")} alt="" aria-hidden sizes="(min-width: 1024px) 502px, 92vw" loading="lazy" className="r-card absolute inset-0 size-full object-cover" />
+            <SiteImage src={aboutImage} alt="Malik Ali" sizes="(min-width: 1024px) 502px, 92vw" loading="lazy" className="r-card relative aspect-[502/802] w-full object-cover" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-background light:hidden" />
             <ZMark className="absolute bottom-0 right-0 size-[100px]" />
           </Reveal>
@@ -69,7 +71,7 @@ export default async function AboutPage() {
             {process(t).map((p, i) => (
               <li key={p.title}>
                 <Reveal delay={i * 0.08} className="r-card group h-full border border-foreground/5 bg-background p-8 transition-colors hover:border-accent/40 md:min-h-[467px]">
-                  <img src={p.icon} alt="" width={62} height={61} className="h-[61px] w-[62px] transition-transform duration-500 group-hover:rotate-12 light:rounded-2xl light:bg-ink light:p-2.5" />
+                  <img src={p.icon} alt="" width={62} height={61} loading="lazy" className="h-[61px] w-[62px] transition-transform duration-500 group-hover:rotate-12 light:rounded-2xl light:bg-ink light:p-2.5" />
                   <h3 className="t-h4 mt-14 text-soft">{p.title}</h3>
                   <p className="t-body mt-6">{p.text}</p>
                 </Reveal>

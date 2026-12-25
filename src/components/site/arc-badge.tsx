@@ -17,7 +17,7 @@ export async function ArcBadge({
 }) {
   const t = await getT();
   text ??= t("See products · Pick your result · ", "Produkte ansehen · Ergebnis wählen · ");
-  label ??= t("See products", "Produkte ansehen");
+  label ??= text;
   return (
     <Link
       href={href}

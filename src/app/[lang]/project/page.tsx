@@ -9,6 +9,7 @@ import { PortfolioGrid } from "@/components/sections/portfolio";
 import { CoreFocus } from "@/components/sections/core-focus";
 import { FeaturedTestimonial } from "@/components/sections/testimonials";
 
+import { toCard } from "@/content/projects";
 import { getLang, getT, pageMeta } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
 
@@ -36,7 +37,7 @@ export default async function WorkPage() {
             <h2 className="t-h2 mt-4 text-foreground">{t("Client Work", "Kundenprojekte")}</h2>
           </Reveal>
           <div className="mt-10 md:mt-14">
-            <PortfolioGrid list={projects} />
+            <PortfolioGrid list={projects.map(toCard)} />
           </div>
         </section>
       </PageBanner>

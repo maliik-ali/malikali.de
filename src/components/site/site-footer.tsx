@@ -2,6 +2,7 @@ import { Link } from "@/components/site/lang";
 import { CircleButton } from "./buttons";
 import { ArcBadge } from "./arc-badge";
 import { NotOnContact } from "./landing-chrome";
+import { EmailLink, EmailText } from "./email";
 import { Reveal } from "./reveal";
 import { CookieSettingsButton } from "./cookie-consent";
 import { site, siteText } from "@/content/site";
@@ -17,9 +18,9 @@ export async function SiteFooter() {
           <NotOnContact>
             <Reveal className="mb-24 flex flex-col items-center text-center">
               <p className="t-giant text-primary light:text-foreground">{t("Let’s Talk", "Sprechen wir")}</p>
-              <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,5.6vw,72px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
-                {site.email}
-              </a>
+              <EmailLink className="font-display text-[clamp(22px,5.6vw,72px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
+                <EmailText />
+              </EmailLink>
               <CircleButton href="/contact" className="mt-14">{text.contact}</CircleButton>
             </Reveal>
           </NotOnContact>
@@ -40,11 +41,10 @@ export async function SiteFooter() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={s.label}
                       className="group grid size-10 place-items-center rounded-full bg-background transition-colors duration-300 hover:bg-primary focus-visible:bg-primary light:bg-ink light:hover:bg-primary"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.icon} alt="" width={16} height={15} className="h-[15px] w-auto transition-[filter] duration-300 group-hover:invert group-focus-visible:invert" />
+                      <img src={s.icon} alt={s.label} width={16} height={15} loading="lazy" className="h-[15px] w-auto transition-[filter] duration-300 group-hover:invert group-focus-visible:invert" />
                     </a>
                   </li>
                 ))}

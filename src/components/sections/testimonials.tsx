@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/site-image";
 import { Star } from "lucide-react";
 import { QuoteMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
@@ -30,9 +31,9 @@ export async function FeaturedTestimonial({ className, tag }: { className?: stri
             </figure>
           </Reveal>
           <Reveal delay={0.1} className="hidden place-items-center lg:grid lg:size-[318px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <SiteImage
               src={t.image}
+              sizes="201px"
               alt={`${t.name}, ${t.role}`}
               loading="lazy"
               className="r-card size-[201px] rotate-[8deg] border-[6px] border-foreground object-cover shadow-2xl transition-transform duration-500 hover:rotate-0"

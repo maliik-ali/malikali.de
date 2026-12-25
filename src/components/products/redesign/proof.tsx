@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/site-image";
 import { Star } from "lucide-react";
 import { NumberTicker } from "@/components/site/number-ticker";
 import { Reveal } from "@/components/site/reveal";
@@ -68,8 +69,7 @@ export async function Proof({ lead: big = andreas }: { lead?: Lead }) {
                 <span><span className="font-semibold text-foreground">{lead?.name}</span>, {lead?.role}</span>
               </figcaption>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {big.photo && <img src={featuredTestimonial(t).image} alt={big.name} loading="lazy" className="r-card order-first ml-2 size-[170px] rotate-[6deg] border-[6px] border-white object-cover shadow-2xl md:order-none md:ml-0 md:mr-6 md:size-[200px] lg:size-[250px]" />}
+            {big.photo && <SiteImage src={featuredTestimonial(t).image} alt={big.name} sizes="250px" loading="lazy" className="r-card order-first ml-2 size-[170px] rotate-[6deg] border-[6px] border-white object-cover shadow-2xl md:order-none md:ml-0 md:mr-6 md:size-[200px] lg:size-[250px]" />}
           </figure>
         </Reveal>
 

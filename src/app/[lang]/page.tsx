@@ -10,6 +10,7 @@ import { Awards } from "@/components/sections/awards";
 import { CircleButton } from "@/components/site/buttons";
 import { Sparkle } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
+import { toCard } from "@/content/projects";
 import { getLang, pageMeta } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
 import { site } from "@/content/site";
@@ -54,7 +55,7 @@ export default async function HomePage() {
             <Sparkle className="hidden size-[100px] shrink-0 animate-float md:block md:size-[134px]" />
           </Reveal>
           <div className="mt-14 md:mt-20">
-            <PortfolioGrid list={projects} />
+            <PortfolioGrid list={projects.map(toCard)} />
           </div>
           <div className="mt-20 flex justify-center">
             <CircleButton href="/project">{t("All Projects", "Alle Projekte")}</CircleButton>

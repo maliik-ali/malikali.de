@@ -1,5 +1,5 @@
 import reviews from "./testimonials.json";
-import { ASSETS, framer } from "@/lib/utils";
+import { framer } from "@/lib/utils";
 import type { T } from "@/lib/i18n";
 
 export const site = {
@@ -27,7 +27,6 @@ export const siteText = (t: T) => ({
   contact: t("Contact", "Kontakt"),
 });
 
-export const heroVideo = `${ASSETS}/assets/IZvIX5B57EIO6pFbqxDXK6hYoXs.mp4`;
 export const aboutImage = framer("IxZBufqSlRqdrHIxGxZ0X7vps.jpeg");
 
 /** Share image for pages without their own (AI-SaaS Platform banner, 16:9). */

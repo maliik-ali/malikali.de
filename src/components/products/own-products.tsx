@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/site-image";
 import { ArrowUpRight } from "lucide-react";
 import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
@@ -28,8 +29,7 @@ function Screenshot({ p, alt }: { p: Product; alt: string }) {
           <span className={cn("rounded-md bg-[#737b91]/12 px-9 py-1 font-sans text-[10px] font-medium", dark ? "text-[#cbd0df]" : "text-[#526071]")}>{p.domain}</span>
           <span className="w-[27px]" />
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.screenshot} alt={alt} loading="lazy" className="aspect-[612/317] w-full object-cover object-top" />
+        <SiteImage src={p.screenshot} alt={alt} sizes="(min-width: 1024px) 640px, 88vw" loading="lazy" className="aspect-[612/317] w-full object-cover object-top" />
       </div>
     </div>
   );

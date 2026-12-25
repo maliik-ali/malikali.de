@@ -1,0 +1,9 @@
+/*
+ * Utility classes for the service pages (/redesign, /ux-audit, /design-system). Built from the whole site,
+ * not only from those pages, so that responsive classes keep the right order next to globals.css.
+ */
+@reference "tailwindcss";
+@reference "./theme.css";
+@layer utilities {
+  @tailwind utilities source("../..");
+}

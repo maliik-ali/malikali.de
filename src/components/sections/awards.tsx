@@ -24,8 +24,7 @@ export async function Awards() {
                 </span>
                 <div>
                   <span className="grid size-[88px] place-items-center rounded-full bg-muted/20 light:bg-ink">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={awardIcon} alt="" width={56} height={56} loading="lazy" className="size-14 light:hidden" />
+                    <span aria-hidden className="size-14 bg-contain bg-center bg-no-repeat light:hidden" style={{ backgroundImage: `url(${awardIcon})` }} />
                     {/* light mode: same icon shape, painted lime */}
                     <span
                       aria-hidden

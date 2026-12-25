@@ -1,9 +1,9 @@
+import { EmailLink, EmailText } from "@/components/site/email";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageBanner } from "@/components/site/page-banner";
 import { Reveal } from "@/components/site/reveal";
-import { site } from "@/content/site";
 import { getT, pageMeta } from "@/lib/i18n-server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,13 +30,13 @@ export default async function ContactPage() {
         </Reveal>
         <Reveal delay={0.2} className="lg:col-start-2 lg:row-span-2 lg:row-start-1"><ContactForm /></Reveal>
         <Reveal delay={0.1}>
-          <a href={`mailto:${site.email}`} className="group flex items-center justify-between gap-4 border-y border-foreground/15 py-5">
+          <EmailLink className="group flex items-center justify-between gap-4 border-y border-foreground/15 py-5">
             <span className="min-w-0">
               <span className="block font-sans text-sm text-muted-foreground">{t("Or write an email", "Oder per E-Mail")}</span>
-              <span className="t-h4 block break-words text-foreground transition-colors group-hover:text-accent">{site.email}</span>
+              <span className="t-h4 block break-words text-foreground transition-colors group-hover:text-accent"><EmailText /></span>
             </span>
             <ArrowUpRight aria-hidden className="size-5 shrink-0 text-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          </EmailLink>
           <p className="mt-6 flex items-center gap-3 font-sans text-muted-foreground">
             <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-[#3db24b] ring-4 ring-[#3db24b]/20" />
             {t("Reply within 24 hours, Mon–Fri, Germany time", "Antwort innerhalb von 24 Stunden, Mo–Fr")}

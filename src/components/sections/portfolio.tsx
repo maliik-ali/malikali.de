@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollDrift } from "@/components/site/motion-bits";
+import { SiteImage } from "@/components/site/site-image";
 import { Reveal } from "@/components/site/reveal";
 import { useT } from "@/components/site/lang";
-import { hoverVideos, type Project } from "@/content/projects";
+import { hoverVideos, type ProjectCard } from "@/content/projects";
 import { MOTION_OK } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +50,7 @@ function HoverVideo({ src, active }: { src: string; active: boolean }) {
 }
 
 /** Project card: on hover the lime title slides up and a lime "View" bubble follows the cursor (as on Framer). */
-export function PortfolioCard({ project, className }: { project: Project; className?: string }) {
+export function PortfolioCard({ project, className }: { project: ProjectCard; className?: string }) {
   const t = useT();
   const ref = useRef<HTMLAnchorElement>(null);
   const [hover, setHover] = useState(false);
@@ -79,8 +80,13 @@ export function PortfolioCard({ project, className }: { project: Project; classN
       {/* A little taller than the card, so the drift never shows an edge */}
       <ScrollDrift from={-3.5} to={3.5} className="absolute inset-0 md:motion-safe:-inset-y-[4%]">
         <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${project.cover}?scale-down-to=1024`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <SiteImage
+            src={project.cover}
+            alt={t(`${project.card}: project screens`, `${project.card}: Screens aus dem Projekt`)}
+            sizes="(min-width: 768px) min(45vw, 584px), 92vw"
+            loading="lazy"
+            className="absolute left-1/2 h-full w-auto min-w-full max-w-none -translate-x-1/2 object-cover"
+          />
           {video && <HoverVideo src={video} active={hover || focus} />}
         </div>
       </ScrollDrift>
@@ -109,7 +115,7 @@ export function PortfolioCard({ project, className }: { project: Project; classN
 }
 
 /** Two staggered columns of project cards (right column starts 96px lower). */
-export function PortfolioGrid({ list }: { list: Project[] }) {
+export function PortfolioGrid({ list }: { list: ProjectCard[] }) {
   const items = list;
   const left = items.filter((_, i) => i % 2 === 0);
   const right = items.filter((_, i) => i % 2 === 1);

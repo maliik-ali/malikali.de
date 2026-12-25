@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/site/page-banner";
 import { Sparkle } from "@/components/site/icons";
+import { SiteImage } from "@/components/site/site-image";
 import { Reveal } from "@/components/site/reveal";
 import { SectionTag } from "@/components/site/section-tag";
 import { PortfolioGrid } from "@/components/sections/portfolio";
 import { StackGallery } from "@/components/sections/stack-gallery";
 import { getProject, getProjects } from "@/lib/content";
 import { caseStudySeo } from "@/content/seo";
+import { toCard } from "@/content/projects";
 import { getLang, pageMeta } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
 
@@ -27,7 +29,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
   });
 }
 
-/* eslint-disable @next/next/no-img-element */
 export default async function CaseStudyPage({ params }: PageProps<"/[lang]/[slug]">) {
   const lang = await getLang();
   const t = tr(lang);
@@ -47,7 +48,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/[slug
 
       <Reveal className="relative">
         <div aria-hidden className="glow -left-[70px] -top-[145px] size-[192px]" />
-        <img src={p.banner} alt={p.card} className="aspect-[1920/1227] w-full object-cover" />
+        <SiteImage src={p.banner} alt={p.card} sizes="(max-width: 767px) 120vw, 100vw" fetchPriority="high" className="aspect-[1920/1227] w-full object-cover" />
       </Reveal>
 
       <section className="py-16 md:py-20">
@@ -90,7 +91,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/[slug
             <Sparkle className="hidden size-[134px] shrink-0 animate-float md:block" />
           </Reveal>
           <div className="mt-14">
-            <PortfolioGrid list={related} />
+            <PortfolioGrid list={related.map(toCard)} />
           </div>
         </div>
       </section>

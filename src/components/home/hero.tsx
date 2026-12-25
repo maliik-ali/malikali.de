@@ -1,3 +1,4 @@
+import { HeroVideo } from "@/components/home/hero-video";
 import { AuroraText } from "@/components/site/aurora-text";
 import { CircleButton } from "@/components/site/buttons";
 import { Rings, StarBurst } from "@/components/site/icons";
@@ -5,7 +6,6 @@ import { Reveal } from "@/components/site/reveal";
 import { ScrollDrift } from "@/components/site/motion-bits";
 import { Ribbon } from "@/components/site/ribbon";
 import { SectionTag } from "@/components/site/section-tag";
-import { heroVideo } from "@/content/site";
 import { getT } from "@/lib/i18n-server";
 
 export async function HomeHero() {
@@ -16,7 +16,7 @@ export async function HomeHero() {
       <div aria-hidden className="absolute inset-0 -z-10 isolate bg-background">
         {/* Video + tint + scrim are dark-mode only; light mode keeps a clean white hero */}
         <ScrollDrift from={0} to={12} start="top top" className="absolute inset-0 light:hidden">
-          <video src={heroVideo} autoPlay muted loop playsInline preload="metadata" className="size-full object-cover opacity-90" />
+          <HeroVideo />
         </ScrollDrift>
         <div className="absolute inset-0 bg-primary opacity-90 mix-blend-color light:hidden" />
         <div className="absolute inset-0 light:hidden bg-[linear-gradient(90deg,rgb(var(--scrim)/0.82)_0%,rgb(var(--scrim)/0.5)_50%,rgb(var(--scrim)/0.15)_100%)]" />

@@ -26,7 +26,7 @@ export function LangSwitch({ className }: { className?: string }) {
             hrefLang={l}
             lang={l}
             aria-current={on ? "true" : undefined}
-            aria-label={names[l]}
+            aria-label={`${l.toUpperCase()}, ${names[l]}`}
             title={names[l]}
             className={cn(
               "grid h-full min-w-9 place-items-center rounded-full px-2 font-display text-sm font-semibold uppercase transition-colors",

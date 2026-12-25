@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/site-image";
 import { ZMark } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
 import { aboutImage } from "@/content/site";
@@ -62,8 +63,7 @@ export async function WhyMe({ title, tone, other, compare, children }: WhyMeProp
 
         <Reveal className="grid gap-3.5 lg:grid-cols-[4fr_7fr]">
           <figure className="r-card relative min-h-[420px] overflow-hidden bg-ink sm:max-lg:aspect-[6/7] text-white">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
+            <SiteImage src={aboutImage} alt="Malik Ali" sizes="(min-width: 1024px) 440px, 92vw" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-6 pt-24 md:p-8 md:pt-28">
               <span className="t-h3 block">Malik Ali</span>
               <span className="mt-1 block font-sans text-base text-white/80">{t("Senior Product Designer", "Senior Product Designer")}</span>
