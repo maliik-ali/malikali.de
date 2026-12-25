@@ -1,24 +1,64 @@
+import { after } from "next/server";
 import { site } from "@/content/site";
+import { tr } from "@/lib/i18n";
 
 /**
  * Sends the forms on /redesign and /contact to Ali by email (Resend). Needs RESEND_API_KEY.
  * Without the key, or when sending fails, the form opens an email draft instead.
- * LEAD_FROM is optional: Resend's test sender may write to the address of the Resend account only, which is all we need.
+ * The sender talks as malikali.de, which is verified at Resend. Its test sender is the backup:
+ * it reaches only the address of the Resend account, so Ali still gets the request if the domain ever fails.
  */
-const FROM = process.env.LEAD_FROM || "malikali.de <onboarding@resend.dev>";
+const FROM = "Malik Ali <hello@malikali.de>";
+const BACKUP_FROM = "malikali.de <onboarding@resend.dev>";
+
+type Mail = { from: string; to: string[]; reply_to: string; subject: string; text: string };
+async function send(key: string, mail: Mail) {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify(mail),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error("lead: Resend answered", res.status); // no personal data in the logs
+    return res.ok;
+  } catch {
+    console.error("lead: Resend not reachable");
+    return false;
+  }
+}
+
+/** Tells the sender that the request arrived. Repeats nothing they typed, so nobody can use the form to send their own text to others. */
+function confirmation(email: string, lang: "en" | "de", booked: boolean): Mail {
+  const t = tr(lang);
+  return {
+    from: FROM,
+    to: [email],
+    reply_to: site.email,
+    subject: t("Your request has arrived", "Ihre Anfrage ist angekommen"),
+    text: [
+      t("Hello,", "Guten Tag,"),
+      t("thank you for your message. It has arrived, and I will read it myself.", "vielen Dank für Ihre Nachricht. Sie ist angekommen, und ich lese sie selbst."),
+      ...(booked ? [t("Next, you get the invoice and a short form by email. You have not paid anything yet.", "Als Nächstes erhalten Sie die Rechnung und ein kurzes Formular per E-Mail. Sie haben noch nichts bezahlt.")] : []),
+      t("I reply within 24 hours, Monday to Friday, Germany time. Want to add something? Just reply to this email.", "Ich antworte innerhalb von 24 Stunden, Montag bis Freitag. Möchten Sie etwas ergänzen? Antworten Sie einfach auf diese E-Mail."),
+      t("Best regards,\nMalik Ali\nSenior Product Designer\nhttps://malikali.de", "Viele Grüße\nMalik Ali\nSenior Product Designer\nhttps://malikali.de"),
+      t("You did not write to me? Then someone entered your address by mistake, and you can ignore this email.", "Sie haben mir nicht geschrieben? Dann hat jemand Ihre Adresse versehentlich eingetragen, und Sie können diese E-Mail ignorieren."),
+    ].join("\n\n"),
+  };
+}
 
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
 
-// Slows down one sender. Each server instance counts on its own, so this is a brake, not a wall.
+// Slows down one sender, and how often one address gets a confirmation. Each server instance counts on its own, so this is a brake, not a wall.
 const WINDOW = 10 * 60_000;
 const LIMIT = 5;
 const hits = new Map<string, number[]>();
-function tooMany(ip: string) {
+function tooMany(who: string, limit = LIMIT) {
   const now = Date.now();
   if (hits.size > 1000) hits.clear();
-  const recent = (hits.get(ip) ?? []).filter((time) => now - time < WINDOW);
-  hits.set(ip, [...recent, now]);
-  return recent.length >= LIMIT;
+  const recent = (hits.get(who) ?? []).filter((time) => now - time < WINDOW);
+  hits.set(who, [...recent, now]);
+  return recent.length >= limit;
 }
 
 export async function POST(req: Request) {
@@ -61,17 +101,10 @@ export async function POST(req: Request) {
     message,
   ].join("\n");
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [site.email], reply_to: email, subject: `${results ? "Booking: Product Redesign" : topic ? `Contact: ${topic}` : "New request"} · ${name}`, text }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (res.ok) return Response.json({ ok: true });
-    console.error("lead: Resend answered", res.status); // no personal data in the logs
-  } catch {
-    console.error("lead: Resend not reachable");
+  const lead = { to: [site.email], reply_to: email, subject: `${results ? "Booking: Product Redesign" : topic ? `Contact: ${topic}` : "New request"} · ${name}`, text };
+  if (await send(key, { from: FROM, ...lead })) {
+    if (!tooMany(email.toLowerCase(), 1)) after(() => send(key, confirmation(email, data.lang === "de" ? "de" : "en", results !== "")));
+    return Response.json({ ok: true });
   }
-  return fail(502, "send");
+  return (await send(key, { from: BACKUP_FROM, ...lead })) ? Response.json({ ok: true }) : fail(502, "send");
 }
