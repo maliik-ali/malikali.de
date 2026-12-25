@@ -160,3 +160,10 @@ export const quickWins = (t: T) => ({
   value: QUICK_WINS_VALUE,
   text: t("10 fixes your team can ship this week", "10 Verbesserungen, die Ihr Team diese Woche umsetzen kann"),
 }); // free with 2+ modules
+
+/** Bonus on /redesign: every booking gets quick fixes, two or more results get more of them. */
+export const bonusFixes = (results: number) => (results >= 2 ? 10 : 3);
+/** Real limit, set by Ali on 2026-12-25. Change it here when his capacity changes. */
+export const PROJECTS_PER_MONTH = 3;
+/** Example plan price behind "customers pay this back in a year". */
+export const EXAMPLE_PLAN = 49;
