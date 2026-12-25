@@ -42,9 +42,9 @@ export function BorderBeam({ light = "text-primary" }: { light?: string }) {
   }, []);
 
   return (
-    <span ref={frame} aria-hidden className={cn("r-card pointer-events-none absolute -inset-1 -z-10 overflow-hidden motion-reduce:hidden", light)}>
+    <span ref={frame} aria-hidden className={cn("r-card pointer-events-none absolute -inset-[1.5px] -z-10 overflow-hidden motion-reduce:hidden", light)}>
       <span ref={beam} className="absolute -left-[130px] -top-[130px] size-[260px] bg-[radial-gradient(closest-side,currentColor_35%,transparent)] will-change-transform" />
-      <span className="r-card absolute inset-1 bg-(--beam-card)" />
+      <span className="r-card absolute inset-[1.5px] bg-(--beam-card)" />
     </span>
   );
 }
