@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { SiteImage } from "@/components/site/site-image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 /** Case-study screens that pin and stack on scroll; each one shrinks a little as the next slides over it (Framer "Bottom" stack). */
@@ -13,8 +14,7 @@ function StackItem({ src, alt, index, total }: { src: string; alt: string; index
   return (
     <div ref={ref} className="sticky top-[50px]">
       <motion.div style={reduce ? undefined : { scale }} className="origin-top r-card overflow-hidden will-change-transform">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading={index < 2 ? "eager" : "lazy"} className="w-full" />
+        <SiteImage src={src} alt={alt} sizes="94vw" loading="lazy" className="h-auto w-full" />
       </motion.div>
     </div>
   );

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/site/lang";
 import { aboutImage } from "@/content/site";
 import { tr } from "@/lib/i18n";
+import { SiteImage } from "@/components/site/site-image";
 import { cn } from "@/lib/utils";
 
 /*
@@ -257,8 +258,7 @@ function VideoPicture() {
     <div className="relative">
       <Desktop className="opacity-60" />
       <span className="absolute left-1/2 top-[42%] grid size-16 -translate-1/2 place-items-center rounded-full bg-primary text-ink"><Play className="size-6 fill-current" /></span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={aboutImage} alt="" loading="lazy" className="absolute bottom-10 left-4 size-16 rounded-full border-[3px] border-white object-cover object-[50%_20%]" />
+      <SiteImage src={aboutImage} alt="" sizes="96px" loading="lazy" className="absolute bottom-10 left-4 size-16 rounded-full border-[3px] border-white object-cover object-[50%_20%]" />
       <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/20">
         <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 0.6 }} transition={{ delay: 0.3, duration: 2.6, ease: "linear" }} className="h-full origin-left bg-primary" />
       </div>

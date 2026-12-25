@@ -5,6 +5,7 @@ import { MotionConfig, motion } from "motion/react";
 import { useLang } from "@/components/site/lang";
 import { aboutImage } from "@/content/site";
 import { tr } from "@/lib/i18n";
+import { SiteImage } from "@/components/site/site-image";
 import { cn } from "@/lib/utils";
 
 /*
@@ -127,8 +128,7 @@ function ReviewPicture({ comment }: { comment: string }) {
       </motion.div>
       <motion.div {...from(24, 0, 0.8)} className="mt-3 flex items-end justify-end gap-2.5">
         <p className="flex items-center gap-2 rounded-[16px] rounded-br-[4px] bg-[#2b2b2b] px-4 py-3 text-white">{t("Done, have a look.", "Erledigt, schauen Sie mal.")} <Tick delay={1.2} /></p>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={aboutImage} alt="" loading="lazy" className="size-8 shrink-0 rounded-full object-cover object-[50%_20%]" />
+        <SiteImage src={aboutImage} alt="" sizes="48px" loading="lazy" className="size-8 shrink-0 rounded-full object-cover object-[50%_20%]" />
       </motion.div>
       <div className="mt-6 grid grid-cols-2 gap-2">
         {files.map(([Icon, label], i) => (

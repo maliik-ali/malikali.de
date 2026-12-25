@@ -14,6 +14,10 @@ export type Project = {
   related: string[];
 };
 
+/** What a project card needs. Send only this to the browser, not the whole case study. */
+export type ProjectCard = Pick<Project, "slug" | "card" | "cover">;
+export const toCard = ({ slug, card, cover }: Project): ProjectCard => ({ slug, card, cover });
+
 export const projects: Project[] = [
   {
     slug: "aip",

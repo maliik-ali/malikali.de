@@ -1,3 +1,4 @@
+import { SiteImage } from "@/components/site/site-image";
 import { CircleButton } from "@/components/site/buttons";
 import { ZMark } from "@/components/site/icons";
 import { CountUp } from "@/components/site/motion-bits";
@@ -21,8 +22,10 @@ export async function HomeAbout() {
 
         <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-[392px_1fr] lg:gap-[120px]">
           <Reveal className="relative mx-auto w-full max-w-[392px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={aboutImage} alt="Malik Ali" loading="lazy" className="r-card aspect-[392/626] w-full object-cover" />
+            {/* The photo keeps its own shape; the card cuts it */}
+            <div className="r-card relative aspect-[392/626] overflow-hidden">
+              <SiteImage src={aboutImage} alt={t("Malik Ali, product designer in Stuttgart", "Malik Ali, Product Designer in Stuttgart")} sizes="470px" loading="lazy" className="absolute left-1/2 h-full w-auto max-w-none -translate-x-1/2" />
+            </div>
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-[54%] bg-gradient-to-b from-transparent to-background light:hidden" />
             <ZMark className="absolute bottom-0 left-0 size-[55px]" />
           </Reveal>

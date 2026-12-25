@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteImage } from "@/components/site/site-image";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { UxScan } from "@/components/motion/ux-scan";
@@ -163,8 +164,7 @@ export function Projects() {
                 {p.before ? (
                   <UxScan before={p.before.image} beforeAlt={p.before.alt} after={p.image} afterAlt={p.alt} />
                 ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt={p.alt} width={1600} height={900} loading="lazy" className="r-card aspect-video w-full object-cover object-top" />
+                  <SiteImage src={p.image} alt={p.alt} sizes="(min-width: 1024px) 710px, 92vw" loading="lazy" className="r-card aspect-video w-full object-cover object-top" />
                 )}
                 <article className="r-card flex flex-col bg-ink p-7 text-white md:p-10">
                   <p className="t-label flex flex-wrap gap-x-4 gap-y-1 text-white/60"><span className="text-primary">0{i + 1} / 0{all.length}</span>{p.client}</p>

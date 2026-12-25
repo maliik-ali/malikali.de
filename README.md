@@ -15,7 +15,14 @@ Same stack as malik-ali.com: Next.js 16 (App Router) · Tailwind CSS v4 · shadc
 | `/ux-audit`, `/design-system` | Service pages, same layout as `/redesign` (not on Google yet) |
 | `/contact`, `/imprint`, `/privacy` | Contact and legal pages |
 
-Content lives in `src/content/` (case studies in Supabase table `case_studies`). Images and the hero video are in the public Supabase Storage bucket `site`, built with `framer()` / `ASSETS` in `src/lib/utils.ts` (file names kept from Framer).
+Content lives in `src/content/` (case studies in Supabase table `case_studies`). Original images are in the public Supabase Storage bucket `site`, named with `framer()` in `src/lib/utils.ts` (file names kept from Framer).
+
+### Images and speed
+
+- Show photos and screenshots with `<SiteImage>`. It serves small WebP copies from `public/images/site`. For a new image in Supabase Storage, run `node scripts/optimize-images.mjs <file name>` and commit the result; until then the original loads.
+- `/images/site` is cached by browsers for a year and `/images`, `/videos` for 30 days, so give a changed file a new name.
+- The home hero shows a still image first and loads the video after the page (`src/components/home/hero-video.tsx`).
+- CSS is inlined into every page. Classes only the service pages use live in `service-pages.css`; import it in each new service page.
 
 ## Develop
 

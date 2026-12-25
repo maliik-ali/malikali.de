@@ -3,6 +3,7 @@
 import { Link } from "@/components/site/lang";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { SiteImage } from "@/components/site/site-image";
 import { Reveal } from "@/components/site/reveal";
 import { useT } from "@/components/site/lang";
 import { SectionTag } from "@/components/site/section-tag";
@@ -44,8 +45,7 @@ export function Services({ className }: { className?: string }) {
                     transition={{ type: "spring", stiffness: 320, damping: 26 }}
                     className="pointer-events-none absolute right-[20%] top-1/2 z-10 hidden size-[269px] -translate-y-1/2 md:block"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.image} alt="" className="r-inner size-full object-cover" />
+                    <SiteImage src={s.image} alt="" sizes="269px" className="r-inner size-full object-cover" />
                   </motion.div>
                 )}
               </AnimatePresence>

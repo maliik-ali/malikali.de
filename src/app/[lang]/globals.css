@@ -1,8 +1,14 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-
-/* `light:` variant for the few spots that need a per-theme tweak */
-@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+/*
+ * Styles are inlined in every page's HTML, so the classes that only the service pages use stay out of here:
+ * those pages also import service-pages.css.
+ */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "../..";
+@source not "../../components/products/{redesign,audit,system}";
+@source not "../../components/products/redesign-hero.tsx";
+@source not "../../components/motion";
+@source not "../../app/[[]lang]/{redesign,ux-audit,design-system}";
 
 /*
  * malikali.de design tokens — taken from the Framer project "Malik-Design".
@@ -76,65 +82,6 @@
 
 /* White section whose cards use the same light grey as the .paper background */
 [data-theme="light"].plain { --card: #f3f5f2; }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-soft: var(--soft);
-  --color-nav: var(--nav);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-accent: var(--accent);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-hover-foreground: var(--primary-hover-foreground);
-  --color-ink: #0d0d0d; /* always-dark surface (dark buttons on lime panels) */
-
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
-
-  --container-site: 1284px;
-
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-y: marquee-y 40s linear infinite;
-  --animate-spin-slow: spin 20s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-aurora: aurora 10s ease-in-out infinite alternate;
-
-  --animate-beam: beam 3.2s ease-in-out infinite both;
-  --animate-border-beam: border-beam 12s linear infinite;
-
-  @keyframes beam {
-    from { stroke-dashoffset: 22; }
-    70%, to { stroke-dashoffset: -101; }
-  }
-  @keyframes border-beam {
-    from { offset-distance: 0%; }
-    to { offset-distance: 100%; }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes marquee-y {
-    from { transform: translateY(0); }
-    to { transform: translateY(-50%); }
-  }
-  @keyframes aurora {
-    from { background-position: 0% 50%; }
-    to { background-position: 200% 50%; }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-    50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
-  }
-}
 
 @layer base {
   * { border-color: var(--border); }

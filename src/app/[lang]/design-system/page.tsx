@@ -1,3 +1,4 @@
+import "../service-pages.css";
 import type { Metadata } from "next";
 import { ServiceHero } from "@/components/products/redesign-hero";
 import { Ask } from "@/components/products/redesign/ask";
