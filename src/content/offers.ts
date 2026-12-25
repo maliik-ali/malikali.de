@@ -42,7 +42,7 @@ export const offers = (t: T): Offer[] => [
       t("Accessible for every user (WCAG 2.2 AA)", "Barrierefrei für alle Nutzer (WCAG 2.2 AA)"),
       t("Ready for enterprise and public-sector clients", "Bereit für Enterprise- und Behördenkunden"),
     ],
-    href: t("/ux-audit", "/contact"), // English-only for now
+    href: "/ux-audit",
     cta: t("Get my audit", "Audit anfragen"),
     pillar: t("Stay Compliant", "Rechtssicher bleiben"),
     save: t("Prioritized fix list in 3 days", "Priorisierte Fix-Liste in 3 Tagen"),
@@ -92,7 +92,7 @@ export const offers = (t: T): Offer[] => [
       t("Developers who stop guessing", "Entwickler, die nicht mehr raten müssen"),
       t("New team members productive from week one", "Neue Teammitglieder ab Woche eins produktiv"),
     ],
-    href: t("/design-system", "/contact"), // English-only for now
+    href: "/design-system",
     cta: t("Get my design system", "Design-System anfragen"),
     pillar: t("Ship Faster", "Schneller liefern"),
     save: t("Figma library + developer docs", "Figma-Bibliothek + Entwickler-Doku"),
