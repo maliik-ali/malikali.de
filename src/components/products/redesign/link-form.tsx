@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { BorderBeam } from "@/components/site/border-beam";
 import { BotTrap, Choice, fieldClass, labelClass } from "@/components/site/form-fields";
 import { Link, useT } from "@/components/site/lang";
 import { site } from "@/content/site";
@@ -45,6 +46,7 @@ export function LinkForm() {
 
   return (
     <form method="post" onSubmit={onSubmit} className="r-card relative grid gap-6 border border-foreground/10 bg-card p-6 shadow-[0_30px_60px_-30px_rgb(13_13_13/0.25)] md:p-10">
+      <BorderBeam className="from-accent via-primary" />
       {booking ? (
         <div>
           <p className="font-display text-base font-semibold">{t("Your choice", "Ihre Auswahl")}</p>

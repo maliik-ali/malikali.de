@@ -145,7 +145,7 @@ export function ModuleCalculator({ initial = "pricing", bookHref }: { initial?: 
             <p className="mt-7 font-sans text-base">{t("Choose at least one result", "Mindestens ein Ergebnis wählen")}</p>
           )}
           <PillButton href={bookHref} onClick={() => setBooking(choice)} tone="ink" size="lg" disabled={!chosen.length} className="mt-8">{t("Book now", "Jetzt buchen")}</PillButton>
-          <p className="mt-4 text-center font-sans text-sm opacity-75">{t("You pay nothing now.", "Sie zahlen jetzt noch nichts.")}</p>
+          <p className="mt-4 text-center font-sans text-sm opacity-75">{t("Pay later by invoice.", "Zahlung später per Rechnung.")}</p>
           {chosen.length < modules.length && (
             <button type="button" onClick={() => setPicked(modules.map((m) => m.id))} className="mt-6 border-t border-black/15 pt-6 text-center font-sans text-sm font-semibold underline decoration-black/30 underline-offset-4 hover:decoration-black">
               {t(`Get all 4 results for ${eur(ALL_FOUR_PRICE)}`, `Alle 4 Ergebnisse für ${eur(ALL_FOUR_PRICE)}`)}

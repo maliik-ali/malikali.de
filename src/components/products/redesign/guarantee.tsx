@@ -1,3 +1,4 @@
+import { BorderBeam } from "@/components/site/border-beam";
 import { PillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/reveal";
 import { getT } from "@/lib/i18n-server";
@@ -18,7 +19,8 @@ export async function Guarantee() {
           <h2 className="t-h2 mt-5 text-balance text-ink">{t("You take zero risk on timing.", "Sie tragen kein Zeitrisiko.")} <span className="inline-block text-ink/55 lg:block">{t("I take all of it.", "Das trage ich.")}</span></h2>
         </Reveal>
         <Reveal>
-          <div className="r-card grid items-center gap-8 bg-ink p-6 text-white md:grid-cols-[auto_1fr] md:gap-14 md:p-12 lg:p-14">
+          <div className="r-card relative grid items-center gap-8 bg-ink p-6 text-white md:grid-cols-[auto_1fr] md:gap-14 md:p-12 lg:p-14">
+            <BorderBeam inside />
             <Seal text={t("On time or it’s free · 100% money back · ", "Pünktlich oder gratis · 100 % Geld zurück · ")} label={t("Refund", "zurück")} />
             <div>
               <h3 className="t-h3 text-balance">{t("The “on time or it’s free” guarantee", "Die Garantie: „Pünktlich oder gratis“")}</h3>
