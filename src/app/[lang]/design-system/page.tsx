@@ -30,7 +30,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta("/design-system", {
     title: t("Design System for SaaS in Figma and React", "Design-System für SaaS in Figma und React"),
     description: t("One set of components for designers and developers, in Figma and in React. Ready in 10 working days, €5,990 fixed. Late? You get your money back.", "Ein Satz Komponenten für Designer und Entwickler, in Figma und in React. Fertig in 10 Werktagen, 5.990 € Festpreis. Zu spät? Sie bekommen Ihr Geld zurück."),
-    robots: { index: false, follow: false }, // hidden until Ali launches it
   });
 }
 

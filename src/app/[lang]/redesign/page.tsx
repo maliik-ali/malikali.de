@@ -31,7 +31,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "Fixed-price redesign of the SaaS screens that make you money: landing page, onboarding, pricing & checkout, cancel flow. 5–7 days, no sales calls.",
       "Redesign zum Festpreis für die SaaS-Screens, die Umsatz bringen: Landingpage, Onboarding, Preise & Checkout, Kündigungsprozess. 5–7 Tage, keine Verkaufsgespräche."
     ),
-    robots: { index: false, follow: false }, // hidden until Ali launches it
   });
 }
 

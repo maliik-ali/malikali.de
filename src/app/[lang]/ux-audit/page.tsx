@@ -30,7 +30,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta("/ux-audit", {
     title: t("UX Audit for SaaS with Accessibility Check", "UX-Audit für SaaS mit Barrierefreiheits-Check"),
     description: t("A senior designer goes through your SaaS and shows you why users leave. Ranked list of fixes with accessibility check in 3 working days, €490 fixed.", "Ein Senior-Designer prüft Ihre SaaS und zeigt, warum Nutzer abspringen. Priorisierte Liste mit Lösungen und Barrierefreiheits-Check in 3 Werktagen, 490 € Festpreis."),
-    robots: { index: false, follow: false }, // hidden until Ali launches it
   });
 }
 
