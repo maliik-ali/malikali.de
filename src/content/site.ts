@@ -5,7 +5,8 @@ import type { T } from "@/lib/i18n";
 export const site = {
   name: "Malik Ali",
   url: "https://malikali.de",
-  email: "hello.malikali@gmail.com",
+  /** Shown on the site. Namecheap forwards it to Ali's Gmail. */
+  email: "hello@malikali.de",
   socials: [
     { href: "https://www.linkedin.com/in/maliik-ali/", label: "LinkedIn", icon: framer("jMSsOJPq9OlousUC1LU8db2VS4.svg") },
     { href: "https://www.figma.com/@malik_ali", label: "Figma", icon: framer("6jAjmH3lPkhBlYr0mQy7im3YUJk.svg") },

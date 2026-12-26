@@ -10,6 +10,8 @@ import { tr } from "@/lib/i18n";
  */
 const FROM = "Malik Ali <hello@malikali.de>";
 const BACKUP_FROM = "malikali.de <onboarding@resend.dev>";
+/** Straight to Ali's Gmail, not through the forwarding of site.email. The backup sender reaches only this address. */
+const INBOX = "hello.malikali@gmail.com";
 
 type Mail = { from: string; to: string[]; reply_to: string; subject: string; text: string };
 async function send(key: string, mail: Mail) {
@@ -106,7 +108,7 @@ export async function POST(req: Request) {
     message,
   ].join("\n");
 
-  const lead = { to: [site.email], reply_to: email, subject: `${results ? `Booking: ${service}` : topic ? `Contact: ${topic}` : `New request: ${service}`} · ${name}`, text };
+  const lead = { to: [INBOX], reply_to: email, subject: `${results ? `Booking: ${service}` : topic ? `Contact: ${topic}` : `New request: ${service}`} · ${name}`, text };
   if (await send(key, { from: FROM, ...lead })) {
     if (!tooMany(email.toLowerCase(), 1) && !tooMany("all confirmations", CONFIRMATIONS)) after(() => send(key, confirmation(email, data.lang === "de" ? "de" : "en", results !== "")));
     return Response.json({ ok: true });
