@@ -17,7 +17,8 @@ export async function SiteFooter() {
         <div className="mx-auto max-w-[1084px]">
           <NotOnContact>
             <Reveal className="mb-24 flex flex-col items-center text-center">
-              <p className="t-giant text-primary light:text-foreground">{t("Let’s Talk", "Sprechen wir")}</p>
+              {/* The German text is longer: one size smaller, so it stays on one line */}
+              <p className={t("t-giant", "t-h1 mb-3 uppercase") + " text-primary light:text-foreground"}>{t("Let’s Talk", "Sprechen wir")}</p>
               <EmailLink className="font-display text-[clamp(22px,5.6vw,72px)] font-semibold leading-[1.1] text-foreground transition-colors hover:text-accent">
                 <EmailText />
               </EmailLink>
