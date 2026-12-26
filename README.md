@@ -11,8 +11,8 @@ Same stack as malik-ali.com: Next.js 16 (App Router) · Tailwind CSS v4 · shadc
 | `/about` | About, work process, tools, education & experience, services, testimonial ticker |
 | `/project` | All case studies, plus Deutli and WerkUI |
 | `/aip`, `/b2b`, `/sag`, `/mtb` | Case studies (content in `src/content/projects.ts`) |
-| `/redesign` | Product Redesign sales page (not on Google yet) |
-| `/ux-audit`, `/design-system` | Service pages, same layout as `/redesign` (not on Google yet) |
+| `/redesign` | Product Redesign sales page |
+| `/ux-audit`, `/design-system` | Service pages, same layout as `/redesign` |
 | `/contact`, `/imprint`, `/privacy` | Contact and legal pages |
 
 Content lives in `src/content/` (case studies in Supabase table `case_studies`). Original images are in the public Supabase Storage bucket `site`, named with `framer()` in `src/lib/utils.ts` (file names kept from Framer).
